@@ -260,7 +260,7 @@ test("loan holiday affects totals", async ({ page }) => {
         enabled: true,
         startDate: "2024-06-01",
         durationMonths: 2,
-        paymentAmount: 0,
+        paymentType: "none",
       },
     }),
   );

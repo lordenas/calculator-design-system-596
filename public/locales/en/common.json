@@ -181,6 +181,11 @@
         "overallPaymentHelp": "Set the amount you plan to pay each month. The planned part covers the scheduled payment, and the remainder is treated as an early repayment.",
         "loanHoliday": "Loan holidays",
         "loanHolidayHelp": "During loan holidays, interest continues to accrue.",
+        "holidayStart": "Start date",
+        "holidayDuration": "Term (months)",
+        "holidayPayment": "Payment",
+        "holidayPaymentNone": "None",
+        "holidayPaymentInterest": "Interest only",
         "principal": "Principal",
         "extraPayment": "Extra payment"
       },

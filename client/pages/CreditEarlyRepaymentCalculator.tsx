@@ -139,7 +139,9 @@ export default function CreditEarlyRepaymentCalculatorPage({
   const [loanHolidayEnabled, setLoanHolidayEnabled] = useState(false);
   const [loanHolidayStartDate, setLoanHolidayStartDate] = useState("");
   const [loanHolidayDuration, setLoanHolidayDuration] = useState(3);
-  const [loanHolidayPayment, setLoanHolidayPayment] = useState(0);
+  const [loanHolidayPaymentType, setLoanHolidayPaymentType] = useState<
+    "none" | "interest"
+  >("none");
 
   const [addRepaymentOpen, setAddRepaymentOpen] = useState(false);
   const [repaymentTab, setRepaymentTab] = useState("one-time");
@@ -214,7 +216,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
           enabled: loanHolidayEnabled,
           startDate: loanHolidayStartDate,
           durationMonths: loanHolidayDuration,
-          paymentAmount: loanHolidayPayment,
+          paymentType: loanHolidayPaymentType,
         },
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- recompute only on explicit calculate click
@@ -1092,33 +1094,66 @@ export default function CreditEarlyRepaymentCalculatorPage({
                       </Tooltip>
                       {loanHolidayEnabled && (
                         <div className="grid grid-cols-3 gap-1.5">
-                          <input
-                            type="date"
-                            value={loanHolidayStartDate}
-                            onChange={(event) =>
-                              setLoanHolidayStartDate(event.target.value)
-                            }
-                            data-testid="cer-holiday-start"
-                            className="px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
-                          />
-                          <input
-                            type="number"
-                            value={loanHolidayDuration}
-                            onChange={(event) =>
-                              setLoanHolidayDuration(Number(event.target.value))
-                            }
-                            data-testid="cer-holiday-duration"
-                            className="px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
-                          />
-                          <input
-                            type="number"
-                            value={loanHolidayPayment}
-                            onChange={(event) =>
-                              setLoanHolidayPayment(Number(event.target.value))
-                            }
-                            data-testid="cer-holiday-payment"
-                            className="px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
-                          />
+                          <div className="flex flex-col gap-1">
+                            <label className="text-xs text-muted-foreground">
+                              {t("calculator.creditEarly.fields.holidayStart")}
+                            </label>
+                            <input
+                              type="date"
+                              value={loanHolidayStartDate}
+                              onChange={(event) =>
+                                setLoanHolidayStartDate(event.target.value)
+                              }
+                              data-testid="cer-holiday-start"
+                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1">
+                            <label className="text-xs text-muted-foreground">
+                              {t(
+                                "calculator.creditEarly.fields.holidayDuration",
+                              )}
+                            </label>
+                            <input
+                              type="number"
+                              value={loanHolidayDuration}
+                              onChange={(event) =>
+                                setLoanHolidayDuration(
+                                  Number(event.target.value),
+                                )
+                              }
+                              data-testid="cer-holiday-duration"
+                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1">
+                            <label className="text-xs text-muted-foreground">
+                              {t(
+                                "calculator.creditEarly.fields.holidayPayment",
+                              )}
+                            </label>
+                            <select
+                              value={loanHolidayPaymentType}
+                              onChange={(event) =>
+                                setLoanHolidayPaymentType(
+                                  event.target.value as "none" | "interest",
+                                )
+                              }
+                              data-testid="cer-holiday-payment"
+                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                            >
+                              <option value="none">
+                                {t(
+                                  "calculator.creditEarly.fields.holidayPaymentNone",
+                                )}
+                              </option>
+                              <option value="interest">
+                                {t(
+                                  "calculator.creditEarly.fields.holidayPaymentInterest",
+                                )}
+                              </option>
+                            </select>
+                          </div>
                         </div>
                       )}
                     </div>

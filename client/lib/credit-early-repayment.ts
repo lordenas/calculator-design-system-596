@@ -38,11 +38,13 @@ export type PaymentDayChange = {
   chargeIntermediateInterest: boolean;
 };
 
+export type HolidayPaymentType = "none" | "interest";
+
 export type LoanHoliday = {
   enabled: boolean;
   startDate: string;
   durationMonths: number;
-  paymentAmount: number;
+  paymentType: HolidayPaymentType;
 };
 
 export type CreditEarlyRepaymentInput = {
@@ -546,8 +548,15 @@ export const calculateCreditEarlyRepayment = (
     }
 
     if (isHoliday && input.loanHoliday) {
-      payment = input.loanHoliday.paymentAmount;
-      principalPayment = payment - interest;
+      if (input.loanHoliday.paymentType === "interest") {
+        // Pay only interest, no principal reduction
+        payment = interest;
+        principalPayment = 0;
+      } else {
+        // "none" - no payment at all, interest capitalizes
+        payment = 0;
+        principalPayment = -interest; // negative = interest added to balance
+      }
       note = "Loan holiday";
     }
 
