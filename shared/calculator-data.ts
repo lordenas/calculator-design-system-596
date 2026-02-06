@@ -1,0 +1,346 @@
+export type CategoryIconName =
+  | "DollarSign"
+  | "Percent"
+  | "TrendingUp"
+  | "Building2"
+  | "Briefcase"
+  | "Home";
+
+export type Category = {
+  id: string;
+  name: string;
+  description: string;
+  icon?: CategoryIconName;
+  color?: string;
+  accent?: string;
+};
+
+export type PopularCalculator = {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  uses: number;
+  path?: string;
+};
+
+export const categories: Category[] = [
+  {
+    id: "finance",
+    name: "Finance",
+    description: "Loan, mortgage, and investment calculators",
+    icon: "DollarSign",
+    color: "from-blue-50 to-blue-100",
+    accent: "text-blue-600",
+  },
+  {
+    id: "taxes",
+    name: "Taxes",
+    description: "Tax calculations and deductions",
+    icon: "Percent",
+    color: "from-purple-50 to-purple-100",
+    accent: "text-purple-600",
+  },
+  {
+    id: "salary",
+    name: "Salary",
+    description: "Salary and income calculations",
+    icon: "TrendingUp",
+    color: "from-green-50 to-green-100",
+    accent: "text-green-600",
+  },
+  {
+    id: "investments",
+    name: "Investments",
+    description: "Investment and portfolio analysis",
+    icon: "Building2",
+    color: "from-orange-50 to-orange-100",
+    accent: "text-orange-600",
+  },
+  {
+    id: "business",
+    name: "Business",
+    description: "Business and accounting tools",
+    icon: "Briefcase",
+    color: "from-red-50 to-red-100",
+    accent: "text-red-600",
+  },
+  {
+    id: "home",
+    name: "Home & Life",
+    description: "Everyday household calculations",
+    icon: "Home",
+    color: "from-amber-50 to-amber-100",
+    accent: "text-amber-600",
+  },
+];
+
+export const popularCalculators: PopularCalculator[] = [
+  {
+    id: "mortgage",
+    name: "Mortgage Calculator",
+    description: "Calculate monthly payments and amortization schedules",
+    category: "Finance",
+    uses: 2300000,
+  },
+  {
+    id: "tax-return",
+    name: "Tax Return Calculator",
+    description: "Estimate your tax return and filing status",
+    category: "Taxes",
+    uses: 1800000,
+  },
+  {
+    id: "salary",
+    name: "Salary Calculator",
+    description: "Calculate take-home pay and deductions",
+    category: "Salary",
+    uses: 1500000,
+  },
+  {
+    id: "investment",
+    name: "Investment Calculator",
+    description: "Project investment returns over time",
+    category: "Investments",
+    uses: 1200000,
+  },
+  {
+    id: "compound-interest",
+    name: "Compound Interest Calculator",
+    description: "Calculate interest earned on savings",
+    category: "Finance",
+    uses: 980000,
+  },
+  {
+    id: "loan",
+    name: "Loan Calculator",
+    description: "Calculate loan payments and total interest",
+    category: "Finance",
+    uses: 850000,
+  },
+];
+
+export type CalculatorMetadata = {
+  name: string;
+  description: string;
+  searches: string[];
+};
+
+export const calculatorMetadata: Record<string, CalculatorMetadata> = {
+  mortgage: {
+    name: "Mortgage Calculator",
+    description:
+      "Calculate mortgage payments, amortization schedules, and interest with our free mortgage calculator.",
+    searches: [
+      "mortgage calculator",
+      "home loan calculator",
+      "mortgage payment calculator",
+      "mortgage interest calculator",
+      "mortgage amortization calculator",
+      "house payment calculator",
+    ],
+  },
+  salary: {
+    name: "Salary Calculator",
+    description:
+      "Calculate your take-home pay, taxes, and deductions with our free salary calculator.",
+    searches: [
+      "salary calculator",
+      "take-home pay calculator",
+      "paycheck calculator",
+      "tax calculator",
+      "net salary calculator",
+    ],
+  },
+  loan: {
+    name: "Loan Calculator",
+    description:
+      "Calculate loan payments, total interest, and amortization schedules for any loan.",
+    searches: [
+      "loan calculator",
+      "personal loan calculator",
+      "loan payment calculator",
+      "loan interest calculator",
+    ],
+  },
+  "tax-return": {
+    name: "Tax Return Calculator",
+    description:
+      "Estimate your tax return and refund amount with our free tax calculator.",
+    searches: [
+      "tax return calculator",
+      "tax refund calculator",
+      "tax calculator",
+      "income tax calculator",
+    ],
+  },
+  investment: {
+    name: "Investment Calculator",
+    description:
+      "Calculate investment returns, compound interest, and portfolio growth projections.",
+    searches: [
+      "investment calculator",
+      "investment return calculator",
+      "compound interest calculator",
+      "roi calculator",
+    ],
+  },
+  "credit-early-repayment": {
+    name: "Credit Calculator with Early Repayment",
+    description:
+      "Calculate loan payments with early repayments, rate changes, and holiday adjustments.",
+    searches: [
+      "credit calculator with early repayment",
+      "loan early repayment calculator",
+      "credit schedule calculator",
+      "early repayment loan calculator",
+    ],
+  },
+};
+
+export const categoryData: Record<
+  string,
+  { name: string; description: string }
+> = {
+  finance: {
+    name: "Finance",
+    description: "Loan, mortgage, and investment calculators",
+  },
+  taxes: { name: "Taxes", description: "Tax calculations and deductions" },
+  salary: { name: "Salary", description: "Salary and income calculations" },
+  investments: {
+    name: "Investments",
+    description: "Investment and portfolio analysis",
+  },
+  business: {
+    name: "Business",
+    description: "Business and accounting tools",
+  },
+  home: {
+    name: "Home & Life",
+    description: "Everyday household calculations",
+  },
+};
+
+export const calculatorsByCategory: Record<
+  string,
+  {
+    id: string;
+    name: string;
+    description: string;
+    uses: number;
+    path?: string;
+  }[]
+> = {
+  finance: [
+    {
+      id: "mortgage",
+      name: "Mortgage Calculator",
+      description: "Calculate monthly payments and amortization schedules",
+      uses: 2300000,
+    },
+    {
+      id: "credit-early-repayment",
+      name: "Credit Early Repayment Calculator",
+      description: "Plan payments with early repayments and rate changes",
+      uses: 620000,
+      path: "/credit-early-repayment",
+    },
+    {
+      id: "loan",
+      name: "Loan Calculator",
+      description: "Calculate loan payments and total interest",
+      uses: 850000,
+    },
+    {
+      id: "compound-interest",
+      name: "Compound Interest Calculator",
+      description: "Calculate interest earned on savings",
+      uses: 980000,
+    },
+  ],
+  taxes: [
+    {
+      id: "tax-return",
+      name: "Tax Return Calculator",
+      description: "Estimate your tax return and filing status",
+      uses: 1800000,
+    },
+  ],
+  salary: [
+    {
+      id: "salary",
+      name: "Salary Calculator",
+      description: "Calculate take-home pay and deductions",
+      uses: 1500000,
+    },
+  ],
+  investments: [
+    {
+      id: "investment",
+      name: "Investment Calculator",
+      description: "Project investment returns over time",
+      uses: 1200000,
+    },
+  ],
+  business: [
+    {
+      id: "breakeven",
+      name: "Break-Even Calculator",
+      description: "Determine when your business will be profitable",
+      uses: 450000,
+    },
+  ],
+  home: [
+    {
+      id: "utility",
+      name: "Utility Cost Calculator",
+      description: "Estimate monthly utility bills",
+      uses: 320000,
+    },
+  ],
+};
+
+export const calculatorAvailability: Record<string, string[]> = {
+  mortgage: ["global", "us", "uk", "de", "fr"],
+  "tax-return": ["us", "uk", "de", "fr"],
+  salary: ["global", "ru", "us", "uk", "de", "fr", "iran"],
+  investment: ["global", "us", "uk", "de", "fr"],
+  "compound-interest": ["global", "us", "uk", "de", "fr", "ru", "iran"],
+  loan: ["global", "us", "uk", "de", "fr", "ru", "iran"],
+  "credit-early-repayment": ["global", "ru", "us", "uk", "de", "fr", "iran"],
+  breakeven: ["global", "us", "uk", "de", "fr"],
+  utility: ["global", "us", "uk", "de", "fr", "ru", "iran"],
+};
+
+export const isCalculatorAvailable = (id: string, country: string) => {
+  const available = calculatorAvailability[id];
+  if (!available) {
+    return true;
+  }
+
+  return available.includes(country) || available.includes("global");
+};
+
+export const getAvailableCalculatorsByCategory = (
+  categoryId: string,
+  country: string,
+) => {
+  const calculators = calculatorsByCategory[categoryId] ?? [];
+  return calculators.filter((calculator) =>
+    isCalculatorAvailable(calculator.id, country),
+  );
+};
+
+export const getAvailablePopularCalculators = (country: string) =>
+  popularCalculators.filter((calculator) =>
+    isCalculatorAvailable(calculator.id, country),
+  );
+
+export const getAvailableCategories = (country: string) =>
+  categories.filter((category) => {
+    const calculators = calculatorsByCategory[category.id] ?? [];
+    return calculators.some((calculator) =>
+      isCalculatorAvailable(calculator.id, country),
+    );
+  });

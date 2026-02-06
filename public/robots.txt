@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Allow: /calculator/
+Allow: /category/
+Disallow: /admin/
+Disallow: /private/
+
+# Crawl-delay (milliseconds)
+Crawl-delay: 1
+
+# Specific search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Yandexbot
+Allow: /
+Crawl-delay: 100
+
+User-agent: bingbot
+Allow: /
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://calcify.example.com/sitemap.xml
+Sitemap: https://calcify.example.com/sitemap-mobile.xml

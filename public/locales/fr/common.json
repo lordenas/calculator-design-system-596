@@ -1,0 +1,241 @@
+{
+  "language": {
+    "en": "English",
+    "ru": "Русский",
+    "fr": "Français",
+    "de": "Deutsch",
+    "ar": "العربية",
+    "pes": "فارسی"
+  },
+  "country": {
+    "global": "Global",
+    "ru": "Russie",
+    "us": "États-Unis",
+    "uk": "Royaume-Uni",
+    "de": "Allemagne",
+    "fr": "France",
+    "iran": "Iran"
+  },
+  "header": {
+    "searchPlaceholder": "Rechercher des calculateurs..."
+  },
+  "nav": {
+    "calculators": "Calculateurs",
+    "categories": "Catégories",
+    "about": "À propos"
+  },
+  "home": {
+    "hero": {
+      "title": "Calculateurs en ligne",
+      "subtitle": "Des calculs financiers et quotidiens simplifiés",
+      "description": "Des outils gratuits, précis et faciles à utiliser"
+    },
+    "searchPlaceholder": "Rechercher un calculateur (ex. prêt, impôt, salaire)...",
+    "quick": {
+      "mortgage": "Hypothèque",
+      "taxReturn": "Impôts",
+      "salary": "Salaire"
+    },
+    "categories": {
+      "title": "Catégories de calculateurs",
+      "subtitle": "Parcourez par catégorie pour trouver ce dont vous avez besoin",
+      "viewAll": "Voir tout"
+    },
+    "popular": {
+      "title": "Calculateurs populaires",
+      "subtitle": "Les calculateurs les plus utilisés",
+      "found": "{{count}} calculateurs trouvés",
+      "uses": "{{count}} utilisations",
+      "open": "Ouvrir",
+      "noResults": "Aucun calculateur ne correspond à votre recherche.",
+      "clearSearch": "Effacer la recherche"
+    },
+    "about": {
+      "title": "À propos de nos calculateurs",
+      "paragraph1": "Calcify propose une large collection de calculateurs en ligne gratuits pour simplifier les calculs financiers et quotidiens. Achat immobilier, impôts ou investissements : nos outils vous aident à décider rapidement et précisément.",
+      "paragraph2": "Chaque calculateur utilise des formules à jour. La plateforme prend en charge plusieurs devises et formats, utile partout dans le monde. Les calculs sont effectués localement dans votre navigateur pour plus de confidentialité.",
+      "paragraph3": "Des prêts immobiliers aux estimations fiscales et projections d'investissement, nous couvrons de nombreux scénarios. L'interface intuitive permet d'ajuster les paramètres et de voir les résultats en temps réel.",
+      "disclaimer": "Avertissement : ces calculateurs sont fournis à des fins informatives et éducatives uniquement. Ils ne constituent pas un conseil financier. Consultez toujours un professionnel qualifié."
+    }
+  },
+  "category": {
+    "finance": "Finance",
+    "taxes": "Impôts",
+    "salary": "Salaire",
+    "investments": "Investissements",
+    "business": "Entreprise",
+    "home": "Maison & Vie",
+    "backToCategories": "Retour aux catégories",
+    "title": "Calculateurs {{name}}",
+    "open": "Ouvrir",
+    "uses": "{{count}} utilisations",
+    "noCalculators": "Aucun calculateur dans cette catégorie pour le moment.",
+    "browseOtherCategories": "Voir d'autres catégories"
+  },
+  "categoryDescription": {
+    "finance": "Calculateurs de prêt, d'hypothèque et d'investissement",
+    "taxes": "Calculs d'impôts et déductions",
+    "salary": "Calculs de salaire et de revenu",
+    "investments": "Analyse d'investissement et de portefeuille",
+    "business": "Outils pour l'entreprise et la comptabilité",
+    "home": "Calculs domestiques du quotidien"
+  },
+  "calculator": {
+    "backToCalculators": "Retour aux calculateurs",
+    "inputTitle": "Saisie",
+    "fields": {
+      "propertyPrice": "Prix du bien",
+      "downPayment": "Apport initial",
+      "interestRate": "Taux d'intérêt (%)",
+      "loanTerm": "Durée du prêt",
+      "paymentType": "Type de paiement",
+      "principalAmount": "Montant principal",
+      "timePeriod": "Durée (années)"
+    },
+    "placeholders": {
+      "amount": "Saisir le montant",
+      "rate": "Saisir le taux",
+      "years": "Saisir les années"
+    },
+    "years": "Années",
+    "months": "Mois",
+    "paymentType": {
+      "annuity": "Annuité",
+      "annuityDesc": "Paiements mensuels égaux sur toute la durée",
+      "differentiated": "Dégressif",
+      "differentiatedDesc": "Paiements plus élevés au début puis décroissants"
+    },
+    "calculate": "Calculer",
+    "tip": "💡 Astuce : ajustez les valeurs pour voir les résultats en temps réel.",
+    "results": "Résultats",
+    "download": "Télécharger",
+    "monthlyPayment": "Paiement mensuel",
+    "totalInterest": "Intérêts totaux",
+    "totalAmount": "Montant total",
+    "paymentBreakdown": "Détail des paiements",
+    "table": {
+      "year": "Année",
+      "payment": "Paiement",
+      "interest": "Intérêt",
+      "balance": "Solde"
+    },
+    "charts": {
+      "principalVsInterest": "Capital vs intérêts",
+      "balanceOverTime": "Solde du prêt dans le temps",
+      "annualBreakdown": "Répartition annuelle des paiements",
+      "cumulative": "Paiements cumulés",
+      "labels": {
+        "principal": "Principal",
+        "interest": "Intérêts",
+        "totalPrincipal": "Total du principal",
+        "totalInterest": "Total des intérêts"
+      }
+    },
+    "stats": {
+      "monthlyPayment": "Paiement mensuel",
+      "accruedInterest": "Intérêts cumulés",
+      "debtPlusInterest": "Dette + intérêts",
+      "overpayment": "Surpaiement"
+    },
+    "about": {
+      "title": "À propos de ce calculateur",
+      "description": "Ce calculateur utilise des formules financières standard pour des résultats précis. Les calculs sont effectués localement dans votre navigateur.",
+      "formula": "Formule",
+      "formulaNote": "Où : A = Montant, P = Principal, r = Taux, t = Durée"
+    }
+  },
+  "calculatorNames": {
+    "mortgage": "Calculateur d'hypothèque",
+    "tax-return": "Calculateur de remboursement d'impôts",
+    "salary": "Calculateur de salaire",
+    "investment": "Calculateur d'investissement",
+    "compound-interest": "Calculateur d'intérêts composés",
+    "loan": "Calculateur de prêt",
+    "breakeven": "Calculateur du seuil de rentabilité",
+    "utility": "Calculateur des coûts de services publics"
+  },
+  "calculatorDescriptions": {
+    "mortgage": "Calculez les paiements mensuels et l'amortissement",
+    "tax-return": "Estimez votre remboursement d'impôts",
+    "salary": "Calculez le salaire net et les retenues",
+    "investment": "Projetez les rendements d'investissement",
+    "compound-interest": "Calculez les intérêts composés",
+    "loan": "Calculez les paiements et les intérêts totaux",
+    "breakeven": "Déterminez le seuil de rentabilité",
+    "utility": "Estimez les factures mensuelles"
+  },
+  "footer": {
+    "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",
+    "categoriesTitle": "Catégories",
+    "countriesTitle": "Pays",
+    "legalTitle": "Mentions légales",
+    "connectTitle": "Réseaux",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "disclaimer": "Avertissement",
+    "contact": "Contact",
+    "twitter": "Twitter",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "Email",
+    "countryCanada": "Canada",
+    "copyright": "© 2024 Calcify. Tous droits réservés.",
+    "disclaimerLong": "À des fins éducatives et informatives uniquement. Pas un conseil financier."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page demandée n'existe pas ou a été déplacée. Revenons sur la bonne voie.",
+    "backHome": "Retour à l'accueil"
+  },
+  "seo": {
+    "home": {
+      "title": "Calculateurs en ligne gratuits — prêt, impôts, salaire",
+      "description": "Utilisez des calculateurs en ligne gratuits pour les prêts, les impôts, le salaire, les investissements et plus.",
+      "keywords": [
+        "calculateur",
+        "calculateur hypothécaire",
+        "calculateur d'impôts",
+        "calculateur de salaire",
+        "calculateur de prêt",
+        "calculateur d'investissement",
+        "calculateur gratuit",
+        "calculateur financier"
+      ],
+      "siteName": "Calcify - Calculateurs en ligne gratuits",
+      "siteDescription": "Calculateurs en ligne gratuits pour la finance, les impôts, le salaire, les investissements et les calculs du quotidien"
+    },
+    "category": {
+      "title": "Calculateurs {{name}} | Calcify",
+      "description": "Découvrez notre collection de calculateurs {{name}} gratuits. {{description}}",
+      "keywords": [
+        "calculateur {{name}}",
+        "gratuit {{name}}",
+        "calculateur",
+        "calculateur en ligne"
+      ]
+    },
+    "calculator": {
+      "titleFallback": "Calculateur",
+      "descriptionFallback": "Calculez des indicateurs financiers avec notre calculateur en ligne gratuit.",
+      "keywordsFallback": "calculateur financier"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Nous respectons votre vie privée. Cette page explique comment les données sont traitées lorsque vous utilisez nos calculateurs."
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "description": "Ces conditions décrivent les règles d'utilisation du site et des calculateurs."
+    },
+    "disclaimer": {
+      "title": "Avertissement",
+      "description": "Les calculateurs sont fournis à titre informatif uniquement et ne constituent pas un conseil financier."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Des questions ou des retours ? Contactez-nous et nous vous répondrons."
+    }
+  }
+}

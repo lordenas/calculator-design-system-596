@@ -1,0 +1,241 @@
+{
+  "language": {
+    "en": "English",
+    "ru": "Русский",
+    "fr": "Français",
+    "de": "Deutsch",
+    "ar": "العربية",
+    "pes": "فارسی"
+  },
+  "country": {
+    "global": "Global",
+    "ru": "Russland",
+    "us": "USA",
+    "uk": "Vereinigtes Königreich",
+    "de": "Deutschland",
+    "fr": "Frankreich",
+    "iran": "Iran"
+  },
+  "header": {
+    "searchPlaceholder": "Rechner suchen..."
+  },
+  "nav": {
+    "calculators": "Rechner",
+    "categories": "Kategorien",
+    "about": "Über"
+  },
+  "home": {
+    "hero": {
+      "title": "Online-Rechner",
+      "subtitle": "Finanzielle und alltägliche Berechnungen leicht gemacht",
+      "description": "Kostenlose, genaue und einfache Tools für alle"
+    },
+    "searchPlaceholder": "Rechner suchen (z. B. Hypothek, Steuern, Gehalt)...",
+    "quick": {
+      "mortgage": "Hypothek",
+      "taxReturn": "Steuern",
+      "salary": "Gehalt"
+    },
+    "categories": {
+      "title": "Rechner-Kategorien",
+      "subtitle": "Nach Kategorien stöbern und schnell finden",
+      "viewAll": "Alle ansehen"
+    },
+    "popular": {
+      "title": "Beliebte Rechner",
+      "subtitle": "Am häufigsten genutzte Rechner",
+      "found": "{{count}} Rechner gefunden",
+      "uses": "{{count}} Nutzungen",
+      "open": "Öffnen",
+      "noResults": "Keine passenden Rechner gefunden.",
+      "clearSearch": "Suche löschen"
+    },
+    "about": {
+      "title": "Über unsere Rechner",
+      "paragraph1": "Calcify bietet eine umfangreiche Sammlung kostenloser Online-Rechner, die komplexe finanzielle und alltägliche Berechnungen vereinfachen. Ob Immobilienkauf, Steuerplanung oder Investitionen – unsere Tools helfen Ihnen, schnell und präzise zu entscheiden.",
+      "paragraph2": "Jeder Rechner nutzt aktuelle Formeln und Regeln. Die Plattform unterstützt mehrere Währungen und Formate und ist weltweit nützlich. Alle Berechnungen erfolgen lokal im Browser für maximale Privatsphäre.",
+      "paragraph3": "Von Hypotheken- und Kreditberechnungen bis zu Steuer- und Investitionsprognosen decken wir viele Szenarien ab. Die intuitive Oberfläche zeigt Ergebnisse in Echtzeit.",
+      "disclaimer": "Hinweis: Diese Rechner dienen nur Informations- und Bildungszwecken und stellen keine Finanzberatung dar. Bitte konsultieren Sie qualifizierte Fachleute."
+    }
+  },
+  "category": {
+    "finance": "Finanzen",
+    "taxes": "Steuern",
+    "salary": "Gehalt",
+    "investments": "Investitionen",
+    "business": "Unternehmen",
+    "home": "Haus & Alltag",
+    "backToCategories": "Zurück zu den Kategorien",
+    "title": "{{name}}-Rechner",
+    "open": "Öffnen",
+    "uses": "{{count}} Nutzungen",
+    "noCalculators": "In dieser Kategorie gibt es noch keine Rechner.",
+    "browseOtherCategories": "Andere Kategorien ansehen"
+  },
+  "categoryDescription": {
+    "finance": "Kredit-, Hypotheken- und Investitionsrechner",
+    "taxes": "Steuerberechnungen und Abzüge",
+    "salary": "Gehalts- und Einkommensberechnungen",
+    "investments": "Investitions- und Portfolioanalyse",
+    "business": "Tools für Geschäft und Buchhaltung",
+    "home": "Alltägliche Haushaltsberechnungen"
+  },
+  "calculator": {
+    "backToCalculators": "Zurück zu den Rechnern",
+    "inputTitle": "Eingabe",
+    "fields": {
+      "propertyPrice": "Immobilienpreis",
+      "downPayment": "Anzahlung",
+      "interestRate": "Zinssatz (%)",
+      "loanTerm": "Laufzeit",
+      "paymentType": "Zahlungsart",
+      "principalAmount": "Hauptbetrag",
+      "timePeriod": "Zeitraum (Jahre)"
+    },
+    "placeholders": {
+      "amount": "Betrag eingeben",
+      "rate": "Zinssatz eingeben",
+      "years": "Jahre eingeben"
+    },
+    "years": "Jahre",
+    "months": "Monate",
+    "paymentType": {
+      "annuity": "Annuität",
+      "annuityDesc": "Gleiche monatliche Zahlungen über die gesamte Laufzeit",
+      "differentiated": "Differenziert",
+      "differentiatedDesc": "Höhere Zahlungen zu Beginn, später sinkend"
+    },
+    "calculate": "Berechnen",
+    "tip": "💡 Tipp: Werte anpassen, um Ergebnisse in Echtzeit zu sehen.",
+    "results": "Ergebnisse",
+    "download": "Herunterladen",
+    "monthlyPayment": "Monatliche Rate",
+    "totalInterest": "Gesamtzinsen",
+    "totalAmount": "Gesamtbetrag",
+    "paymentBreakdown": "Zahlungsaufschlüsselung",
+    "table": {
+      "year": "Jahr",
+      "payment": "Zahlung",
+      "interest": "Zinsen",
+      "balance": "Saldo"
+    },
+    "charts": {
+      "principalVsInterest": "Tilgung vs. Zinsen",
+      "balanceOverTime": "Darlehenssaldo über die Zeit",
+      "annualBreakdown": "Jährliche Zahlungsübersicht",
+      "cumulative": "Kumulierte Zahlungen",
+      "labels": {
+        "principal": "Tilgung",
+        "interest": "Zinsen",
+        "totalPrincipal": "Gesamte Tilgung",
+        "totalInterest": "Gesamte Zinsen"
+      }
+    },
+    "stats": {
+      "monthlyPayment": "Monatliche Zahlung",
+      "accruedInterest": "Aufgelaufene Zinsen",
+      "debtPlusInterest": "Schuld + Zinsen",
+      "overpayment": "Überzahlung"
+    },
+    "about": {
+      "title": "Über diesen Rechner",
+      "description": "Dieser Rechner verwendet Standardformeln für präzise Ergebnisse. Die Berechnungen erfolgen lokal in Ihrem Browser.",
+      "formula": "Formel",
+      "formulaNote": "Dabei gilt: A = Betrag, P = Kapital, r = Zinssatz, t = Zeit"
+    }
+  },
+  "calculatorNames": {
+    "mortgage": "Hypothekenrechner",
+    "tax-return": "Steuererstattungsrechner",
+    "salary": "Gehaltsrechner",
+    "investment": "Investitionsrechner",
+    "compound-interest": "Zinseszinsrechner",
+    "loan": "Kreditrechner",
+    "breakeven": "Break-even-Rechner",
+    "utility": "Nebenkostenrechner"
+  },
+  "calculatorDescriptions": {
+    "mortgage": "Berechnen Sie monatliche Raten und Tilgungsplan",
+    "tax-return": "Schätzen Sie Ihre Steuererstattung",
+    "salary": "Berechnen Sie Nettogehalt und Abzüge",
+    "investment": "Projizieren Sie Investitionsrenditen",
+    "compound-interest": "Berechnen Sie Zinseszinsen auf Ersparnisse",
+    "loan": "Berechnen Sie Kreditraten und Gesamtzinsen",
+    "breakeven": "Bestimmen Sie den Break-even-Punkt",
+    "utility": "Schätzen Sie monatliche Nebenkosten"
+  },
+  "footer": {
+    "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",
+    "categoriesTitle": "Kategorien",
+    "countriesTitle": "Länder",
+    "legalTitle": "Rechtliches",
+    "connectTitle": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "disclaimer": "Haftungsausschluss",
+    "contact": "Kontakt",
+    "twitter": "Twitter",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-Mail",
+    "countryCanada": "Kanada",
+    "copyright": "© 2024 Calcify. Alle Rechte vorbehalten.",
+    "disclaimerLong": "Nur zu Informationszwecken. Keine Finanzberatung."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht oder wurde verschoben. Zurück zur Startseite.",
+    "backHome": "Zur Startseite"
+  },
+  "seo": {
+    "home": {
+      "title": "Kostenlose Online-Rechner — Hypothek, Steuern, Gehalt",
+      "description": "Kostenlose Online-Rechner für Hypothek, Steuern, Gehalt, Investitionen und mehr.",
+      "keywords": [
+        "rechner",
+        "hypothekenrechner",
+        "steuerrechner",
+        "gehaltsrechner",
+        "kreditrechner",
+        "investitionsrechner",
+        "kostenloser rechner",
+        "finanzrechner"
+      ],
+      "siteName": "Calcify - Kostenlose Online-Rechner",
+      "siteDescription": "Kostenlose Online-Rechner für Finanzen, Steuern, Gehalt, Investitionen und den Alltag"
+    },
+    "category": {
+      "title": "{{name}}-Rechner | Calcify",
+      "description": "Kostenlose {{name}}-Rechner im Überblick. {{description}}",
+      "keywords": [
+        "{{name}} rechner",
+        "kostenlos {{name}}",
+        "rechner",
+        "online-rechner"
+      ]
+    },
+    "calculator": {
+      "titleFallback": "Rechner",
+      "descriptionFallback": "Finanzkennzahlen mit unserem kostenlosen Online-Rechner berechnen.",
+      "keywordsFallback": "finanzrechner"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Datenschutz",
+      "description": "Wir respektieren Ihre Privatsphäre. Diese Seite beschreibt, wie Daten bei der Nutzung unserer Rechner verarbeitet werden."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "description": "Diese Bedingungen beschreiben die Regeln für die Nutzung der Website und der Rechner."
+    },
+    "disclaimer": {
+      "title": "Haftungsausschluss",
+      "description": "Alle Rechner dienen nur Informationszwecken und stellen keine Finanzberatung dar."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "Fragen oder Feedback? Schreiben Sie uns und wir melden uns."
+    }
+  }
+}

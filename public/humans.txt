@@ -1,0 +1,17 @@
+/* humanstxt.org */
+
+/* TEAM */
+Name: Calcify Team
+Site: https://calcify.example.com
+Twitter: @calcifyapp
+Location: Global
+
+/* THANKS */
+Thanks to all our users and contributors!
+
+/* SITE */
+Last Update: 2024/01/15
+Language: English
+Charset: UTF-8
+Standards: HTML5, CSS3, ECMAScript
+Components: React, TypeScript, Tailwind CSS

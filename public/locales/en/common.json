@@ -1,0 +1,302 @@
+{
+  "language": {
+    "en": "English",
+    "ru": "Русский",
+    "fr": "Français",
+    "de": "Deutsch",
+    "ar": "العربية",
+    "pes": "فارسی"
+  },
+  "country": {
+    "global": "Global",
+    "ru": "Russia",
+    "us": "United States",
+    "uk": "United Kingdom",
+    "de": "Germany",
+    "fr": "France",
+    "iran": "Iran"
+  },
+  "header": {
+    "searchPlaceholder": "Search calculators..."
+  },
+  "nav": {
+    "calculators": "Calculators",
+    "categories": "Categories",
+    "about": "About"
+  },
+  "home": {
+    "hero": {
+      "title": "Online Calculators",
+      "subtitle": "Financial and everyday calculations made simple",
+      "description": "Free, accurate, and easy-to-use tools for everyone"
+    },
+    "searchPlaceholder": "Search calculators (e.g., mortgage, tax, salary)...",
+    "quick": {
+      "mortgage": "Mortgage",
+      "taxReturn": "Tax Return",
+      "salary": "Salary"
+    },
+    "categories": {
+      "title": "Calculator Categories",
+      "subtitle": "Browse calculators by category to find what you need",
+      "viewAll": "View all"
+    },
+    "popular": {
+      "title": "Popular Calculators",
+      "subtitle": "Most used calculators by our users",
+      "found": "{{count}} calculators found",
+      "uses": "{{count}} uses",
+      "open": "Open",
+      "noResults": "No calculators found matching your search.",
+      "clearSearch": "Clear search"
+    },
+    "about": {
+      "title": "About Our Calculators",
+      "paragraph1": "Calcify provides a comprehensive collection of free online calculators designed to simplify complex financial and everyday calculations. Whether you're planning a home purchase, filing your taxes, or managing investments, our tools help you make informed decisions quickly and accurately.",
+      "paragraph2": "Each calculator is built with precision in mind, using up-to-date formulas and current regulations. Our platform supports multiple currencies and formats, making it useful for users around the world. All calculations are performed locally in your browser for maximum privacy and security.",
+      "paragraph3": "From mortgage and loan calculations to tax estimations and investment projections, we cover a wide range of financial scenarios. Our intuitive interface makes it easy to adjust parameters and see real-time results, helping you explore different options and outcomes.",
+      "disclaimer": "Disclaimer: These calculators are for informational and educational purposes only. They should not be considered as financial advice. Always consult with a qualified professional for financial or legal matters."
+    }
+  },
+  "category": {
+    "finance": "Finance",
+    "taxes": "Taxes",
+    "salary": "Salary",
+    "investments": "Investments",
+    "business": "Business",
+    "home": "Home & Life",
+    "backToCategories": "Back to categories",
+    "title": "{{name}} Calculators",
+    "open": "Open",
+    "uses": "{{count}} uses",
+    "noCalculators": "No calculators in this category yet.",
+    "browseOtherCategories": "Browse other categories"
+  },
+  "categoryDescription": {
+    "finance": "Loan, mortgage, and investment calculators",
+    "taxes": "Tax calculations and deductions",
+    "salary": "Salary and income calculations",
+    "investments": "Investment and portfolio analysis",
+    "business": "Business and accounting tools",
+    "home": "Everyday household calculations"
+  },
+  "calculator": {
+    "backToCalculators": "Back to calculators",
+    "inputTitle": "Input",
+    "fields": {
+      "propertyPrice": "Property Price",
+      "downPayment": "Down Payment",
+      "interestRate": "Interest Rate (%)",
+      "loanTerm": "Loan Term",
+      "paymentType": "Payment Type",
+      "principalAmount": "Principal Amount",
+      "timePeriod": "Time Period (Years)"
+    },
+    "placeholders": {
+      "amount": "Enter amount",
+      "rate": "Enter rate",
+      "years": "Enter years"
+    },
+    "years": "Years",
+    "months": "Months",
+    "paymentType": {
+      "annuity": "Annuity",
+      "annuityDesc": "Equal monthly payments throughout the loan term",
+      "differentiated": "Differentiated",
+      "differentiatedDesc": "Higher payments at start, decreasing over time. More interest savings."
+    },
+    "calculate": "Calculate",
+    "tip": "💡 Tip: Adjust the values above to see real-time results.",
+    "results": "Results",
+    "download": "Download",
+    "monthlyPayment": "Monthly Payment",
+    "totalInterest": "Total Interest",
+    "totalAmount": "Total Amount",
+    "paymentBreakdown": "Payment Breakdown",
+    "table": {
+      "year": "Year",
+      "payment": "Payment",
+      "interest": "Interest",
+      "balance": "Balance"
+    },
+    "charts": {
+      "principalVsInterest": "Principal vs Interest Breakdown",
+      "balanceOverTime": "Loan Balance Over Time",
+      "annualBreakdown": "Annual Payment Breakdown",
+      "cumulative": "Cumulative Payments",
+      "labels": {
+        "principal": "Principal",
+        "interest": "Interest",
+        "totalPrincipal": "Total Principal",
+        "totalInterest": "Total Interest"
+      }
+    },
+    "stats": {
+      "monthlyPayment": "Monthly Payment",
+      "accruedInterest": "Accrued Interest",
+      "debtPlusInterest": "Debt + Interest",
+      "overpayment": "Overpayment"
+    },
+    "about": {
+      "title": "About This Calculator",
+      "description": "This calculator uses standard financial formulas to compute accurate results. The calculations are done locally in your browser for maximum privacy and security.",
+      "formula": "Formula",
+      "formulaNote": "Where: A = Amount, P = Principal, r = Rate, t = Time"
+    },
+    "creditEarly": {
+      "fields": {
+        "loanAmount": "Loan amount",
+        "term": "Loan term",
+        "termUnit": "Term unit",
+        "issueDate": "Loan issue date",
+        "rate": "Interest rate (%)",
+        "rateChanges": "Rate changes",
+        "addRate": "Add rate",
+        "remove": "Remove",
+        "noRateChanges": "No rate changes added yet.",
+        "paymentDay": "Monthly payment day",
+        "firstPaymentInterestOnly": "First payment - interest only",
+        "skipFirstMonth": "Skip the first month",
+        "increaseToInterest": "Increase payment to interest amount",
+        "roundPayment": "Round payment",
+        "shiftWeekend": "Shift payment from weekends",
+        "paymentDayChanged": "Payment day changed",
+        "paymentDayChangeInterest": "If the gap after changing the payment date exceeds a month, pay intermediate interest",
+        "earlyRepayments": "Early repayments",
+        "addEarlyRepayment": "Add early repayment",
+        "oneTime": "One-time",
+        "regular": "Regular",
+        "date": "Date",
+        "amount": "Amount",
+        "recalc": "Recalculation",
+        "principalOnly": "Use entire amount to reduce principal",
+        "nextPaymentInterestOnly": "Next payment - interest only",
+        "period": "Frequency",
+        "tieToPaymentDate": "Tie to monthly payment date",
+        "periodStart": "Start date",
+        "periodEnd": "End date",
+        "add": "Add",
+        "noEarlyRepayments": "No early repayments added yet.",
+        "overallPayment": "Overall monthly payment",
+        "overallPaymentHelp": "Set the amount you plan to pay each month. The planned part covers the scheduled payment, and the remainder is treated as an early repayment.",
+        "loanHoliday": "Loan holidays",
+        "loanHolidayHelp": "During loan holidays, interest continues to accrue.",
+        "principal": "Principal",
+        "extraPayment": "Extra payment"
+      },
+      "recalc": {
+        "payment": "Payment",
+        "term": "Term"
+      },
+      "paymentDay": {
+        "issue": "On loan issue date",
+        "last": "Last day of month",
+        "dayOfMonth": "Day {{day}} of each month"
+      },
+      "periods": {
+        "1W": "Once a week",
+        "1M": "Monthly",
+        "2M": "Every 2 months",
+        "3M": "Quarterly",
+        "6M": "Every 6 months",
+        "1Y": "Yearly"
+      }
+    }
+  },
+  "calculatorNames": {
+    "mortgage": "Mortgage Calculator",
+    "tax-return": "Tax Return Calculator",
+    "salary": "Salary Calculator",
+    "investment": "Investment Calculator",
+    "compound-interest": "Compound Interest Calculator",
+    "loan": "Loan Calculator",
+    "credit-early-repayment": "Credit Early Repayment Calculator",
+    "breakeven": "Break-Even Calculator",
+    "utility": "Utility Cost Calculator"
+  },
+  "calculatorDescriptions": {
+    "mortgage": "Calculate monthly payments and amortization schedules",
+    "tax-return": "Estimate your tax return and filing status",
+    "salary": "Calculate take-home pay and deductions",
+    "investment": "Project investment returns over time",
+    "compound-interest": "Calculate interest earned on savings",
+    "loan": "Calculate loan payments and total interest",
+    "credit-early-repayment": "Calculate payments with early repayments and rate changes",
+    "breakeven": "Determine when your business will be profitable",
+    "utility": "Estimate monthly utility bills"
+  },
+  "footer": {
+    "tagline": "Free online calculators for finance, taxes, and everyday calculations.",
+    "categoriesTitle": "Categories",
+    "countriesTitle": "Countries",
+    "legalTitle": "Legal",
+    "connectTitle": "Connect",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "disclaimer": "Disclaimer",
+    "contact": "Contact",
+    "twitter": "Twitter",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "Email",
+    "countryCanada": "Canada",
+    "copyright": "© 2024 Calcify. All rights reserved.",
+    "disclaimerLong": "For educational and informational purposes only. Not financial advice."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
+    "backHome": "Return to Home"
+  },
+  "seo": {
+    "home": {
+      "title": "Free Online Calculators - Mortgage, Tax, Salary, Investment",
+      "description": "Use free online calculators for mortgage, taxes, salary, investments, and more. Fast, accurate financial calculations for everyone.",
+      "keywords": [
+        "calculator",
+        "mortgage calculator",
+        "tax calculator",
+        "salary calculator",
+        "loan calculator",
+        "investment calculator",
+        "free calculator online",
+        "financial calculator"
+      ],
+      "siteName": "Calcify - Free Online Calculators",
+      "siteDescription": "Free online calculators for finance, taxes, salary, investments, and everyday calculations"
+    },
+    "category": {
+      "title": "{{name}} Calculators | Calcify - Free Online Tools",
+      "description": "Browse our collection of free {{name}} calculators. {{description}}",
+      "keywords": [
+        "{{name}} calculator",
+        "free {{name}}",
+        "calculator",
+        "online calculator"
+      ]
+    },
+    "calculator": {
+      "titleFallback": "Calculator",
+      "descriptionFallback": "Calculate financial metrics with our free online calculator.",
+      "keywordsFallback": "financial calculator"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "We respect your privacy. This page explains how data is handled when you use our calculators."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "These terms describe the rules for using our website and calculators."
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "description": "All calculators are provided for informational purposes only and do not constitute financial advice."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Have questions or feedback? Reach out and we will get back to you."
+    }
+  }
+}
