@@ -200,6 +200,16 @@
         "3M": "Quarterly",
         "6M": "Every 6 months",
         "1Y": "Yearly"
+      },
+      "summary": {
+        "totalEarlyRepayments": "Total early repayments",
+        "savingsText": "Early repayments reduced the total loan cost by {{savings}}. The loan term was shortened by {{duration}}.",
+        "savingsOnly": "Early repayments reduced the total loan cost by {{savings}}.",
+        "yearsCount_one": "{{count}} year",
+        "yearsCount_other": "{{count}} years",
+        "monthsCount_one": "{{count}} month",
+        "monthsCount_other": "{{count}} months",
+        "and": "and"
       }
     }
   },

@@ -200,6 +200,18 @@
         "3M": "Раз в квартал",
         "6M": "Раз в полгода",
         "1Y": "Раз в год"
+      },
+      "summary": {
+        "totalEarlyRepayments": "Сумма досрочных погашений",
+        "savingsText": "За счет досрочных погашений общая стоимость кредита уменьшилась на {{savings}}. Срок кредита сократился на {{duration}}.",
+        "savingsOnly": "За счет досрочных погашений общая стоимость кредита уменьшилась на {{savings}}.",
+        "yearsCount_one": "{{count}} год",
+        "yearsCount_few": "{{count}} года",
+        "yearsCount_many": "{{count}} лет",
+        "monthsCount_one": "{{count}} месяц",
+        "monthsCount_few": "{{count}} месяца",
+        "monthsCount_many": "{{count}} месяцев",
+        "and": "и"
       }
     }
   },

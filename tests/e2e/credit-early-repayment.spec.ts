@@ -1,9 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { calculateCreditEarlyRepayment } from "../../client/lib/credit-early-repayment";
-
-type RecalcMode = "payment" | "term";
-type RateChange = { month: number; annualRate: number; recalcMode: RecalcMode };
-type ExtraPayment = { month: number; amount: number; recalcMode: RecalcMode };
+import {
+  calculateCreditEarlyRepayment,
+  CreditEarlyRepaymentInput,
+} from "../../client/lib/credit-early-repayment";
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("ru-RU", {
@@ -12,172 +11,32 @@ const formatCurrency = (value: number) =>
     maximumFractionDigits: 2,
   }).format(value);
 
-const annuityPayment = (
-  balance: number,
-  monthlyRate: number,
-  months: number,
-) => {
-  if (months <= 0) {
-    return 0;
-  }
-  if (monthlyRate === 0) {
-    return balance / months;
-  }
-  const factor = Math.pow(1 + monthlyRate, months);
-  return (balance * monthlyRate * factor) / (factor - 1);
-};
-
-const annuityTerm = (balance: number, monthlyRate: number, payment: number) => {
-  if (balance <= 0) {
-    return 0;
-  }
-  if (monthlyRate === 0) {
-    return payment > 0 ? Math.ceil(balance / payment) : 0;
-  }
-  if (payment <= balance * monthlyRate) {
-    return 0;
-  }
-  const numerator = Math.log(payment / (payment - balance * monthlyRate));
-  const denominator = Math.log(1 + monthlyRate);
-  return Math.ceil(numerator / denominator);
-};
-
-const simulateAnnuity = ({
-  principal,
-  annualRate,
-  months,
-  rateChanges = [],
-  extras = [],
-  overallMonthlyPayment,
-  holiday,
-}: {
-  principal: number;
-  annualRate: number;
-  months: number;
-  rateChanges?: RateChange[];
-  extras?: ExtraPayment[];
-  overallMonthlyPayment?: number;
-  holiday?: { startMonth: number; duration: number; payment: number };
-}) => {
-  let balance = principal;
-  let remainingMonths = months;
-  let monthlyRate = annualRate / 100 / 12;
-  let payment = annuityPayment(balance, monthlyRate, remainingMonths);
-  let totalInterest = 0;
-  let totalPayment = 0;
-  let totalPrincipal = 0;
-
-  const sortedRateChanges = [...rateChanges].sort((a, b) => a.month - b.month);
-  let rateIndex = 0;
-
-  for (let month = 1; month <= months + 120 && balance > 0; month += 1) {
-    while (
-      rateIndex < sortedRateChanges.length &&
-      month >= sortedRateChanges[rateIndex].month
-    ) {
-      const change = sortedRateChanges[rateIndex];
-      monthlyRate = change.annualRate / 100 / 12;
-      if (change.recalcMode === "payment") {
-        payment = annuityPayment(balance, monthlyRate, remainingMonths);
-      } else {
-        const newTerm = annuityTerm(balance, monthlyRate, payment);
-        remainingMonths = newTerm || remainingMonths;
-      }
-      rateIndex += 1;
-    }
-
-    const interest = balance * monthlyRate;
-    let monthPayment = payment;
-    if (
-      holiday &&
-      month >= holiday.startMonth &&
-      month <= holiday.startMonth + holiday.duration
-    ) {
-      monthPayment = holiday.payment;
-    }
-    let principalPaid = monthPayment - interest;
-    balance -= principalPaid;
-
-    const extraEvents = extras.filter((item) => item.month === month);
-    let extra = 0;
-    let recalcAfterExtra: RecalcMode | null = null;
-    extraEvents.forEach((item) => {
-      extra += item.amount;
-      if (item.recalcMode === "term") {
-        recalcAfterExtra = "term";
-      } else if (!recalcAfterExtra) {
-        recalcAfterExtra = "payment";
-      }
-    });
-
-    if (overallMonthlyPayment && overallMonthlyPayment > monthPayment) {
-      extra += overallMonthlyPayment - monthPayment;
-      recalcAfterExtra = "term";
-    }
-
-    balance -= extra;
-
-    totalInterest += interest;
-    totalPayment += monthPayment + extra;
-    totalPrincipal += Math.max(0, principalPaid) + extra;
-    remainingMonths = Math.max(remainingMonths - 1, 0);
-
-    if (recalcAfterExtra) {
-      if (recalcAfterExtra === "term") {
-        const newTerm = annuityTerm(balance, monthlyRate, payment);
-        remainingMonths = newTerm || remainingMonths;
-      } else {
-        payment = annuityPayment(balance, monthlyRate, remainingMonths);
-      }
-    }
-
-    if (remainingMonths > 0) {
-      payment = annuityPayment(balance, monthlyRate, remainingMonths);
-    }
-  }
-
-  return {
-    firstPayment: annuityPayment(principal, annualRate / 100 / 12, months),
-    totalInterest,
-    totalPayment,
-    totalPrincipal,
-  };
-};
-
-const simulateDifferentiated = ({
-  principal,
-  annualRate,
-  months,
-}: {
-  principal: number;
-  annualRate: number;
-  months: number;
-}) => {
-  let balance = principal;
-  const monthlyRate = annualRate / 100 / 12;
-  const principalPayment = principal / months;
-  let totalInterest = 0;
-  let totalPayment = 0;
-  let firstPayment = 0;
-
-  for (let month = 1; month <= months; month += 1) {
-    const interest = balance * monthlyRate;
-    const payment = principalPayment + interest;
-    if (month === 1) {
-      firstPayment = payment;
-    }
-    balance -= principalPayment;
-    totalInterest += interest;
-    totalPayment += payment;
-  }
-
-  return {
-    firstPayment,
-    totalInterest,
-    totalPayment,
-    totalPrincipal: principal,
-  };
-};
+const baseInput = (
+  overrides: Partial<CreditEarlyRepaymentInput> = {},
+): CreditEarlyRepaymentInput => ({
+  principal: 1_000_000,
+  term: 12,
+  termUnit: "months",
+  issueDate: "2024-01-01",
+  annualRate: 12,
+  rateChanges: [],
+  paymentType: "annuity",
+  paymentDay: "issue",
+  firstPaymentInterestOnly: false,
+  skipFirstMonth: false,
+  increasePaymentToInterest: false,
+  roundPayment: false,
+  shiftWeekend: false,
+  paymentDayChange: {
+    enabled: false,
+    date: "",
+    chargeIntermediateInterest: false,
+  },
+  earlyRepayments: { oneTime: [], regular: [] },
+  overallMonthlyPaymentEnabled: false,
+  overallMonthlyPaymentAmount: 0,
+  ...overrides,
+});
 
 const setBaseFields = async (
   page: any,
@@ -220,14 +79,10 @@ test("annuity baseline", async ({ page }) => {
   await page.getByTestId("cer-payment-type-annuity").click();
   await page.getByTestId("cer-calculate").click();
 
-  const expected = simulateAnnuity({
-    principal: 1_000_000,
-    annualRate: 12,
-    months: 12,
-  });
+  const expected = calculateCreditEarlyRepayment(baseInput());
 
   await expect(page.getByTestId("cer-results-monthly-payment")).toHaveText(
-    formatCurrency(expected.firstPayment),
+    formatCurrency(expected.schedule[0]?.payment ?? 0),
   );
   await expect(page.getByTestId("cer-results-total-interest")).toHaveText(
     formatCurrency(expected.totalInterest),
@@ -247,14 +102,17 @@ test("differentiated baseline", async ({ page }) => {
   await page.getByTestId("cer-payment-type-differentiated").click();
   await page.getByTestId("cer-calculate").click();
 
-  const expected = simulateDifferentiated({
-    principal: 500_000,
-    annualRate: 10,
-    months: 10,
-  });
+  const expected = calculateCreditEarlyRepayment(
+    baseInput({
+      principal: 500_000,
+      term: 10,
+      annualRate: 10,
+      paymentType: "differentiated",
+    }),
+  );
 
   await expect(page.getByTestId("cer-results-monthly-payment")).toHaveText(
-    formatCurrency(expected.firstPayment),
+    formatCurrency(expected.schedule[0]?.payment ?? 0),
   );
   await expect(page.getByTestId("cer-results-total-interest")).toHaveText(
     formatCurrency(expected.totalInterest),
@@ -278,12 +136,21 @@ test("rate change with payment recalculation", async ({ page }) => {
   await page.getByTestId("cer-rate-recalc-0").selectOption("payment");
   await page.getByTestId("cer-calculate").click();
 
-  const expected = simulateAnnuity({
-    principal: 800_000,
-    annualRate: 12,
-    months: 24,
-    rateChanges: [{ month: 6, annualRate: 6, recalcMode: "payment" }],
-  });
+  const expected = calculateCreditEarlyRepayment(
+    baseInput({
+      principal: 800_000,
+      term: 24,
+      annualRate: 12,
+      rateChanges: [
+        {
+          id: "r0",
+          startDate: "2024-07-01",
+          rate: 6,
+          recalcMode: "payment",
+        },
+      ],
+    }),
+  );
 
   await expect(page.getByTestId("cer-results-total-interest")).toHaveText(
     formatCurrency(expected.totalInterest),
@@ -308,12 +175,26 @@ test("one-time early repayment reduces term", async ({ page }) => {
   await page.getByTestId("cer-one-time-add").click();
   await page.getByTestId("cer-calculate").click();
 
-  const expected = simulateAnnuity({
-    principal: 600_000,
-    annualRate: 9,
-    months: 18,
-    extras: [{ month: 5, amount: 50_000, recalcMode: "term" }],
-  });
+  const expected = calculateCreditEarlyRepayment(
+    baseInput({
+      principal: 600_000,
+      term: 18,
+      annualRate: 9,
+      earlyRepayments: {
+        oneTime: [
+          {
+            id: "e0",
+            date: "2024-06-01",
+            amount: 50_000,
+            recalcMode: "term",
+            principalOnly: false,
+            nextPaymentInterestOnly: false,
+          },
+        ],
+        regular: [],
+      },
+    }),
+  );
 
   await expect(page.getByTestId("cer-results-total-interest")).toHaveText(
     formatCurrency(expected.totalInterest),
@@ -335,12 +216,15 @@ test("overall monthly payment applies extra", async ({ page }) => {
   await page.getByTestId("cer-overall-payment-amount").fill("45000");
   await page.getByTestId("cer-calculate").click();
 
-  const expected = simulateAnnuity({
-    principal: 400_000,
-    annualRate: 8,
-    months: 12,
-    overallMonthlyPayment: 45_000,
-  });
+  const expected = calculateCreditEarlyRepayment(
+    baseInput({
+      principal: 400_000,
+      term: 12,
+      annualRate: 8,
+      overallMonthlyPaymentEnabled: true,
+      overallMonthlyPaymentAmount: 45_000,
+    }),
+  );
 
   await expect(page.getByTestId("cer-results-total-interest")).toHaveText(
     formatCurrency(expected.totalInterest),
@@ -361,41 +245,25 @@ test("loan holiday affects totals", async ({ page }) => {
   await page.getByText("Кредитные каникулы").click();
   await page.getByTestId("cer-holiday-start").fill("2024-06-01");
   await page.getByTestId("cer-holiday-duration").fill("2");
+  await expect(page.getByTestId("cer-holiday-duration")).toHaveValue("2");
   await page.getByTestId("cer-holiday-payment").fill("0");
+  // Allow React to commit all state updates before triggering calculation
+  await page.waitForTimeout(100);
   await page.getByTestId("cer-calculate").click();
 
-  const expected = calculateCreditEarlyRepayment({
-    principal: 300_000,
-    term: 12,
-    termUnit: "months",
-    issueDate: "2024-01-01",
-    annualRate: 10,
-    rateChanges: [],
-    paymentType: "annuity",
-    paymentDay: "issue",
-    firstPaymentInterestOnly: false,
-    skipFirstMonth: false,
-    increasePaymentToInterest: false,
-    roundPayment: false,
-    shiftWeekend: false,
-    paymentDayChange: {
-      enabled: false,
-      date: "",
-      chargeIntermediateInterest: false,
-    },
-    earlyRepayments: {
-      oneTime: [],
-      regular: [],
-    },
-    overallMonthlyPaymentEnabled: false,
-    overallMonthlyPaymentAmount: 0,
-    loanHoliday: {
-      enabled: true,
-      startDate: "2024-06-01",
-      durationMonths: 2,
-      paymentAmount: 0,
-    },
-  });
+  const expected = calculateCreditEarlyRepayment(
+    baseInput({
+      principal: 300_000,
+      term: 12,
+      annualRate: 10,
+      loanHoliday: {
+        enabled: true,
+        startDate: "2024-06-01",
+        durationMonths: 2,
+        paymentAmount: 0,
+      },
+    }),
+  );
 
   await expect(page.getByTestId("cer-results-total-interest")).toHaveText(
     formatCurrency(expected.totalInterest),

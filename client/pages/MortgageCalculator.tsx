@@ -461,6 +461,7 @@ export default function MortgageCalculatorPage({
                     title={t("calculator.charts.principalVsInterest")}
                     principal={principal}
                     totalInterest={totalInterest}
+                    overpaymentPercent={Number(overpaymentPercent)}
                     formatCurrency={formatCurrency}
                   />
                   <BalanceChart

@@ -320,6 +320,7 @@ interface PrincipalInterestChartProps {
   title?: string;
   principal?: number;
   totalInterest?: number;
+  overpaymentPercent?: number;
   formatCurrency?: CurrencyFormatter;
 }
 
@@ -327,6 +328,7 @@ export function PrincipalInterestChart({
   title = "Total Breakdown",
   principal = 100000,
   totalInterest = 64530,
+  overpaymentPercent,
   formatCurrency = defaultFormatCurrency,
 }: PrincipalInterestChartProps) {
   const { t } = useTranslation("common");
@@ -335,8 +337,12 @@ export function PrincipalInterestChart({
     { name: t("calculator.charts.labels.interest"), value: totalInterest },
   ];
 
-  const total = principal + totalInterest;
-  const interestPercent = ((totalInterest / total) * 100).toFixed(1);
+  const interestPercent =
+    overpaymentPercent !== undefined
+      ? overpaymentPercent.toFixed(1)
+      : principal > 0
+        ? ((totalInterest / principal) * 100).toFixed(1)
+        : "0.0";
 
   return (
     <div

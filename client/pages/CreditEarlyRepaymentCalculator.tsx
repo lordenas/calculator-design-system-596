@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -177,126 +177,48 @@ export default function CreditEarlyRepaymentCalculatorPage({
       maximumFractionDigits: 1,
     }).format(value);
 
-  type CalculationInputs = {
-    principal: number;
-    term: number;
-    termUnit: "years" | "months";
-    issueDate: string;
-    annualRate: number;
-    rateChanges: RateChange[];
-    paymentType: PaymentType;
-    paymentDay: PaymentDayOption;
-    firstPaymentInterestOnly: boolean;
-    skipFirstMonth: boolean;
-    increasePaymentToInterest: boolean;
-    roundPayment: boolean;
-    shiftWeekend: boolean;
-    paymentDayChange: {
-      enabled: boolean;
-      date: string;
-      chargeIntermediateInterest: boolean;
-    };
-    earlyRepayments: {
-      oneTime: OneTimeRepayment[];
-      regular: RegularRepayment[];
-    };
-    overallMonthlyPaymentEnabled: boolean;
-    overallMonthlyPaymentAmount: number;
-    loanHoliday: {
-      enabled: boolean;
-      startDate: string;
-      durationMonths: number;
-      paymentAmount: number;
-    };
-  };
-
-  const [calculationInputs, setCalculationInputs] =
-    useState<CalculationInputs | null>(null);
-
-  const buildPayload = useCallback(
-    (): CalculationInputs => ({
-      principal,
-      term,
-      termUnit,
-      issueDate,
-      annualRate,
-      rateChanges,
-      paymentType,
-      paymentDay,
-      firstPaymentInterestOnly,
-      skipFirstMonth,
-      increasePaymentToInterest,
-      roundPayment,
-      shiftWeekend,
-      paymentDayChange: {
-        enabled: paymentDayChanged,
-        date: paymentDayChangeDate,
-        chargeIntermediateInterest: paymentDayChargeInterest,
-      },
-      earlyRepayments: {
-        oneTime: oneTimeRepayments,
-        regular: regularRepayments,
-      },
-      overallMonthlyPaymentEnabled,
-      overallMonthlyPaymentAmount,
-      loanHoliday: {
-        enabled: loanHolidayEnabled,
-        startDate: loanHolidayStartDate,
-        durationMonths: loanHolidayDuration,
-        paymentAmount: loanHolidayPayment,
-      },
-    }),
-    [
-      principal,
-      term,
-      termUnit,
-      issueDate,
-      annualRate,
-      rateChanges,
-      paymentType,
-      paymentDay,
-      firstPaymentInterestOnly,
-      skipFirstMonth,
-      increasePaymentToInterest,
-      roundPayment,
-      shiftWeekend,
-      paymentDayChanged,
-      paymentDayChangeDate,
-      paymentDayChargeInterest,
-      oneTimeRepayments,
-      regularRepayments,
-      overallMonthlyPaymentEnabled,
-      overallMonthlyPaymentAmount,
-      loanHolidayEnabled,
-      loanHolidayStartDate,
-      loanHolidayDuration,
-      loanHolidayPayment,
-    ],
-  );
-
-  useEffect(() => {
-    setCalculationInputs(buildPayload());
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- run once on mount to show initial result
+  const [calcVersion, setCalcVersion] = useState(1);
 
   const handleCalculate = useCallback(() => {
-    setCalculationInputs(buildPayload());
-  }, [buildPayload]);
+    setCalcVersion((v) => v + 1);
+  }, []);
 
   const result = useMemo(
     () =>
-      calculationInputs
-        ? calculateCreditEarlyRepayment(calculationInputs)
-        : {
-            schedule: [],
-            monthlyPayment: 0,
-            totalInterest: 0,
-            totalPayment: 0,
-            totalPrincipal: 0,
-            overpaymentPercent: 0,
-            yearlyBreakdown: [],
-            cumulative: [],
-          },
-    [calculationInputs],
+      calculateCreditEarlyRepayment({
+        principal,
+        term,
+        termUnit,
+        issueDate,
+        annualRate,
+        rateChanges,
+        paymentType,
+        paymentDay,
+        firstPaymentInterestOnly,
+        skipFirstMonth,
+        increasePaymentToInterest,
+        roundPayment,
+        shiftWeekend,
+        paymentDayChange: {
+          enabled: paymentDayChanged,
+          date: paymentDayChangeDate,
+          chargeIntermediateInterest: paymentDayChargeInterest,
+        },
+        earlyRepayments: {
+          oneTime: oneTimeRepayments,
+          regular: regularRepayments,
+        },
+        overallMonthlyPaymentEnabled,
+        overallMonthlyPaymentAmount,
+        loanHoliday: {
+          enabled: loanHolidayEnabled,
+          startDate: loanHolidayStartDate,
+          durationMonths: loanHolidayDuration,
+          paymentAmount: loanHolidayPayment,
+        },
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- recompute only on explicit calculate click
+    [calcVersion],
   );
 
   const paymentDayOptions = [
@@ -1210,13 +1132,81 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     {t("calculator.results")}
                   </h2>
                   <CalculatorStats
-                    monthlyPayment={result.schedule[0]?.payment ?? 0}
+                    monthlyPayment={
+                      result.monthlyPayment > 0
+                        ? result.monthlyPayment
+                        : (result.schedule[0]?.payment ?? 0)
+                    }
                     totalInterest={result.totalInterest}
                     totalDebt={result.totalPayment}
                     overpaymentPercent={result.overpaymentPercent}
                     formatCurrency={formatCurrency}
                     testIdPrefix="cer-results"
                   />
+                  {result.totalEarlyRepayments > 0 && (
+                    <div className="mt-4 space-y-3">
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <p className="text-xs text-muted-foreground mb-1">
+                          {t(
+                            "calculator.creditEarly.summary.totalEarlyRepayments",
+                          )}
+                        </p>
+                        <p className="font-bold text-lg md:text-xl text-green-700">
+                          <span data-testid="cer-results-total-early">
+                            {formatCurrency(result.totalEarlyRepayments)}
+                          </span>
+                        </p>
+                      </div>
+                      {result.savingsFromEarlyRepayments > 0 && (
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {(() => {
+                            const years = Math.floor(
+                              result.termReductionMonths / 12,
+                            );
+                            const months = result.termReductionMonths % 12;
+                            const parts: string[] = [];
+                            if (years > 0) {
+                              parts.push(
+                                t("calculator.creditEarly.summary.yearsCount", {
+                                  count: years,
+                                }),
+                              );
+                            }
+                            if (months > 0) {
+                              parts.push(
+                                t(
+                                  "calculator.creditEarly.summary.monthsCount",
+                                  { count: months },
+                                ),
+                              );
+                            }
+                            const duration = parts.join(
+                              ` ${t("calculator.creditEarly.summary.and")} `,
+                            );
+                            if (duration) {
+                              return t(
+                                "calculator.creditEarly.summary.savingsText",
+                                {
+                                  savings: formatCurrency(
+                                    result.savingsFromEarlyRepayments,
+                                  ),
+                                  duration,
+                                },
+                              );
+                            }
+                            return t(
+                              "calculator.creditEarly.summary.savingsOnly",
+                              {
+                                savings: formatCurrency(
+                                  result.savingsFromEarlyRepayments,
+                                ),
+                              },
+                            );
+                          })()}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-6 md:space-y-8">
@@ -1224,6 +1214,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     title={t("calculator.charts.principalVsInterest")}
                     principal={result.totalPrincipal}
                     totalInterest={result.totalInterest}
+                    overpaymentPercent={result.overpaymentPercent}
                     formatCurrency={formatCurrency}
                   />
                   <BalanceChart

@@ -103,6 +103,9 @@ export type CreditEarlyRepaymentResult = {
   overpaymentPercent: number;
   yearlyBreakdown: ChartYearRow[];
   cumulative: CumulativeRow[];
+  totalEarlyRepayments: number;
+  savingsFromEarlyRepayments: number;
+  termReductionMonths: number;
 };
 
 const toDate = (value: string) => {
@@ -150,6 +153,15 @@ const shiftWeekendIfNeeded = (date: Date, enabled: boolean) => {
   }
   return date;
 };
+
+const daysBetween = (d1: Date, d2: Date): number =>
+  Math.max(0, Math.round((d2.getTime() - d1.getTime()) / 86400000));
+
+const isLeapYear = (year: number): boolean =>
+  (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+
+const daysInYear = (date: Date): number =>
+  isLeapYear(date.getFullYear()) ? 366 : 365;
 
 const calcAnnuityPayment = (
   balance: number,
@@ -281,6 +293,9 @@ export const calculateCreditEarlyRepayment = (
       overpaymentPercent: 0,
       yearlyBreakdown: [],
       cumulative: [],
+      totalEarlyRepayments: 0,
+      savingsFromEarlyRepayments: 0,
+      termReductionMonths: 0,
     };
   }
 
@@ -310,10 +325,11 @@ export const calculateCreditEarlyRepayment = (
 
   let balance = input.principal;
   let remainingMonths = termMonths;
-  let currentRate = input.annualRate / 100 / 12;
+  let currentAnnualRate = input.annualRate / 100;
+  let currentMonthlyRate = currentAnnualRate / 12;
   let currentMonthlyPayment =
     input.paymentType === "annuity"
-      ? calcAnnuityPayment(balance, currentRate, remainingMonths)
+      ? calcAnnuityPayment(balance, currentMonthlyRate, remainingMonths)
       : 0;
   let currentPrincipalPayment =
     input.paymentType === "differentiated"
@@ -337,6 +353,88 @@ export const calculateCreditEarlyRepayment = (
     input.loanHoliday?.enabled && holidayStart
       ? addMonths(holidayStart, input.loanHoliday.durationMonths)
       : null;
+
+  // Process early repayments that fall on or before the issue date.
+  // Calcus.ru applies these before any interest is calculated, reducing
+  // the balance so the first period accrues interest on the lower amount.
+  const issueDateEvents = [
+    ...oneTime
+      .filter((item) => item.dateObj.getTime() <= issueDate.getTime())
+      .map((item) => ({
+        amount: item.amount,
+        recalcMode: item.recalcMode,
+        nextInterestOnly: item.nextPaymentInterestOnly,
+      })),
+    ...regularOccurrences
+      .filter((item) => item.date.getTime() <= issueDate.getTime())
+      .map((item) => ({
+        amount: item.repayment.amount,
+        recalcMode: item.repayment.recalcMode,
+        nextInterestOnly: item.repayment.nextPaymentInterestOnly,
+      })),
+  ];
+
+  if (issueDateEvents.length > 0) {
+    let issueDateExtra = 0;
+    let issueDateRecalc: RecalcMode | null = null;
+    for (const evt of issueDateEvents) {
+      issueDateExtra += evt.amount;
+      if (evt.nextInterestOnly) {
+        nextPaymentInterestOnly = true;
+      }
+      if (evt.recalcMode === "term") {
+        issueDateRecalc = "term";
+      } else if (!issueDateRecalc) {
+        issueDateRecalc = "payment";
+      }
+    }
+
+    balance -= issueDateExtra;
+    if (balance < 0) {
+      balance = 0;
+    }
+
+    if (issueDateRecalc) {
+      if (input.paymentType === "annuity") {
+        if (issueDateRecalc === "term") {
+          const newTerm = calcAnnuityTerm(
+            balance,
+            currentMonthlyRate,
+            currentMonthlyPayment,
+          );
+          remainingMonths = newTerm || remainingMonths;
+        } else {
+          currentMonthlyPayment = calcAnnuityPayment(
+            balance,
+            currentMonthlyRate,
+            remainingMonths,
+          );
+        }
+      } else {
+        if (issueDateRecalc === "term") {
+          const newTerm = Math.ceil(balance / currentPrincipalPayment);
+          remainingMonths = newTerm || remainingMonths;
+        } else {
+          currentPrincipalPayment = balance / Math.max(1, remainingMonths);
+        }
+      }
+    }
+
+    totalPayment += issueDateExtra;
+    totalPrincipal += issueDateExtra;
+
+    schedule.push({
+      index: 0,
+      date: formatDate(issueDate),
+      payment: 0,
+      interest: 0,
+      principal: 0,
+      extraPayment: issueDateExtra,
+      balance,
+      rate: currentAnnualRate * 100,
+      note: "Early repayment on issue date",
+    });
+  }
 
   const maxIterations = termMonths + 240;
   for (let index = 1; index <= maxIterations && balance > 0; index += 1) {
@@ -367,7 +465,10 @@ export const calculateCreditEarlyRepayment = (
           addMonths(expectedFirst, 1),
           input.shiftWeekend,
         );
-        const intermediateInterest = balance * currentRate;
+        const intDays = daysBetween(prevPaymentDate, intermediateDate);
+        const intYearDays = daysInYear(intermediateDate);
+        const intermediateInterest =
+          (balance * currentAnnualRate * intDays) / intYearDays;
         totalInterest += intermediateInterest;
         totalPayment += intermediateInterest;
         schedule.push({
@@ -378,7 +479,7 @@ export const calculateCreditEarlyRepayment = (
           principal: 0,
           extraPayment: 0,
           balance: balance,
-          rate: currentRate * 12 * 100,
+          rate: currentAnnualRate * 100,
           note: "Intermediate interest payment",
         });
         prevPaymentDate = intermediateDate;
@@ -392,18 +493,19 @@ export const calculateCreditEarlyRepayment = (
       toDate(sortedRateChanges[rateChangeIndex].startDate) <= paymentDate
     ) {
       const change = sortedRateChanges[rateChangeIndex];
-      currentRate = change.rate / 100 / 12;
+      currentAnnualRate = change.rate / 100;
+      currentMonthlyRate = currentAnnualRate / 12;
       if (input.paymentType === "annuity") {
         if (change.recalcMode === "payment") {
           currentMonthlyPayment = calcAnnuityPayment(
             balance,
-            currentRate,
+            currentMonthlyRate,
             remainingMonths,
           );
         } else {
           const newTerm = calcAnnuityTerm(
             balance,
-            currentRate,
+            currentMonthlyRate,
             currentMonthlyPayment,
           );
           remainingMonths = newTerm || remainingMonths;
@@ -419,7 +521,10 @@ export const calculateCreditEarlyRepayment = (
       rateChangeIndex += 1;
     }
 
-    const interest = balance * currentRate;
+    const periodDays = daysBetween(prevPaymentDate, paymentDate);
+    const periodYearDays = daysInYear(paymentDate);
+    const interest =
+      (balance * currentAnnualRate * periodDays) / periodYearDays;
     const isHoliday =
       input.loanHoliday?.enabled &&
       holidayStart &&
@@ -539,14 +644,14 @@ export const calculateCreditEarlyRepayment = (
         if (recalcAfterExtra === "term") {
           const newTerm = calcAnnuityTerm(
             balance,
-            currentRate,
+            currentMonthlyRate,
             currentMonthlyPayment,
           );
           remainingMonths = newTerm || remainingMonths;
         } else {
           currentMonthlyPayment = calcAnnuityPayment(
             balance,
-            currentRate,
+            currentMonthlyRate,
             remainingMonths,
           );
         }
@@ -560,16 +665,6 @@ export const calculateCreditEarlyRepayment = (
       }
     }
 
-    if (input.paymentType === "annuity" && remainingMonths > 0) {
-      currentMonthlyPayment = calcAnnuityPayment(
-        balance,
-        currentRate,
-        remainingMonths,
-      );
-    } else if (input.paymentType === "differentiated" && remainingMonths > 0) {
-      currentPrincipalPayment = balance / Math.max(1, remainingMonths);
-    }
-
     schedule.push({
       index,
       date: formatDate(paymentDate),
@@ -578,7 +673,7 @@ export const calculateCreditEarlyRepayment = (
       principal: Math.max(0, principalPayment),
       extraPayment: extraPaymentTotal,
       balance,
-      rate: currentRate * 12 * 100,
+      rate: currentAnnualRate * 100,
       note,
     });
 
@@ -629,11 +724,44 @@ export const calculateCreditEarlyRepayment = (
   const totalInterestValue = schedule.length
     ? schedule.reduce((sum, row) => sum + row.interest, 0)
     : 0;
-  const totalPaymentValue = totalPrincipalValue + totalInterestValue;
+  const totalPaymentValue = schedule.length
+    ? schedule.reduce((sum, row) => sum + row.payment + row.extraPayment, 0)
+    : 0;
   const overpaymentPercent =
-    totalPrincipalValue > 0
-      ? (totalInterestValue / totalPrincipalValue) * 100
+    input.principal > 0
+      ? ((totalPaymentValue - input.principal) / input.principal) * 100
       : 0;
+
+  const totalEarlyRepayments = schedule.reduce(
+    (sum, row) => sum + row.extraPayment,
+    0,
+  );
+
+  let baselineTotalPayment = 0;
+  const initialMonthlyRate = input.annualRate / 100 / 12;
+  if (input.paymentType === "annuity") {
+    const baselinePayment = calcAnnuityPayment(
+      input.principal,
+      initialMonthlyRate,
+      termMonths,
+    );
+    baselineTotalPayment = baselinePayment * termMonths;
+  } else {
+    const basePrincipalPmt = input.principal / termMonths;
+    let bal = input.principal;
+    for (let i = 0; i < termMonths; i += 1) {
+      baselineTotalPayment += basePrincipalPmt + bal * initialMonthlyRate;
+      bal -= basePrincipalPmt;
+    }
+  }
+
+  const savingsFromEarlyRepayments = Math.max(
+    0,
+    baselineTotalPayment - totalPaymentValue,
+  );
+
+  const actualPaymentMonths = schedule.filter((row) => row.index > 0).length;
+  const termReductionMonths = Math.max(0, termMonths - actualPaymentMonths);
 
   return {
     schedule,
@@ -644,5 +772,8 @@ export const calculateCreditEarlyRepayment = (
     overpaymentPercent,
     yearlyBreakdown,
     cumulative,
+    totalEarlyRepayments,
+    savingsFromEarlyRepayments,
+    termReductionMonths,
   };
 };
