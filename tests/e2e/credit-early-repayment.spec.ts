@@ -212,11 +212,13 @@ const setBaseFields = async (
   if (await shiftWeekend.isChecked()) {
     await shiftWeekend.click();
   }
+  await page.getByTestId("cer-calculate").click();
 };
 
 test("annuity baseline", async ({ page }) => {
   await setBaseFields(page);
   await page.getByTestId("cer-payment-type-annuity").click();
+  await page.getByTestId("cer-calculate").click();
 
   const expected = simulateAnnuity({
     principal: 1_000_000,
@@ -243,6 +245,7 @@ test("differentiated baseline", async ({ page }) => {
     annualRate: 10,
   });
   await page.getByTestId("cer-payment-type-differentiated").click();
+  await page.getByTestId("cer-calculate").click();
 
   const expected = simulateDifferentiated({
     principal: 500_000,
@@ -273,6 +276,7 @@ test("rate change with payment recalculation", async ({ page }) => {
   await page.getByTestId("cer-rate-date-0").fill("2024-07-01");
   await page.getByTestId("cer-rate-value-0").fill("6");
   await page.getByTestId("cer-rate-recalc-0").selectOption("payment");
+  await page.getByTestId("cer-calculate").click();
 
   const expected = simulateAnnuity({
     principal: 800_000,
@@ -302,6 +306,7 @@ test("one-time early repayment reduces term", async ({ page }) => {
   await page.getByTestId("cer-one-time-amount").fill("50000");
   await page.getByTestId("cer-one-time-recalc").selectOption("term");
   await page.getByTestId("cer-one-time-add").click();
+  await page.getByTestId("cer-calculate").click();
 
   const expected = simulateAnnuity({
     principal: 600_000,
@@ -328,6 +333,7 @@ test("overall monthly payment applies extra", async ({ page }) => {
   await page.getByTestId("cer-payment-type-annuity").click();
   await page.getByText("Общий ежемесячный платеж").click();
   await page.getByTestId("cer-overall-payment-amount").fill("45000");
+  await page.getByTestId("cer-calculate").click();
 
   const expected = simulateAnnuity({
     principal: 400_000,
@@ -356,6 +362,7 @@ test("loan holiday affects totals", async ({ page }) => {
   await page.getByTestId("cer-holiday-start").fill("2024-06-01");
   await page.getByTestId("cer-holiday-duration").fill("2");
   await page.getByTestId("cer-holiday-payment").fill("0");
+  await page.getByTestId("cer-calculate").click();
 
   const expected = calculateCreditEarlyRepayment({
     principal: 300_000,
