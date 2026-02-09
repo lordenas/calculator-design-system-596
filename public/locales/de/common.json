@@ -142,6 +142,42 @@
       "description": "Dieser Rechner verwendet Standardformeln für präzise Ergebnisse. Die Berechnungen erfolgen lokal in Ihrem Browser.",
       "formula": "Formel",
       "formulaNote": "Dabei gilt: A = Betrag, P = Kapital, r = Zinssatz, t = Zeit"
+    },
+    "refinancing": {
+      "remainingDebt": "Restschuld",
+      "remainingTerm": "Restlaufzeit",
+      "currentRate": "Aktueller Zinssatz",
+      "perYear": "% pro Jahr",
+      "refinancingParams": "Refinanzierungsparameter",
+      "amountChanged": "Betrag hat sich geändert",
+      "newAmount": "Neuer Betrag",
+      "termChanged": "Laufzeit hat sich geändert",
+      "newTerm": "Neue Laufzeit",
+      "termUnit": "Zeiteinheit",
+      "rateChanged": "Zinssatz hat sich geändert",
+      "newRate": "Neuer Zinssatz",
+      "monthlyPayment": "Monatliche Rate",
+      "totalInterest": "Gesamtzinsen",
+      "afterRefinancing": "Nach Refinanzierung",
+      "monthlyPaymentWithRef": "Monatliche Rate nach Refinanzierung",
+      "totalInterestWithRef": "Gesamtzinsen mit Refinanzierung",
+      "savings": "Ersparnis",
+      "monthlySavings": "Monatliche Rate sinkt um {{amount}}",
+      "monthlyIncrease": "Monatliche Rate steigt um {{amount}}",
+      "interestSavings": "Gesamtzinsen sinken um {{amount}}",
+      "interestIncrease": "Gesamtzinsen steigen um {{amount}}",
+      "repaymentChartTitle": "Tilgungsplan: Tilgung und Zinsen nach Jahr",
+      "byYear": "Nach Jahr",
+      "byMonth": "Nach Monat",
+      "month": "Monat",
+      "monthShort": "M{{n}}",
+      "total": "Gesamt",
+      "exportExcel": "Excel herunterladen",
+      "exportPdfTable": "Tabelle als PDF",
+      "printTable": "Tabelle drucken",
+      "printFull": "Berechnung drucken",
+      "downloadPdfFull": "Berechnung als PDF",
+      "inputParameters": "Eingabeparameter"
     }
   },
   "calculatorNames": {
@@ -151,8 +187,10 @@
     "investment": "Investitionsrechner",
     "compound-interest": "Zinseszinsrechner",
     "loan": "Kreditrechner",
+    "credit-early-repayment": "Kreditrechner mit Sondertilgung",
     "breakeven": "Break-even-Rechner",
-    "utility": "Nebenkostenrechner"
+    "utility": "Nebenkostenrechner",
+    "refinancing": "Refinanzierungsrechner"
   },
   "calculatorDescriptions": {
     "mortgage": "Berechnen Sie monatliche Raten und Tilgungsplan",
@@ -161,8 +199,10 @@
     "investment": "Projizieren Sie Investitionsrenditen",
     "compound-interest": "Berechnen Sie Zinseszinsen auf Ersparnisse",
     "loan": "Berechnen Sie Kreditraten und Gesamtzinsen",
+    "credit-early-repayment": "Raten mit Sondertilgungen und Zinsänderungen berechnen",
     "breakeven": "Bestimmen Sie den Break-even-Punkt",
-    "utility": "Schätzen Sie monatliche Nebenkosten"
+    "utility": "Schätzen Sie monatliche Nebenkosten",
+    "refinancing": "Vergleichen Sie aktuellen Kredit mit Refinanzierungsbedingungen und Ersparnis"
   },
   "footer": {
     "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",

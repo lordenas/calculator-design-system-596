@@ -142,6 +142,42 @@
       "description": "Ce calculateur utilise des formules financières standard pour des résultats précis. Les calculs sont effectués localement dans votre navigateur.",
       "formula": "Formule",
       "formulaNote": "Où : A = Montant, P = Principal, r = Taux, t = Durée"
+    },
+    "refinancing": {
+      "remainingDebt": "Solde restant dû",
+      "remainingTerm": "Durée restante",
+      "currentRate": "Taux d'intérêt actuel",
+      "perYear": "% par an",
+      "refinancingParams": "Paramètres de refinancement",
+      "amountChanged": "Le montant a changé",
+      "newAmount": "Nouveau montant",
+      "termChanged": "La durée a changé",
+      "newTerm": "Nouvelle durée",
+      "termUnit": "Unité de durée",
+      "rateChanged": "Le taux a changé",
+      "newRate": "Nouveau taux",
+      "monthlyPayment": "Paiement mensuel",
+      "totalInterest": "Intérêts totaux",
+      "afterRefinancing": "Après refinancement",
+      "monthlyPaymentWithRef": "Paiement mensuel après refinancement",
+      "totalInterestWithRef": "Intérêts totaux avec refinancement",
+      "savings": "Économies",
+      "monthlySavings": "Le paiement mensuel diminue de {{amount}}",
+      "monthlyIncrease": "Le paiement mensuel augmente de {{amount}}",
+      "interestSavings": "Les intérêts totaux diminuent de {{amount}}",
+      "interestIncrease": "Les intérêts totaux augmentent de {{amount}}",
+      "repaymentChartTitle": "Tableau d'amortissement : capital et intérêts par année",
+      "byYear": "Par année",
+      "byMonth": "Par mois",
+      "month": "Mois",
+      "monthShort": "M{{n}}",
+      "total": "Total",
+      "exportExcel": "Télécharger Excel",
+      "exportPdfTable": "PDF du tableau",
+      "printTable": "Imprimer le tableau",
+      "printFull": "Imprimer le calcul",
+      "downloadPdfFull": "Télécharger le PDF du calcul",
+      "inputParameters": "Paramètres d'entrée"
     }
   },
   "calculatorNames": {
@@ -151,8 +187,10 @@
     "investment": "Calculateur d'investissement",
     "compound-interest": "Calculateur d'intérêts composés",
     "loan": "Calculateur de prêt",
+    "credit-early-repayment": "Calculateur de crédit avec remboursement anticipé",
     "breakeven": "Calculateur du seuil de rentabilité",
-    "utility": "Calculateur des coûts de services publics"
+    "utility": "Calculateur des coûts de services publics",
+    "refinancing": "Calculateur de refinancement"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculez les paiements mensuels et l'amortissement",
@@ -161,8 +199,10 @@
     "investment": "Projetez les rendements d'investissement",
     "compound-interest": "Calculez les intérêts composés",
     "loan": "Calculez les paiements et les intérêts totaux",
+    "credit-early-repayment": "Calculez les paiements avec remboursements anticipés et changement de taux",
     "breakeven": "Déterminez le seuil de rentabilité",
-    "utility": "Estimez les factures mensuelles"
+    "utility": "Estimez les factures mensuelles",
+    "refinancing": "Comparez le prêt actuel aux conditions de refinancement et voyez les économies"
   },
   "footer": {
     "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",

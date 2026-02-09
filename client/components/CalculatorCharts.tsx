@@ -142,6 +142,10 @@ interface InterestBreakdownChartProps {
   title?: string;
   formatCurrency?: CurrencyFormatter;
   formatCurrencyCompact?: CurrencyFormatter;
+  /** Optional formatter for X-axis ticks (e.g. month index → "М12") */
+  xAxisTickFormatter?: (value: number) => string;
+  /** X-axis tick interval (default 5 for yearly; use e.g. 11 for monthly to show every 12th) */
+  xAxisInterval?: number;
   data?: {
     year: number;
     balance: number;
@@ -154,6 +158,8 @@ export function InterestBreakdownChart({
   title = "Payment Breakdown",
   formatCurrency = defaultFormatCurrency,
   formatCurrencyCompact = defaultFormatCurrencyCompact,
+  xAxisTickFormatter,
+  xAxisInterval = 5,
   data,
 }: InterestBreakdownChartProps) {
   const { t } = useTranslation("common");
@@ -181,7 +187,12 @@ export function InterestBreakdownChart({
             stroke="hsl(var(--muted-foreground))"
             style={{ fontSize: "11px" }}
             tick={{ dy: 5 }}
-            interval={5}
+            interval={xAxisInterval}
+            tickFormatter={
+              xAxisTickFormatter
+                ? (value: number) => xAxisTickFormatter(value)
+                : undefined
+            }
           />
           <YAxis
             stroke="hsl(var(--muted-foreground))"

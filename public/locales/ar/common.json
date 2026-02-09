@@ -142,6 +142,42 @@
       "description": "تستخدم هذه الحاسبة صيغًا مالية قياسية للحصول على نتائج دقيقة. تتم الحسابات محليًا في المتصفح.",
       "formula": "المعادلة",
       "formulaNote": "حيث: A = المبلغ، P = الأصل، r = المعدل، t = الزمن"
+    },
+    "refinancing": {
+      "remainingDebt": "الرصيد المتبقي",
+      "remainingTerm": "المدة المتبقية",
+      "currentRate": "معدل الفائدة الحالي",
+      "perYear": "% سنوياً",
+      "refinancingParams": "معلمات إعادة التمويل",
+      "amountChanged": "تغير المبلغ",
+      "newAmount": "المبلغ الجديد",
+      "termChanged": "تغيرت المدة",
+      "newTerm": "المدة الجديدة",
+      "termUnit": "وحدة المدة",
+      "rateChanged": "تغير معدل الفائدة",
+      "newRate": "المعدل الجديد",
+      "monthlyPayment": "الدفعة الشهرية",
+      "totalInterest": "إجمالي الفوائد",
+      "afterRefinancing": "بعد إعادة التمويل",
+      "monthlyPaymentWithRef": "الدفعة الشهرية بعد إعادة التمويل",
+      "totalInterestWithRef": "إجمالي الفوائد مع إعادة التمويل",
+      "savings": "الادخار",
+      "monthlySavings": "تنخفض الدفعة الشهرية بمقدار {{amount}}",
+      "monthlyIncrease": "ترتفع الدفعة الشهرية بمقدار {{amount}}",
+      "interestSavings": "تنخفض الفوائد الإجمالية بمقدار {{amount}}",
+      "interestIncrease": "ترتفع الفوائد الإجمالية بمقدار {{amount}}",
+      "repaymentChartTitle": "جدول السداد: أصل الدين والفائدة حسب السنة",
+      "byYear": "حسب السنة",
+      "byMonth": "حسب الشهر",
+      "month": "الشهر",
+      "monthShort": "{{n}}",
+      "total": "المجموع",
+      "exportExcel": "تحميل Excel",
+      "exportPdfTable": "PDF الجدول",
+      "printTable": "طباعة الجدول",
+      "printFull": "طباعة الحساب",
+      "downloadPdfFull": "تحميل PDF الحساب",
+      "inputParameters": "معلمات الإدخال"
     }
   },
   "calculatorNames": {
@@ -151,8 +187,10 @@
     "investment": "حاسبة الاستثمار",
     "compound-interest": "حاسبة الفائدة المركبة",
     "loan": "حاسبة القرض",
+    "credit-early-repayment": "حاسبة الائتمان مع السداد المبكر",
     "breakeven": "حاسبة نقطة التعادل",
-    "utility": "حاسبة تكاليف المرافق"
+    "utility": "حاسبة تكاليف المرافق",
+    "refinancing": "حاسبة إعادة التمويل"
   },
   "calculatorDescriptions": {
     "mortgage": "احسب الدفعات الشهرية وجدول السداد",
@@ -161,8 +199,10 @@
     "investment": "توقّع عوائد الاستثمار بمرور الوقت",
     "compound-interest": "احسب الفائدة المكتسبة على المدخرات",
     "loan": "احسب دفعات القرض وإجمالي الفائدة",
+    "credit-early-repayment": "احسب الدفعات مع السداد المبكر وتغيير المعدل",
     "breakeven": "تحديد وقت تحقيق الربحية",
-    "utility": "تقدير فواتير المرافق الشهرية"
+    "utility": "تقدير فواتير المرافق الشهرية",
+    "refinancing": "قارن القرض الحالي بشروط إعادة التمويل وادخارك"
   },
   "footer": {
     "tagline": "حاسبات مجانية عبر الإنترنت للتمويل والضرائب والحسابات اليومية.",

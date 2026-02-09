@@ -148,7 +148,9 @@ export default async function Page({ params }: PageProps) {
                     <div className="flex items-start justify-between mb-2">
                       <div>
                         <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">
-                          {calc.name}
+                          {t(`calculatorNames.${calc.id}`, {
+                            defaultValue: calc.name,
+                          })}
                         </h3>
                       </div>
                       <div className="text-right">
@@ -158,7 +160,9 @@ export default async function Page({ params }: PageProps) {
                       </div>
                     </div>
                     <p className="text-muted-foreground text-xs flex-grow mb-3">
-                      {calc.description}
+                      {t(`calculatorDescriptions.${calc.id}`, {
+                        defaultValue: calc.description,
+                      })}
                     </p>
                     <span className="inline-flex items-center gap-1.5 text-accent font-medium text-xs group-hover:gap-2 transition-all">
                       <span>{t("category.open")}</span>

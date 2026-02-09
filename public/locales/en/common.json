@@ -216,6 +216,42 @@
         "monthsCount_other": "{{count}} months",
         "and": "and"
       }
+    },
+    "refinancing": {
+      "remainingDebt": "Remaining debt",
+      "remainingTerm": "Remaining term",
+      "currentRate": "Current interest rate",
+      "perYear": "% per year",
+      "refinancingParams": "Refinancing parameters",
+      "amountChanged": "Amount changed",
+      "newAmount": "New amount",
+      "termChanged": "Term changed",
+      "newTerm": "New term",
+      "termUnit": "Term unit",
+      "rateChanged": "Interest rate changed",
+      "newRate": "New rate",
+      "monthlyPayment": "Monthly payment",
+      "totalInterest": "Total interest",
+      "afterRefinancing": "After refinancing",
+      "monthlyPaymentWithRef": "Monthly payment after refinancing",
+      "totalInterestWithRef": "Total interest with refinancing",
+      "savings": "Savings",
+      "monthlySavings": "Monthly payment decreases by {{amount}}",
+      "monthlyIncrease": "Monthly payment increases by {{amount}}",
+      "interestSavings": "Total interest decreases by {{amount}}",
+      "interestIncrease": "Total interest increases by {{amount}}",
+      "repaymentChartTitle": "Repayment schedule: principal and interest by year",
+      "byYear": "By year",
+      "byMonth": "By month",
+      "month": "Month",
+      "monthShort": "M{{n}}",
+      "total": "Total",
+      "exportExcel": "Download Excel",
+      "exportPdfTable": "Table PDF",
+      "printTable": "Print table",
+      "printFull": "Print calculation",
+      "downloadPdfFull": "Download calculation PDF",
+      "inputParameters": "Input parameters"
     }
   },
   "calculatorNames": {
@@ -227,7 +263,8 @@
     "loan": "Loan Calculator",
     "credit-early-repayment": "Credit Early Repayment Calculator",
     "breakeven": "Break-Even Calculator",
-    "utility": "Utility Cost Calculator"
+    "utility": "Utility Cost Calculator",
+    "refinancing": "Refinancing Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -238,7 +275,8 @@
     "loan": "Calculate loan payments and total interest",
     "credit-early-repayment": "Calculate payments with early repayments and rate changes",
     "breakeven": "Determine when your business will be profitable",
-    "utility": "Estimate monthly utility bills"
+    "utility": "Estimate monthly utility bills",
+    "refinancing": "Compare current loan with refinancing terms and see savings"
   },
   "footer": {
     "tagline": "Free online calculators for finance, taxes, and everyday calculations.",

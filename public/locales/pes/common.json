@@ -142,6 +142,42 @@
       "description": "این ماشین‌حساب از فرمول‌های استاندارد مالی برای نتایج دقیق استفاده می‌کند. محاسبات به‌صورت محلی در مرورگر انجام می‌شود.",
       "formula": "فرمول",
       "formulaNote": "که در آن: A = مبلغ، P = اصل، r = نرخ، t = زمان"
+    },
+    "refinancing": {
+      "remainingDebt": "مانده بدهی",
+      "remainingTerm": "مدت باقی‌مانده",
+      "currentRate": "نرخ بهره فعلی",
+      "perYear": "% در سال",
+      "refinancingParams": "پارامترهای باز refinance وام",
+      "amountChanged": "مبلغ تغییر کرده",
+      "newAmount": "مبلغ جدید",
+      "termChanged": "مدت تغییر کرده",
+      "newTerm": "مدت جدید",
+      "termUnit": "واحد مدت",
+      "rateChanged": "نرخ بهره تغییر کرده",
+      "newRate": "نرخ جدید",
+      "monthlyPayment": "پرداخت ماهانه",
+      "totalInterest": "مجموع بهره",
+      "afterRefinancing": "پس از باز refinance وام",
+      "monthlyPaymentWithRef": "پرداخت ماهانه پس از باز refinance وام",
+      "totalInterestWithRef": "مجموع بهره با باز refinance وام",
+      "savings": "صرفه‌جویی",
+      "monthlySavings": "پرداخت ماهانه {{amount}} کمتر می‌شود",
+      "monthlyIncrease": "پرداخت ماهانه {{amount}} بیشتر می‌شود",
+      "interestSavings": "مجموع بهره {{amount}} کمتر می‌شود",
+      "interestIncrease": "مجموع بهره {{amount}} بیشتر می‌شود",
+      "repaymentChartTitle": "نمودار بازپرداخت: اصل بدهی و بهره به تفکیک سال",
+      "byYear": "به تفکیک سال",
+      "byMonth": "به تفکیک ماه",
+      "month": "ماه",
+      "monthShort": "م{{n}}",
+      "total": "جمع",
+      "exportExcel": "دانلود Excel",
+      "exportPdfTable": "PDF جدول",
+      "printTable": "چاپ جدول",
+      "printFull": "چاپ محاسبه",
+      "downloadPdfFull": "دانلود PDF محاسبه",
+      "inputParameters": "پارامترهای ورودی"
     }
   },
   "calculatorNames": {
@@ -151,8 +187,10 @@
     "investment": "ماشین‌حساب سرمایه‌گذاری",
     "compound-interest": "ماشین‌حساب سود مرکب",
     "loan": "ماشین‌حساب وام",
+    "credit-early-repayment": "ماشین‌حساب اعتبار با بازپرداخت زودهنگام",
     "breakeven": "ماشین‌حساب نقطه سر‌به‌سر",
-    "utility": "ماشین‌حساب هزینه‌های خدمات"
+    "utility": "ماشین‌حساب هزینه‌های خدمات",
+    "refinancing": "ماشین‌حساب باز refinance وام"
   },
   "calculatorDescriptions": {
     "mortgage": "محاسبه پرداخت‌های ماهانه و جدول بازپرداخت",
@@ -161,8 +199,10 @@
     "investment": "پیش‌بینی بازده سرمایه‌گذاری در طول زمان",
     "compound-interest": "محاسبه سود به‌دست‌آمده از پس‌انداز",
     "loan": "محاسبه اقساط و مجموع بهره",
+    "credit-early-repayment": "محاسبه پرداخت با بازپرداخت زودهنگام و تغییر نرخ",
     "breakeven": "تعیین زمان رسیدن به سودآوری",
-    "utility": "برآورد هزینه ماهانه خدمات"
+    "utility": "برآورد هزینه ماهانه خدمات",
+    "refinancing": "مقایسه وام فعلی با شرایط باز refinance وام و صرفه‌جویی"
   },
   "footer": {
     "tagline": "ماشین‌حساب‌های رایگان آنلاین برای امور مالی، مالیات و محاسبات روزمره.",

@@ -149,3 +149,26 @@
     @apply bg-muted rounded-full hover:bg-muted/80 transition-colors;
   }
 }
+
+/* Print: show only refinancing calculation area when printing full calculation */
+@media print {
+  body.print-refinancing-full * {
+    visibility: hidden;
+  }
+  body.print-refinancing-full .print-area-full,
+  body.print-refinancing-full .print-area-full * {
+    visibility: visible;
+  }
+  body.print-refinancing-full .print-area-full {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+  body.print-refinancing-full .print-area-full .overflow-x-auto {
+    max-height: none;
+    overflow: visible;
+  }
+}

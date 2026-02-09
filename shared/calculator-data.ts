@@ -118,6 +118,13 @@ export const popularCalculators: PopularCalculator[] = [
     category: "Finance",
     uses: 850000,
   },
+  {
+    id: "refinancing",
+    name: "Refinancing Calculator",
+    description: "Compare current loan with refinancing terms and see savings",
+    category: "Finance",
+    uses: 500000,
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -196,6 +203,17 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "early repayment loan calculator",
     ],
   },
+  refinancing: {
+    name: "Refinancing Calculator",
+    description:
+      "Calculate refinancing savings: compare current loan payments and interest with new terms.",
+    searches: [
+      "refinancing calculator",
+      "loan refinancing calculator",
+      "mortgage refinancing calculator",
+      "refinance calculator",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -245,6 +263,13 @@ export const calculatorsByCategory: Record<
       description: "Plan payments with early repayments and rate changes",
       uses: 620000,
       path: "/credit-early-repayment",
+    },
+    {
+      id: "refinancing",
+      name: "Refinancing Calculator",
+      description: "Compare current loan with refinancing terms and see savings",
+      uses: 500000,
+      path: "/refinancing",
     },
     {
       id: "loan",
@@ -309,6 +334,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "compound-interest": ["global", "us", "uk", "de", "fr", "ru", "iran"],
   loan: ["global", "us", "uk", "de", "fr", "ru", "iran"],
   "credit-early-repayment": ["global", "ru", "us", "uk", "de", "fr", "iran"],
+  refinancing: ["global", "ru", "us", "uk", "de", "fr", "iran"],
   breakeven: ["global", "us", "uk", "de", "fr"],
   utility: ["global", "us", "uk", "de", "fr", "ru", "iran"],
 };
