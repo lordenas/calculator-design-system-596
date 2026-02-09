@@ -252,6 +252,26 @@
       "printFull": "Print calculation",
       "downloadPdfFull": "Download calculation PDF",
       "inputParameters": "Input parameters"
+    },
+    "microloan": {
+      "amount": "Amount",
+      "loanTermDays": "Loan term (days)",
+      "rate": "Rate",
+      "ratePerDay": "% per day",
+      "ratePerMonth": "% per month",
+      "hasOverdue": "Has overdue",
+      "overduePeriod": "Overdue period",
+      "overdueDays": "days",
+      "overdueMonths": "months",
+      "overdueRate": "Overdue rate",
+      "penaltyAmount": "Penalty amount",
+      "interestAccrued": "Interest accrued",
+      "totalToRepay": "Total to repay",
+      "overdueInterest": "Overdue interest",
+      "overdueTotal": "Overdue total",
+      "grandTotal": "Grand total",
+      "day": "Day",
+      "chartTitle": "Interest accrual schedule"
     }
   },
   "calculatorNames": {
@@ -264,7 +284,11 @@
     "credit-early-repayment": "Credit Early Repayment Calculator",
     "breakeven": "Break-Even Calculator",
     "utility": "Utility Cost Calculator",
-    "refinancing": "Refinancing Calculator"
+    "refinancing": "Refinancing Calculator",
+    "microloan": "Microloan Calculator",
+    "microloan_us": "Payday Loan Calculator",
+    "microloan_uk": "Short-term Loan Calculator",
+    "microloan_global": "Microloan Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -276,7 +300,8 @@
     "credit-early-repayment": "Calculate payments with early repayments and rate changes",
     "breakeven": "Determine when your business will be profitable",
     "utility": "Estimate monthly utility bills",
-    "refinancing": "Compare current loan with refinancing terms and see savings"
+    "refinancing": "Compare current loan with refinancing terms and see savings",
+    "microloan": "Calculate microloan interest, overdue penalties, and total repayment"
   },
   "footer": {
     "tagline": "Free online calculators for finance, taxes, and everyday calculations.",

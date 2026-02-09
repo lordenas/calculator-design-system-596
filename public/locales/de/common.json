@@ -178,6 +178,26 @@
       "printFull": "Berechnung drucken",
       "downloadPdfFull": "Berechnung als PDF",
       "inputParameters": "Eingabeparameter"
+    },
+    "microloan": {
+      "amount": "Betrag",
+      "loanTermDays": "Laufzeit (Tage)",
+      "rate": "Zinssatz",
+      "ratePerDay": "% pro Tag",
+      "ratePerMonth": "% pro Monat",
+      "hasOverdue": "Überfällig",
+      "overduePeriod": "Überfälligkeitszeitraum",
+      "overdueDays": "Tage",
+      "overdueMonths": "Monate",
+      "overdueRate": "Überfälligkeitszinssatz",
+      "penaltyAmount": "Strafbetrag",
+      "interestAccrued": "Aufgelaufene Zinsen",
+      "totalToRepay": "Rückzahlungsbetrag",
+      "overdueInterest": "Überfälligkeitszinsen",
+      "overdueTotal": "Überfälligkeit gesamt",
+      "grandTotal": "Gesamtbetrag",
+      "day": "Tag",
+      "chartTitle": "Zinsaufschlagsplan"
     }
   },
   "calculatorNames": {
@@ -190,7 +210,9 @@
     "credit-early-repayment": "Kreditrechner mit Sondertilgung",
     "breakeven": "Break-even-Rechner",
     "utility": "Nebenkostenrechner",
-    "refinancing": "Refinanzierungsrechner"
+    "refinancing": "Refinanzierungsrechner",
+    "microloan": "Mikrokreditrechner",
+    "microloan_de": "Mikrokreditrechner"
   },
   "calculatorDescriptions": {
     "mortgage": "Berechnen Sie monatliche Raten und Tilgungsplan",
@@ -202,7 +224,8 @@
     "credit-early-repayment": "Raten mit Sondertilgungen und Zinsänderungen berechnen",
     "breakeven": "Bestimmen Sie den Break-even-Punkt",
     "utility": "Schätzen Sie monatliche Nebenkosten",
-    "refinancing": "Vergleichen Sie aktuellen Kredit mit Refinanzierungsbedingungen und Ersparnis"
+    "refinancing": "Vergleichen Sie aktuellen Kredit mit Refinanzierungsbedingungen und Ersparnis",
+    "microloan": "Berechnen Sie Zinsen, Überfälligkeitsstrafen und Gesamtrückzahlung"
   },
   "footer": {
     "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",

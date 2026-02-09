@@ -178,6 +178,26 @@
       "printFull": "طباعة الحساب",
       "downloadPdfFull": "تحميل PDF الحساب",
       "inputParameters": "معلمات الإدخال"
+    },
+    "microloan": {
+      "amount": "المبلغ",
+      "loanTermDays": "مدة القرض (أيام)",
+      "rate": "المعدل",
+      "ratePerDay": "% يومياً",
+      "ratePerMonth": "% شهرياً",
+      "hasOverdue": "يوجد تأخر",
+      "overduePeriod": "فترة التأخر",
+      "overdueDays": "أيام",
+      "overdueMonths": "أشهر",
+      "overdueRate": "معدل التأخر",
+      "penaltyAmount": "مبلغ الغرامة",
+      "interestAccrued": "الفائدة المتراكمة",
+      "totalToRepay": "المجموع للرد",
+      "overdueInterest": "فائدة التأخر",
+      "overdueTotal": "إجمالي التأخر",
+      "grandTotal": "المجموع الكلي",
+      "day": "اليوم",
+      "chartTitle": "جدول تراكم الفائدة"
     }
   },
   "calculatorNames": {
@@ -190,7 +210,9 @@
     "credit-early-repayment": "حاسبة الائتمان مع السداد المبكر",
     "breakeven": "حاسبة نقطة التعادل",
     "utility": "حاسبة تكاليف المرافق",
-    "refinancing": "حاسبة إعادة التمويل"
+    "refinancing": "حاسبة إعادة التمويل",
+    "microloan": "حاسبة القروض الصغيرة",
+    "microloan_iran": "حاسبة القروض الصغيرة"
   },
   "calculatorDescriptions": {
     "mortgage": "احسب الدفعات الشهرية وجدول السداد",
@@ -202,7 +224,8 @@
     "credit-early-repayment": "احسب الدفعات مع السداد المبكر وتغيير المعدل",
     "breakeven": "تحديد وقت تحقيق الربحية",
     "utility": "تقدير فواتير المرافق الشهرية",
-    "refinancing": "قارن القرض الحالي بشروط إعادة التمويل وادخارك"
+    "refinancing": "قارن القرض الحالي بشروط إعادة التمويل وادخارك",
+    "microloan": "احسب الفائدة والغرامات والمجموع للرد"
   },
   "footer": {
     "tagline": "حاسبات مجانية عبر الإنترنت للتمويل والضرائب والحسابات اليومية.",

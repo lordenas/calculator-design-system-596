@@ -178,6 +178,26 @@
       "printFull": "چاپ محاسبه",
       "downloadPdfFull": "دانلود PDF محاسبه",
       "inputParameters": "پارامترهای ورودی"
+    },
+    "microloan": {
+      "amount": "مبلغ",
+      "loanTermDays": "مدت وام (روز)",
+      "rate": "نرخ",
+      "ratePerDay": "% در روز",
+      "ratePerMonth": "% در ماه",
+      "hasOverdue": "تأخیر در پرداخت",
+      "overduePeriod": "دوره تأخیر",
+      "overdueDays": "روز",
+      "overdueMonths": "ماه",
+      "overdueRate": "نرخ تأخیر",
+      "penaltyAmount": "مبلغ جریمه",
+      "interestAccrued": "سود تعلق‌گرفته",
+      "totalToRepay": "مجموع بازپرداخت",
+      "overdueInterest": "سود تأخیر",
+      "overdueTotal": "مجموع تأخیر",
+      "grandTotal": "مجموع کل",
+      "day": "روز",
+      "chartTitle": "جدول تعلق سود"
     }
   },
   "calculatorNames": {
@@ -190,7 +210,9 @@
     "credit-early-repayment": "ماشین‌حساب اعتبار با بازپرداخت زودهنگام",
     "breakeven": "ماشین‌حساب نقطه سر‌به‌سر",
     "utility": "ماشین‌حساب هزینه‌های خدمات",
-    "refinancing": "ماشین‌حساب باز refinance وام"
+    "refinancing": "ماشین‌حساب باز refinance وام",
+    "microloan": "ماشین‌حساب وام خرد",
+    "microloan_iran": "ماشین‌حساب وام خرد"
   },
   "calculatorDescriptions": {
     "mortgage": "محاسبه پرداخت‌های ماهانه و جدول بازپرداخت",
@@ -202,7 +224,8 @@
     "credit-early-repayment": "محاسبه پرداخت با بازپرداخت زودهنگام و تغییر نرخ",
     "breakeven": "تعیین زمان رسیدن به سودآوری",
     "utility": "برآورد هزینه ماهانه خدمات",
-    "refinancing": "مقایسه وام فعلی با شرایط باز refinance وام و صرفه‌جویی"
+    "refinancing": "مقایسه وام فعلی با شرایط باز refinance وام و صرفه‌جویی",
+    "microloan": "محاسبه بهره، جریمه تأخیر و مجموع بازپرداخت"
   },
   "footer": {
     "tagline": "ماشین‌حساب‌های رایگان آنلاین برای امور مالی، مالیات و محاسبات روزمره.",

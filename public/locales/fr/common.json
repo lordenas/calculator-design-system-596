@@ -178,6 +178,26 @@
       "printFull": "Imprimer le calcul",
       "downloadPdfFull": "Télécharger le PDF du calcul",
       "inputParameters": "Paramètres d'entrée"
+    },
+    "microloan": {
+      "amount": "Montant",
+      "loanTermDays": "Durée du prêt (jours)",
+      "rate": "Taux",
+      "ratePerDay": "% par jour",
+      "ratePerMonth": "% par mois",
+      "hasOverdue": "Retard de paiement",
+      "overduePeriod": "Période de retard",
+      "overdueDays": "jours",
+      "overdueMonths": "mois",
+      "overdueRate": "Taux de retard",
+      "penaltyAmount": "Montant des pénalités",
+      "interestAccrued": "Intérêts courus",
+      "totalToRepay": "Total à rembourser",
+      "overdueInterest": "Intérêts de retard",
+      "overdueTotal": "Total retard",
+      "grandTotal": "Total général",
+      "day": "Jour",
+      "chartTitle": "Plan d'accumulation des intérêts"
     }
   },
   "calculatorNames": {
@@ -190,7 +210,9 @@
     "credit-early-repayment": "Calculateur de crédit avec remboursement anticipé",
     "breakeven": "Calculateur du seuil de rentabilité",
     "utility": "Calculateur des coûts de services publics",
-    "refinancing": "Calculateur de refinancement"
+    "refinancing": "Calculateur de refinancement",
+    "microloan": "Calculateur de micro-prêt",
+    "microloan_fr": "Calculateur de micro-prêt"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculez les paiements mensuels et l'amortissement",
@@ -202,7 +224,8 @@
     "credit-early-repayment": "Calculez les paiements avec remboursements anticipés et changement de taux",
     "breakeven": "Déterminez le seuil de rentabilité",
     "utility": "Estimez les factures mensuelles",
-    "refinancing": "Comparez le prêt actuel aux conditions de refinancement et voyez les économies"
+    "refinancing": "Comparez le prêt actuel aux conditions de refinancement et voyez les économies",
+    "microloan": "Calculez les intérêts, pénalités de retard et total à rembourser"
   },
   "footer": {
     "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",

@@ -125,6 +125,13 @@ export const popularCalculators: PopularCalculator[] = [
     category: "Finance",
     uses: 500000,
   },
+  {
+    id: "microloan",
+    name: "Payday Loan Calculator",
+    description: "Calculate microloan interest, overdue penalties, and total repayment",
+    category: "Finance",
+    uses: 750000,
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -214,6 +221,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "refinance calculator",
     ],
   },
+  microloan: {
+    name: "Microloan Calculator",
+    description:
+      "Calculate microloan or payday loan interest, overdue penalties, and total amount to repay.",
+    searches: [
+      "microloan calculator",
+      "payday loan calculator",
+      "short-term loan calculator",
+      "installment loan calculator",
+      "personal loan calculator",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -270,6 +289,13 @@ export const calculatorsByCategory: Record<
       description: "Compare current loan with refinancing terms and see savings",
       uses: 500000,
       path: "/refinancing",
+    },
+    {
+      id: "microloan",
+      name: "Payday Loan Calculator",
+      description: "Calculate microloan interest, overdue penalties, and total repayment",
+      uses: 750000,
+      path: "/microloan",
     },
     {
       id: "loan",
@@ -335,6 +361,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   loan: ["global", "us", "uk", "de", "fr", "ru", "iran"],
   "credit-early-repayment": ["global", "ru", "us", "uk", "de", "fr", "iran"],
   refinancing: ["global", "ru", "us", "uk", "de", "fr", "iran"],
+  microloan: ["global", "ru", "us", "uk", "de", "fr", "iran"],
   breakeven: ["global", "us", "uk", "de", "fr"],
   utility: ["global", "us", "uk", "de", "fr", "ru", "iran"],
 };
