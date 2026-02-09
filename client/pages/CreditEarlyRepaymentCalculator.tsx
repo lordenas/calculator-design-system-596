@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -57,6 +57,7 @@ import {
   exportTableToExcel,
   exportTableToPdf,
   printTable,
+  exportFullToPdf,
   type TableExportColumns,
   type TableTotals,
 } from "../lib/refinancing-export";
@@ -190,6 +191,8 @@ export default function CreditEarlyRepaymentCalculatorPage({
 
   const [calcVersion, setCalcVersion] = useState(1);
   const [schedulePeriod, setSchedulePeriod] = useState<SchedulePeriod>("year");
+  const [isCapturingPdf, setIsCapturingPdf] = useState(false);
+  const resultsCardRef = useRef<HTMLDivElement>(null);
 
   const handleCalculate = useCallback(() => {
     setCalcVersion((v) => v + 1);
@@ -392,6 +395,25 @@ export default function CreditEarlyRepaymentCalculatorPage({
       t("calculator.paymentBreakdown"),
     );
   }, [scheduleExportRows, scheduleTableTotals, schedulePeriod, exportColumns, formatCurrency, t]);
+  const handlePrintFull = useCallback(() => {
+    document.body.classList.add("print-refinancing-full");
+    window.print();
+    document.body.classList.remove("print-refinancing-full");
+  }, []);
+  const handleDownloadPdfFull = useCallback(async () => {
+    if (!resultsCardRef.current) return;
+    setIsCapturingPdf(true);
+    await new Promise((r) => setTimeout(r, 350));
+    try {
+      await exportFullToPdf(
+        resultsCardRef.current,
+        "credit-early-repayment-calculation.pdf",
+        2,
+      );
+    } finally {
+      setIsCapturingPdf(false);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -1256,10 +1278,56 @@ export default function CreditEarlyRepaymentCalculatorPage({
               </div>
 
               <div className="space-y-6 md:space-y-8">
+                <div ref={resultsCardRef} className="print-area-full space-y-6 md:space-y-8">
                 <div className="bg-white border border-border rounded-xl p-4 md:p-6">
-                  <h2 className="text-base font-bold text-foreground mb-4">
-                    {t("calculator.results")}
-                  </h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 className="text-base font-bold text-foreground">
+                      {t("calculator.results")}
+                    </h2>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={handlePrintFull}
+                        className="px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                      >
+                        {t("calculator.refinancing.printFull")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleDownloadPdfFull}
+                        className="px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                      >
+                        {t("calculator.refinancing.downloadPdfFull")}
+                      </button>
+                    </div>
+                  </div>
+                  {isCapturingPdf && (
+                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border">
+                      <h3 className="text-sm font-semibold text-foreground mb-2">
+                        {t("calculator.refinancing.inputParameters")}
+                      </h3>
+                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                        <div>
+                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.loanAmount")}: </dt>
+                          <dd className="inline font-medium">{formatCurrency(principal, 0)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.rate")}: </dt>
+                          <dd className="inline font-medium">{annualRate}%</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.term")}: </dt>
+                          <dd className="inline font-medium">
+                            {term} {termUnit === "years" ? t("calculator.years") : t("calculator.months")}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.date")}: </dt>
+                          <dd className="inline font-medium">{issueDate}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  )}
                   <CalculatorStats
                     monthlyPayment={
                       result.monthlyPayment > 0
@@ -1338,40 +1406,12 @@ export default function CreditEarlyRepaymentCalculatorPage({
                   )}
                 </div>
 
-                <div className="space-y-6 md:space-y-8">
-                  <PrincipalInterestChart
-                    title={t("calculator.charts.principalVsInterest")}
-                    principal={result.totalPrincipal}
-                    totalInterest={result.totalInterest}
-                    overpaymentPercent={result.overpaymentPercent}
-                    formatCurrency={formatCurrency}
-                  />
-                  <BalanceChart
-                    title={t("calculator.charts.balanceOverTime")}
-                    formatCurrency={formatCurrency}
-                    formatCurrencyCompact={formatCurrencyCompact}
-                    data={result.yearlyBreakdown}
-                  />
-                  <InterestBreakdownChart
-                    title={t("calculator.charts.annualBreakdown")}
-                    formatCurrency={formatCurrency}
-                    formatCurrencyCompact={formatCurrencyCompact}
-                    data={result.yearlyBreakdown}
-                  />
-                  <CumulativeChart
-                    title={t("calculator.charts.cumulative")}
-                    formatCurrency={formatCurrency}
-                    formatCurrencyCompact={formatCurrencyCompact}
-                    data={result.cumulative}
-                  />
-                </div>
-
                 <div className="bg-white border border-border rounded-xl p-4 md:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <h3 className="font-semibold text-sm text-foreground">
                       {t("calculator.paymentBreakdown")}
                     </h3>
-                    {scheduleExportRows.length > 0 && (
+                    {scheduleExportRows.length > 0 && !isCapturingPdf && (
                       <div className="flex flex-wrap items-center gap-2">
                         <div className="flex rounded-md border border-border overflow-hidden">
                           <button
@@ -1426,7 +1466,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     )}
                   </div>
                   {scheduleExportRows.length > 0 && (
-                    <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+                    <div className={cn("overflow-x-auto", isCapturingPdf ? "" : "max-h-[420px] overflow-y-auto")}>
                       <table className="w-full text-xs">
                         <caption className="sr-only">
                           {t("calculator.paymentBreakdown")}
@@ -1571,6 +1611,35 @@ export default function CreditEarlyRepaymentCalculatorPage({
                       </table>
                     </div>
                   )}
+                </div>
+                </div>
+
+                <div className="space-y-6 md:space-y-8">
+                  <PrincipalInterestChart
+                    title={t("calculator.charts.principalVsInterest")}
+                    principal={result.totalPrincipal}
+                    totalInterest={result.totalInterest}
+                    overpaymentPercent={result.overpaymentPercent}
+                    formatCurrency={formatCurrency}
+                  />
+                  <BalanceChart
+                    title={t("calculator.charts.balanceOverTime")}
+                    formatCurrency={formatCurrency}
+                    formatCurrencyCompact={formatCurrencyCompact}
+                    data={result.yearlyBreakdown}
+                  />
+                  <InterestBreakdownChart
+                    title={t("calculator.charts.annualBreakdown")}
+                    formatCurrency={formatCurrency}
+                    formatCurrencyCompact={formatCurrencyCompact}
+                    data={result.yearlyBreakdown}
+                  />
+                  <CumulativeChart
+                    title={t("calculator.charts.cumulative")}
+                    formatCurrency={formatCurrency}
+                    formatCurrencyCompact={formatCurrencyCompact}
+                    data={result.cumulative}
+                  />
                 </div>
               </div>
             </div>
