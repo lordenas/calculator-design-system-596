@@ -218,7 +218,7 @@ export default function Index() {
                       <div className="flex items-start justify-between mb-2">
                         <div>
                           <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">
-                            {calc.name}
+                            {t(`calculatorNames.${calc.id}`, { defaultValue: calc.name })}
                           </h3>
                           <p className="text-xs font-medium text-muted-foreground mt-0.5">
                             {t(`category.${calc.category.toLowerCase()}`)}
@@ -231,7 +231,7 @@ export default function Index() {
                         </div>
                       </div>
                       <p className="text-muted-foreground text-xs flex-grow mb-3">
-                        {calc.description}
+                        {t(`calculatorDescriptions.${calc.id}`, { defaultValue: calc.description })}
                       </p>
                       <span className="inline-flex items-center gap-1.5 text-accent font-medium text-xs group-hover:gap-2 transition-all">
                         <span>{t("home.popular.open")}</span>
