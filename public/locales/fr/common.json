@@ -291,7 +291,8 @@
     "refinancing": "Calculateur de refinancement",
     "microloan": "Calculateur de micro-prêt",
     "microloan_fr": "Calculateur de micro-prêt",
-    "inflation": "Calculateur d'inflation"
+    "inflation": "Calculateur d'inflation",
+    "vat": "Calculateur TVA"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculez les paiements mensuels et l'amortissement",
@@ -305,7 +306,23 @@
     "utility": "Estimez les factures mensuelles",
     "refinancing": "Comparez le prêt actuel aux conditions de refinancement et voyez les économies",
     "microloan": "Calculez les intérêts, pénalités de retard et total à rembourser",
-    "inflation": "Calculez l'inflation et l'évolution des prix sur une période"
+    "inflation": "Calculez l'inflation et l'évolution des prix sur une période",
+    "vat": "Calculez la TVA : ajouter ou extraire la taxe par pays"
+  },
+  "vat": {
+    "amount": "Montant",
+    "mode": "Mode de calcul",
+    "modeAdd": "Ajouter la TVA",
+    "modeExclude": "Extraire la TVA",
+    "country": "Pays (taux)",
+    "rate": "Taux",
+    "enterAmount": "Saisissez un montant.",
+    "result": { "amountExcl": "Montant HT", "vatAmount": "TVA", "amountWithVat": "Montant TTC" },
+    "exportPdf": "Télécharger PDF",
+    "exportExcel": "Exporter Excel",
+    "usSalesTaxNote": "Aux États-Unis, taxe par État ; taux indicatif.",
+    "countryName": { "it": "Italie", "be": "Belgique" },
+    "taxName": { "default": "TVA" }
   },
   "footer": {
     "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",
@@ -364,6 +381,9 @@
     },
     "inflation": {
       "titleInCountry": "Calculateur d'inflation en {{country}}"
+    },
+    "vat": {
+      "titleInCountry": "Calculateur TVA — {{country}}"
     }
   },
   "legal": {

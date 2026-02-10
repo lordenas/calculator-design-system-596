@@ -139,6 +139,14 @@ export const popularCalculators: PopularCalculator[] = [
     category: "Finance",
     uses: 900000,
   },
+  {
+    id: "vat",
+    name: "VAT Calculator",
+    description: "Calculate VAT, add or exclude tax by country",
+    category: "Taxes",
+    uses: 800000,
+    path: "/vat",
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -252,6 +260,20 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "CPI calculator",
     ],
   },
+  vat: {
+    name: "VAT Calculator",
+    description:
+      "Calculate VAT or sales tax: add tax to amount or exclude tax from amount. Select country for automatic rate.",
+    searches: [
+      "VAT calculator",
+      "calculator НДС",
+      "НДС онлайн",
+      "MwSt Rechner",
+      "Mehrwertsteuer Berechnen",
+      "VAT rates EU calculator",
+      "sales tax calculator",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -343,6 +365,13 @@ export const calculatorsByCategory: Record<
       description: "Estimate your tax return and filing status",
       uses: 1800000,
     },
+    {
+      id: "vat",
+      name: "VAT Calculator",
+      description: "Calculate VAT, add or exclude tax by country",
+      uses: 800000,
+      path: "/vat",
+    },
   ],
   salary: [
     {
@@ -413,6 +442,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   refinancing: allCountries,
   microloan: allCountries,
   inflation: allCountries,
+  vat: allCountries,
   breakeven: allCountries,
   utility: allCountries,
 };

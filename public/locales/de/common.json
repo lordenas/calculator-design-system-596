@@ -291,7 +291,8 @@
     "refinancing": "Refinanzierungsrechner",
     "microloan": "Mikrokreditrechner",
     "microloan_de": "Mikrokreditrechner",
-    "inflation": "Inflationsrechner"
+    "inflation": "Inflationsrechner",
+    "vat": "MwSt-Rechner"
   },
   "calculatorDescriptions": {
     "mortgage": "Berechnen Sie monatliche Raten und Tilgungsplan",
@@ -305,7 +306,23 @@
     "utility": "Schätzen Sie monatliche Nebenkosten",
     "refinancing": "Vergleichen Sie aktuellen Kredit mit Refinanzierungsbedingungen und Ersparnis",
     "microloan": "Berechnen Sie Zinsen, Überfälligkeitsstrafen und Gesamtrückzahlung",
-    "inflation": "Inflationsrate und Preisänderung über die Zeit berechnen"
+    "inflation": "Inflationsrate und Preisänderung über die Zeit berechnen",
+    "vat": "MwSt oder Umsatzsteuer berechnen: Aufschlagen oder herausrechnen nach Land"
+  },
+  "vat": {
+    "amount": "Betrag",
+    "mode": "Berechnungsart",
+    "modeAdd": "MwSt aufschlagen",
+    "modeExclude": "MwSt herausrechnen",
+    "country": "Land (Steuersatz)",
+    "rate": "Satz",
+    "enterAmount": "Betrag eingeben für Ergebnis.",
+    "result": { "amountExcl": "Betrag ohne MwSt", "vatAmount": "MwSt-Betrag", "amountWithVat": "Betrag mit MwSt" },
+    "exportPdf": "PDF herunterladen",
+    "exportExcel": "Excel exportieren",
+    "usSalesTaxNote": "In den USA gilt Umsatzsteuer je Bundesstaat; Satz ist Richtwert.",
+    "countryName": { "it": "Italien", "be": "Belgien" },
+    "taxName": { "default": "MwSt" }
   },
   "footer": {
     "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",
@@ -364,6 +381,9 @@
     },
     "inflation": {
       "titleInCountry": "Inflationsrechner in {{country}}"
+    },
+    "vat": {
+      "titleInCountry": "MwSt-Rechner — {{country}}"
     }
   },
   "legal": {

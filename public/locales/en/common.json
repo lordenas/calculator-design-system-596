@@ -367,7 +367,8 @@
     "microloan_us": "Payday Loan Calculator",
     "microloan_uk": "Short-term Loan Calculator",
     "microloan_global": "Microloan Calculator",
-    "inflation": "Inflation Calculator"
+    "inflation": "Inflation Calculator",
+    "vat": "VAT Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -381,7 +382,76 @@
     "utility": "Estimate monthly utility bills",
     "refinancing": "Compare current loan with refinancing terms and see savings",
     "microloan": "Calculate microloan interest, overdue penalties, and total repayment",
-    "inflation": "Calculate inflation and price change over time"
+    "inflation": "Calculate inflation and price change over time",
+    "vat": "Calculate VAT or sales tax: add or exclude tax by country"
+  },
+  "vat": {
+    "amount": "Amount",
+    "mode": "Calculation mode",
+    "modeAdd": "Add VAT to amount",
+    "modeExclude": "Exclude VAT from amount",
+    "country": "Country (for tax rate)",
+    "rate": "Rate",
+    "enterAmount": "Enter an amount to see results.",
+    "result": {
+      "amountExcl": "Amount without VAT",
+      "vatAmount": "VAT amount",
+      "amountWithVat": "Amount with VAT"
+    },
+    "exportPdf": "Download PDF",
+    "exportExcel": "Export Excel",
+    "usSalesTaxNote": "US uses state sales tax; rate is approximate.",
+    "countryName": {
+      "it": "Italy",
+      "be": "Belgium"
+    },
+    "taxName": {
+      "default": "VAT",
+      "de": "VAT (MwSt)",
+      "fr": "TVA",
+      "it": "IVA",
+      "es": "IVA",
+      "pl": "VAT",
+      "nl": "BTW",
+      "se": "Moms",
+      "be": "TVA/BTW",
+      "uk": "VAT",
+      "us": "Sales tax",
+      "ru": "VAT (НДС)",
+      "ua": "VAT (ПДВ)",
+      "kz": "VAT (НДС)",
+      "by": "VAT (НДС)",
+      "in": "GST",
+      "ae": "VAT",
+      "sa": "VAT",
+      "qa": "VAT",
+      "eg": "VAT",
+      "br": "VAT/ICMS"
+    },
+    "about": {
+      "title": "About the VAT calculator",
+      "paragraph": "VAT (Value Added Tax), also known as GST or sales tax in some countries, is a consumption tax applied to goods and services. This calculator helps you add VAT to a net amount or extract VAT from a gross amount using the standard rate for your chosen country."
+    },
+    "formulas": {
+      "title": "Formulas",
+      "addFormula": "Amount with VAT = Amount without VAT × (1 + Rate / 100)",
+      "excludeFormula": "Amount without VAT = Amount with VAT ÷ (1 + Rate / 100). VAT amount = Amount with VAT − Amount without VAT."
+    },
+    "ratesTable": {
+      "title": "VAT rates by country",
+      "country": "Country",
+      "taxName": "Tax name",
+      "standardRate": "Standard rate (%)",
+      "reducedRates": "Reduced rates"
+    },
+    "ru": {
+      "ratesTitle": "VAT rates in Russia",
+      "rates20": "20% — general rate (most goods and services).",
+      "rates10": "10% — food, children's goods, medical products, printed matter.",
+      "rates0": "0% — exports, international transport, and certain other operations.",
+      "historyTitle": "VAT rate history (Russia)",
+      "usn": "Simplified tax system (USN): businesses on USN are generally not VAT payers (with exceptions). Thresholds and rules may change; check current legislation for 2025–2026."
+    }
   },
   "footer": {
     "tagline": "Free online calculators for finance, taxes, and everyday calculations.",
@@ -440,6 +510,9 @@
     },
     "inflation": {
       "titleInCountry": "Inflation Calculator in {{country}}"
+    },
+    "vat": {
+      "titleInCountry": "VAT Calculator — {{country}}"
     }
   },
   "legal": {
