@@ -39,6 +39,29 @@
   "header": {
     "searchPlaceholder": "جستجوی ماشین‌حساب‌ها..."
   },
+  "accessibility": {
+    "toggleLabel": "حالت دسترسی‌پذیری",
+    "toggleDescription": "اعمال پروفایل دسترسی‌پذیری برای منطقه شما (کنتراست، فوکوس، کاهش حرکت)",
+    "currentProfile": "پروفایل: {{profile}}",
+    "openMenu": "باز کردن گزینه‌های دسترسی‌پذیری",
+    "profileLabel": "پروفایل دسترسی‌پذیری",
+    "useDefault": "پیش‌فرض برای منطقه",
+    "contrastHigh": "کنتراست بالا",
+    "contrastDefault": "کنتراست پیش‌فرض",
+    "contrastBlackWhite": "سیاه/سفید",
+    "motionReduce": "کاهش حرکت",
+    "motionDefault": "حرکت پیش‌فرض",
+    "fontScaleLarge": "متن بزرگ‌تر",
+    "fontScaleDefault": "اندازه متن پیش‌فرض",
+    "fontScaleXLarge": "بزرگ‌ترین متن",
+    "profile_EN301549_WCAG21_AA": "اتحادیه اروپا (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "بریتانیا (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "ایالات متحده (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "منطقه عربی (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "CIS (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "ایران (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "پیش‌فرض (WCAG 2.1 AA)"
+  },
   "nav": {
     "calculators": "ماشین‌حساب‌ها",
     "categories": "دسته‌بندی‌ها",

@@ -39,6 +39,29 @@
   "header": {
     "searchPlaceholder": "Rechner suchen..."
   },
+  "accessibility": {
+    "toggleLabel": "Barrierefreiheitsmodus",
+    "toggleDescription": "Barrierefreiheitsprofil für Ihre Region anwenden (Kontrast, Fokus, weniger Bewegung)",
+    "currentProfile": "Profil: {{profile}}",
+    "openMenu": "Barrierefreiheitsoptionen öffnen",
+    "profileLabel": "Barrierefreiheitsprofil",
+    "useDefault": "Standard für Region",
+    "contrastHigh": "Hoher Kontrast",
+    "contrastDefault": "Standardkontrast",
+    "contrastBlackWhite": "Schwarz/Weiß",
+    "motionReduce": "Weniger Bewegung",
+    "motionDefault": "Standardbewegung",
+    "fontScaleLarge": "Größerer Text",
+    "fontScaleDefault": "Standardtextgröße",
+    "fontScaleXLarge": "Sehr großer Text",
+    "profile_EN301549_WCAG21_AA": "EU (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "UK (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "USA (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "Arabische Region (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "GUS (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "Iran (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "Standard (WCAG 2.1 AA)"
+  },
   "nav": {
     "calculators": "Rechner",
     "categories": "Kategorien",

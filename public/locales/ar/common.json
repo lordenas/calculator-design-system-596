@@ -39,6 +39,29 @@
   "header": {
     "searchPlaceholder": "ابحث عن الحاسبات..."
   },
+  "accessibility": {
+    "toggleLabel": "وضع إمكانية الوصول",
+    "toggleDescription": "تطبيق ملف إمكانية الوصول لمنطقتك (تباين، تركيز، تقليل الحركة)",
+    "currentProfile": "الملف: {{profile}}",
+    "openMenu": "فتح خيارات إمكانية الوصول",
+    "profileLabel": "ملف إمكانية الوصول",
+    "useDefault": "الافتراضي للمنطقة",
+    "contrastHigh": "تباين عالٍ",
+    "contrastDefault": "تباين افتراضي",
+    "contrastBlackWhite": "أسود/أبيض",
+    "motionReduce": "تقليل الحركة",
+    "motionDefault": "حركة افتراضية",
+    "fontScaleLarge": "نص أكبر",
+    "fontScaleDefault": "حجم نص افتراضي",
+    "fontScaleXLarge": "نص كبير جداً",
+    "profile_EN301549_WCAG21_AA": "الاتحاد الأوروبي (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "المملكة المتحدة (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "الولايات المتحدة (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "المنطقة العربية (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "دول الاتحاد (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "إيران (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "افتراضي (WCAG 2.1 AA)"
+  },
   "nav": {
     "calculators": "الحاسبات",
     "categories": "الفئات",

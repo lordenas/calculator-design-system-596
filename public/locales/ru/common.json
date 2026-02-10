@@ -39,6 +39,29 @@
   "header": {
     "searchPlaceholder": "Поиск калькуляторов..."
   },
+  "accessibility": {
+    "toggleLabel": "Режим доступности",
+    "toggleDescription": "Применить профиль доступности для вашего региона (контраст, фокус, меньше движения)",
+    "currentProfile": "Профиль: {{profile}}",
+    "openMenu": "Открыть настройки доступности",
+    "profileLabel": "Профиль доступности",
+    "useDefault": "По умолчанию для региона",
+    "contrastHigh": "Высокий контраст",
+    "contrastDefault": "Обычный контраст",
+    "contrastBlackWhite": "Чёрно-белый",
+    "motionReduce": "Меньше движения",
+    "motionDefault": "Обычная анимация",
+    "fontScaleLarge": "Крупный текст",
+    "fontScaleDefault": "Обычный размер текста",
+    "fontScaleXLarge": "Очень крупный текст",
+    "profile_EN301549_WCAG21_AA": "ЕС (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "Великобритания (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "США (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "Арабский регион (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "СНГ (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "Иран (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "По умолчанию (WCAG 2.1 AA)"
+  },
   "nav": {
     "calculators": "Калькуляторы",
     "categories": "Категории",

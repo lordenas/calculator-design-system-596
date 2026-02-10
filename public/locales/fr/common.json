@@ -39,6 +39,29 @@
   "header": {
     "searchPlaceholder": "Rechercher des calculateurs..."
   },
+  "accessibility": {
+    "toggleLabel": "Mode accessibilité",
+    "toggleDescription": "Appliquer le profil d'accessibilité pour votre région (contraste, focus, réduction des animations)",
+    "currentProfile": "Profil : {{profile}}",
+    "openMenu": "Ouvrir les options d'accessibilité",
+    "profileLabel": "Profil d'accessibilité",
+    "useDefault": "Par défaut pour la région",
+    "contrastHigh": "Contraste élevé",
+    "contrastDefault": "Contraste par défaut",
+    "contrastBlackWhite": "Noir/blanc",
+    "motionReduce": "Réduire les animations",
+    "motionDefault": "Animations par défaut",
+    "fontScaleLarge": "Texte agrandi",
+    "fontScaleDefault": "Taille de texte par défaut",
+    "fontScaleXLarge": "Très grand texte",
+    "profile_EN301549_WCAG21_AA": "UE (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "Royaume-Uni (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "États-Unis (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "Région arabe (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "CEI (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "Iran (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "Par défaut (WCAG 2.1 AA)"
+  },
   "nav": {
     "calculators": "Calculateurs",
     "categories": "Catégories",

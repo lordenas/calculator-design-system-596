@@ -150,6 +150,116 @@
   }
 }
 
+/* Accessibility: stronger focus visibility when any profile is active */
+[data-a11y-profile] :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+[data-a11y-profile] :focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Accessibility: high-contrast token overrides */
+[data-a11y-contrast="high"] {
+  --muted-foreground: 0 0% 25%;
+  --border: 0 0% 80%;
+  --input-border: 0 0% 75%;
+}
+.dark[data-a11y-contrast="high"],
+[data-a11y-contrast="high"].dark {
+  --muted-foreground: 0 0% 85%;
+  --border: 234 20% 50%;
+  --input-border: 234 20% 55%;
+}
+
+/* Accessibility: black/white (maximum contrast) */
+[data-a11y-contrast="bw"] {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 0%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 20%;
+  --accent: 0 0% 0%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 80%;
+  --input: 0 0% 100%;
+  --input-border: 0 0% 60%;
+  --ring: 0 0% 0%;
+}
+.dark[data-a11y-contrast="bw"],
+[data-a11y-contrast="bw"].dark {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 0%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 0%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 18%;
+  --muted-foreground: 0 0% 90%;
+  --accent: 0 0% 100%;
+  --accent-foreground: 0 0% 0%;
+  --border: 0 0% 30%;
+  --input: 0 0% 8%;
+  --input-border: 0 0% 40%;
+  --ring: 0 0% 100%;
+}
+
+/* Accessibility: reduced motion (system preference or profile) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+[data-a11y-motion="reduce"],
+[data-a11y-motion="reduce"] *,
+[data-a11y-motion="reduce"] *::before,
+[data-a11y-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+[data-a11y-motion="reduce"] html {
+  scroll-behavior: auto;
+}
+
+/* Accessibility: larger text / line-height when font scale is large */
+[data-a11y-fontscale="large"] {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+[data-a11y-fontscale="large"] body {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Accessibility: extra-large text */
+[data-a11y-fontscale="xlarge"] {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+[data-a11y-fontscale="xlarge"] body {
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* Print: show only refinancing calculation area when printing full calculation */
 @media print {
   body.print-refinancing-full * {

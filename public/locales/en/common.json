@@ -39,6 +39,29 @@
   "header": {
     "searchPlaceholder": "Search calculators..."
   },
+  "accessibility": {
+    "toggleLabel": "Accessibility mode",
+    "toggleDescription": "Apply accessibility profile for your region (contrast, focus, reduced motion)",
+    "currentProfile": "Profile: {{profile}}",
+    "openMenu": "Open accessibility options",
+    "profileLabel": "Accessibility profile",
+    "useDefault": "Use default for region",
+    "contrastHigh": "High contrast",
+    "contrastDefault": "Default contrast",
+    "contrastBlackWhite": "Black/white",
+    "motionReduce": "Reduce motion",
+    "motionDefault": "Default motion",
+    "fontScaleLarge": "Larger text",
+    "fontScaleDefault": "Default text size",
+    "fontScaleXLarge": "Largest text",
+    "profile_EN301549_WCAG21_AA": "EU (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "UK (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "US (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "Arabic region (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "CIS (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "Iran (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "Default (WCAG 2.1 AA)"
+  },
   "nav": {
     "calculators": "Calculators",
     "categories": "Categories",
