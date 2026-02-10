@@ -322,7 +322,31 @@
     "exportExcel": "Excel exportieren",
     "usSalesTaxNote": "In den USA gilt Umsatzsteuer je Bundesstaat; Satz ist Richtwert.",
     "countryName": { "it": "Italien", "be": "Belgien" },
-    "taxName": { "default": "MwSt" }
+    "taxName": { "default": "MwSt" },
+    "about": {
+      "title": "Über den MwSt-Rechner",
+      "paragraph": "Die Mehrwertsteuer (MwSt.) ist eine Verbrauchsteuer auf Waren und Dienstleistungen. Dieser Rechner hilft Ihnen, MwSt. zu einem Nettobetrag hinzuzurechnen oder aus einem Bruttobetrag herauszurechnen – mit dem Standardsatz des gewählten Landes."
+    },
+    "formulas": {
+      "title": "Formeln",
+      "addFormula": "Betrag mit MwSt. = Betrag ohne MwSt. × (1 + Satz / 100)",
+      "excludeFormula": "Betrag ohne MwSt. = Betrag mit MwSt. ÷ (1 + Satz / 100). MwSt.-Betrag = Betrag mit MwSt. − Betrag ohne MwSt."
+    },
+    "ratesTable": {
+      "title": "MwSt.-Sätze nach Land",
+      "country": "Land",
+      "taxName": "Steuerbezeichnung",
+      "standardRate": "Normalsatz (%)",
+      "reducedRates": "Ermäßigte Sätze"
+    },
+    "ru": {
+      "ratesTitle": "MwSt.-Sätze in Russland",
+      "rates20": "20 % — allgemeiner Satz (die meisten Waren und Dienstleistungen).",
+      "rates10": "10 % — Lebensmittel, Kinderartikel, Medizinprodukte, Druckerzeugnisse.",
+      "rates0": "0 % — Export, internationale Beförderung und bestimmte andere Vorgänge.",
+      "historyTitle": "Geschichte der MwSt.-Sätze (Russland)",
+      "usn": "Vereinfachtes Steuersystem (USN): Unternehmen unter USN sind in der Regel keine MwSt.-Zahler (mit Ausnahmen). Schwellen und Regeln können sich ändern; Stand 2025–2026 bitte in der Gesetzgebung prüfen."
+    }
   },
   "footer": {
     "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",

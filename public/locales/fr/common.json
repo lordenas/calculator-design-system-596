@@ -322,7 +322,31 @@
     "exportExcel": "Exporter Excel",
     "usSalesTaxNote": "Aux États-Unis, taxe par État ; taux indicatif.",
     "countryName": { "it": "Italie", "be": "Belgique" },
-    "taxName": { "default": "TVA" }
+    "taxName": { "default": "TVA" },
+    "about": {
+      "title": "À propos du calculateur TVA",
+      "paragraph": "La TVA (taxe sur la valeur ajoutée) est un impôt à la consommation appliqué aux biens et services. Ce calculateur permet d'ajouter la TVA à un montant HT ou d'extraire la TVA d'un montant TTC selon le taux standard du pays choisi."
+    },
+    "formulas": {
+      "title": "Formules",
+      "addFormula": "Montant TTC = Montant HT × (1 + Taux / 100)",
+      "excludeFormula": "Montant HT = Montant TTC ÷ (1 + Taux / 100). Montant TVA = Montant TTC − Montant HT."
+    },
+    "ratesTable": {
+      "title": "Taux de TVA par pays",
+      "country": "Pays",
+      "taxName": "Nom de la taxe",
+      "standardRate": "Taux normal (%)",
+      "reducedRates": "Taux réduits"
+    },
+    "ru": {
+      "ratesTitle": "Taux de TVA en Russie",
+      "rates20": "20 % — taux général (la plupart des biens et services).",
+      "rates10": "10 % — produits alimentaires, articles pour enfants, produits médicaux, imprimés.",
+      "rates0": "0 % — exportations, transports internationaux et certaines autres opérations.",
+      "historyTitle": "Historique du taux de TVA (Russie)",
+      "usn": "Régime fiscal simplifié (USN) : les entreprises au régime simplifié ne sont en général pas assujetties à la TVA (exceptions possibles). Seuils et règles susceptibles d'évoluer ; vérifier la législation en vigueur 2025–2026."
+    }
   },
   "footer": {
     "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",
