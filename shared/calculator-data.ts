@@ -132,6 +132,13 @@ export const popularCalculators: PopularCalculator[] = [
     category: "Finance",
     uses: 750000,
   },
+  {
+    id: "inflation",
+    name: "Inflation Calculator",
+    description: "Calculate inflation and price change over time",
+    category: "Finance",
+    uses: 900000,
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -233,6 +240,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "personal loan calculator",
     ],
   },
+  inflation: {
+    name: "Inflation Calculator",
+    description:
+      "Calculate inflation over a period, price change, and savings depreciation using World Bank data.",
+    searches: [
+      "inflation calculator",
+      "inflation rate calculator",
+      "price change calculator",
+      "purchasing power calculator",
+      "CPI calculator",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -296,6 +315,13 @@ export const calculatorsByCategory: Record<
       description: "Calculate microloan interest, overdue penalties, and total repayment",
       uses: 750000,
       path: "/microloan",
+    },
+    {
+      id: "inflation",
+      name: "Inflation Calculator",
+      description: "Calculate inflation and price change over time",
+      uses: 900000,
+      path: "/inflation",
     },
     {
       id: "loan",
@@ -362,6 +388,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "credit-early-repayment": ["global", "ru", "us", "uk", "de", "fr", "iran"],
   refinancing: ["global", "ru", "us", "uk", "de", "fr", "iran"],
   microloan: ["global", "ru", "us", "uk", "de", "fr", "iran"],
+  inflation: ["global", "ru", "us", "uk", "de", "fr", "iran"],
   breakeven: ["global", "us", "uk", "de", "fr"],
   utility: ["global", "us", "uk", "de", "fr", "ru", "iran"],
 };

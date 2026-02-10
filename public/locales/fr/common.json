@@ -198,6 +198,41 @@
       "grandTotal": "Total général",
       "day": "Jour",
       "chartTitle": "Plan d'accumulation des intérêts"
+    },
+    "inflation": {
+      "startMonth": "Mois de début",
+      "endMonth": "Mois de fin",
+      "month": "Mois",
+      "year": "Année",
+      "calculatePriceChange": "Calculer l'évolution des prix",
+      "calculateSavingsDepreciation": "Calculer la dépréciation de l'épargne",
+      "amount": "Montant",
+      "inflationForPeriod": "Inflation sur la période",
+      "priceChangeResult": "Résultat évolution des prix",
+      "savingsDepreciationResult": "Dépréciation de l'épargne",
+      "annualRatesTable": "Taux d'inflation annuels",
+      "annualRate": "Taux (%)",
+      "chartRates": "Taux d'inflation annuels",
+      "chartCumulative": "Indice des prix cumulé",
+      "chartProgressive": "Inflation progressive sur la période",
+      "cumulativeInflationPercent": "Inflation cumulée (%)",
+      "indexLabel": "Indice",
+      "noData": "Aucune donnée d'inflation pour ce pays.",
+      "loading": "Chargement des données d'inflation…",
+      "months": {
+        "1": "Janvier",
+        "2": "Février",
+        "3": "Mars",
+        "4": "Avril",
+        "5": "Mai",
+        "6": "Juin",
+        "7": "Juillet",
+        "8": "Août",
+        "9": "Septembre",
+        "10": "Octobre",
+        "11": "Novembre",
+        "12": "Décembre"
+      }
     }
   },
   "calculatorNames": {
@@ -212,7 +247,8 @@
     "utility": "Calculateur des coûts de services publics",
     "refinancing": "Calculateur de refinancement",
     "microloan": "Calculateur de micro-prêt",
-    "microloan_fr": "Calculateur de micro-prêt"
+    "microloan_fr": "Calculateur de micro-prêt",
+    "inflation": "Calculateur d'inflation"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculez les paiements mensuels et l'amortissement",
@@ -225,7 +261,8 @@
     "breakeven": "Déterminez le seuil de rentabilité",
     "utility": "Estimez les factures mensuelles",
     "refinancing": "Comparez le prêt actuel aux conditions de refinancement et voyez les économies",
-    "microloan": "Calculez les intérêts, pénalités de retard et total à rembourser"
+    "microloan": "Calculez les intérêts, pénalités de retard et total à rembourser",
+    "inflation": "Calculez l'inflation et l'évolution des prix sur une période"
   },
   "footer": {
     "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",
@@ -281,6 +318,9 @@
       "titleFallback": "Calculateur",
       "descriptionFallback": "Calculez des indicateurs financiers avec notre calculateur en ligne gratuit.",
       "keywordsFallback": "calculateur financier"
+    },
+    "inflation": {
+      "titleInCountry": "Calculateur d'inflation en {{country}}"
     }
   },
   "legal": {

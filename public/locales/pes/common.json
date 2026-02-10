@@ -198,6 +198,41 @@
       "grandTotal": "مجموع کل",
       "day": "روز",
       "chartTitle": "جدول تعلق سود"
+    },
+    "inflation": {
+      "startMonth": "ماه شروع",
+      "endMonth": "ماه پایان",
+      "month": "ماه",
+      "year": "سال",
+      "calculatePriceChange": "محاسبه تغییر قیمت",
+      "calculateSavingsDepreciation": "محاسبه کاهش ارزش پس‌انداز",
+      "amount": "مبلغ",
+      "inflationForPeriod": "تورم در دوره",
+      "priceChangeResult": "نتیجه تغییر قیمت",
+      "savingsDepreciationResult": "کاهش ارزش پس‌انداز",
+      "annualRatesTable": "نرخ تورم سالانه",
+      "annualRate": "نرخ (%)",
+      "chartRates": "نرخ تورم سالانه",
+      "chartCumulative": "شاخص قیمت تجمعی",
+      "chartProgressive": "تورم تجمعی در دوره",
+      "cumulativeInflationPercent": "تورم تجمعی (%)",
+      "indexLabel": "شاخص",
+      "noData": "داده‌ای برای تورم این کشور موجود نیست.",
+      "loading": "در حال بارگذاری داده‌های تورم…",
+      "months": {
+        "1": "ژانویه",
+        "2": "فوریه",
+        "3": "مارس",
+        "4": "آوریل",
+        "5": "مه",
+        "6": "ژوئن",
+        "7": "ژوئیه",
+        "8": "اوت",
+        "9": "سپتامبر",
+        "10": "اکتبر",
+        "11": "نوامبر",
+        "12": "دسامبر"
+      }
     }
   },
   "calculatorNames": {
@@ -212,7 +247,8 @@
     "utility": "ماشین‌حساب هزینه‌های خدمات",
     "refinancing": "ماشین‌حساب باز refinance وام",
     "microloan": "ماشین‌حساب وام خرد",
-    "microloan_iran": "ماشین‌حساب وام خرد"
+    "microloan_iran": "ماشین‌حساب وام خرد",
+    "inflation": "ماشین‌حساب تورم"
   },
   "calculatorDescriptions": {
     "mortgage": "محاسبه پرداخت‌های ماهانه و جدول بازپرداخت",
@@ -225,7 +261,8 @@
     "breakeven": "تعیین زمان رسیدن به سودآوری",
     "utility": "برآورد هزینه ماهانه خدمات",
     "refinancing": "مقایسه وام فعلی با شرایط باز refinance وام و صرفه‌جویی",
-    "microloan": "محاسبه بهره، جریمه تأخیر و مجموع بازپرداخت"
+    "microloan": "محاسبه بهره، جریمه تأخیر و مجموع بازپرداخت",
+    "inflation": "محاسبه تورم و تغییر قیمت در طول زمان"
   },
   "footer": {
     "tagline": "ماشین‌حساب‌های رایگان آنلاین برای امور مالی، مالیات و محاسبات روزمره.",
@@ -281,6 +318,9 @@
       "titleFallback": "ماشین‌حساب",
       "descriptionFallback": "شاخص‌های مالی را با ماشین‌حساب رایگان آنلاین محاسبه کنید.",
       "keywordsFallback": "ماشین‌حساب مالی"
+    },
+    "inflation": {
+      "titleInCountry": "ماشین‌حساب تورم در {{country}}"
     }
   },
   "legal": {
@@ -300,6 +340,5 @@
       "title": "تماس",
       "description": "سؤال یا بازخورد دارید؟ با ما تماس بگیرید تا پاسخ دهیم."
     }
-  }
   }
 }

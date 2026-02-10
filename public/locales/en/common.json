@@ -272,6 +272,41 @@
       "grandTotal": "Grand total",
       "day": "Day",
       "chartTitle": "Interest accrual schedule"
+    },
+    "inflation": {
+      "startMonth": "Start month",
+      "endMonth": "End month",
+      "month": "Month",
+      "year": "Year",
+      "calculatePriceChange": "Calculate price change",
+      "calculateSavingsDepreciation": "Calculate savings depreciation",
+      "amount": "Amount",
+      "inflationForPeriod": "Inflation for period",
+      "priceChangeResult": "Price change result",
+      "savingsDepreciationResult": "Savings depreciation result",
+      "annualRatesTable": "Annual inflation rates",
+      "annualRate": "Rate (%)",
+      "chartRates": "Annual inflation rates",
+      "chartCumulative": "Cumulative price index",
+      "chartProgressive": "Progressive inflation over period",
+      "cumulativeInflationPercent": "Cumulative inflation (%)",
+      "indexLabel": "Index",
+      "noData": "No inflation data available for this country.",
+      "loading": "Loading inflation data…",
+      "months": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+      }
     }
   },
   "calculatorNames": {
@@ -288,7 +323,8 @@
     "microloan": "Microloan Calculator",
     "microloan_us": "Payday Loan Calculator",
     "microloan_uk": "Short-term Loan Calculator",
-    "microloan_global": "Microloan Calculator"
+    "microloan_global": "Microloan Calculator",
+    "inflation": "Inflation Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -301,7 +337,8 @@
     "breakeven": "Determine when your business will be profitable",
     "utility": "Estimate monthly utility bills",
     "refinancing": "Compare current loan with refinancing terms and see savings",
-    "microloan": "Calculate microloan interest, overdue penalties, and total repayment"
+    "microloan": "Calculate microloan interest, overdue penalties, and total repayment",
+    "inflation": "Calculate inflation and price change over time"
   },
   "footer": {
     "tagline": "Free online calculators for finance, taxes, and everyday calculations.",
@@ -357,6 +394,9 @@
       "titleFallback": "Calculator",
       "descriptionFallback": "Calculate financial metrics with our free online calculator.",
       "keywordsFallback": "financial calculator"
+    },
+    "inflation": {
+      "titleInCountry": "Inflation Calculator in {{country}}"
     }
   },
   "legal": {

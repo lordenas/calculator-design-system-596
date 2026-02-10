@@ -198,6 +198,41 @@
       "grandTotal": "Gesamtbetrag",
       "day": "Tag",
       "chartTitle": "Zinsaufschlagsplan"
+    },
+    "inflation": {
+      "startMonth": "Startmonat",
+      "endMonth": "Endmonat",
+      "month": "Monat",
+      "year": "Jahr",
+      "calculatePriceChange": "Preisänderung berechnen",
+      "calculateSavingsDepreciation": "Kaufkraftverlust der Ersparnis berechnen",
+      "amount": "Betrag",
+      "inflationForPeriod": "Inflationsrate im Zeitraum",
+      "priceChangeResult": "Preisänderung Ergebnis",
+      "savingsDepreciationResult": "Kaufkraftverlust Ergebnis",
+      "annualRatesTable": "Jährliche Inflationsraten",
+      "annualRate": "Rate (%)",
+      "chartRates": "Jährliche Inflationsraten",
+      "chartCumulative": "Kumulierter Preisindex",
+      "chartProgressive": "Fortschreitende Inflation im Zeitraum",
+      "cumulativeInflationPercent": "Kumulierte Inflation (%)",
+      "indexLabel": "Index",
+      "noData": "Keine Inflationsdaten für dieses Land verfügbar.",
+      "loading": "Inflationsdaten werden geladen…",
+      "months": {
+        "1": "Januar",
+        "2": "Februar",
+        "3": "März",
+        "4": "April",
+        "5": "Mai",
+        "6": "Juni",
+        "7": "Juli",
+        "8": "August",
+        "9": "September",
+        "10": "Oktober",
+        "11": "November",
+        "12": "Dezember"
+      }
     }
   },
   "calculatorNames": {
@@ -212,7 +247,8 @@
     "utility": "Nebenkostenrechner",
     "refinancing": "Refinanzierungsrechner",
     "microloan": "Mikrokreditrechner",
-    "microloan_de": "Mikrokreditrechner"
+    "microloan_de": "Mikrokreditrechner",
+    "inflation": "Inflationsrechner"
   },
   "calculatorDescriptions": {
     "mortgage": "Berechnen Sie monatliche Raten und Tilgungsplan",
@@ -225,7 +261,8 @@
     "breakeven": "Bestimmen Sie den Break-even-Punkt",
     "utility": "Schätzen Sie monatliche Nebenkosten",
     "refinancing": "Vergleichen Sie aktuellen Kredit mit Refinanzierungsbedingungen und Ersparnis",
-    "microloan": "Berechnen Sie Zinsen, Überfälligkeitsstrafen und Gesamtrückzahlung"
+    "microloan": "Berechnen Sie Zinsen, Überfälligkeitsstrafen und Gesamtrückzahlung",
+    "inflation": "Inflationsrate und Preisänderung über die Zeit berechnen"
   },
   "footer": {
     "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",
@@ -281,6 +318,9 @@
       "titleFallback": "Rechner",
       "descriptionFallback": "Finanzkennzahlen mit unserem kostenlosen Online-Rechner berechnen.",
       "keywordsFallback": "finanzrechner"
+    },
+    "inflation": {
+      "titleInCountry": "Inflationsrechner in {{country}}"
     }
   },
   "legal": {

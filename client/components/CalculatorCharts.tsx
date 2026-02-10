@@ -510,3 +510,200 @@ export function CalculatorStats({
     </div>
   );
 }
+
+/** Annual inflation rates by year (bar chart). */
+export interface InflationRatesChartProps {
+  title?: string;
+  data: { year: string; rate: number }[];
+  rateLabel?: string;
+}
+
+export function InflationRatesChart({
+  title = "Annual inflation rates",
+  data,
+  rateLabel = "Rate (%)",
+}: InflationRatesChartProps) {
+  if (!data.length) return null;
+  return (
+    <div
+      role="img"
+      aria-label={`${title}. ${data.length} years.`}
+      className="bg-white border border-border rounded-lg p-4 md:p-5"
+    >
+      <h3 className="font-semibold text-sm text-foreground mb-3">{title}</h3>
+      <ResponsiveContainer width="100%" height={220}>
+        <BarChart
+          data={data}
+          margin={{ top: 5, right: 5, left: -20, bottom: 5 }}
+        >
+          <CartesianGrid
+            strokeDasharray="2 2"
+            stroke="hsl(var(--border))"
+            vertical={false}
+          />
+          <XAxis
+            dataKey="year"
+            stroke="hsl(var(--muted-foreground))"
+            style={{ fontSize: "11px" }}
+            tick={{ dy: 5 }}
+          />
+          <YAxis
+            stroke="hsl(var(--muted-foreground))"
+            style={{ fontSize: "11px" }}
+            tickFormatter={(value) => `${Number(value)}%`}
+            width={40}
+          />
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "hsl(var(--card))",
+              border: "1px solid hsl(var(--border))",
+              borderRadius: "6px",
+              fontSize: "11px",
+              padding: "6px 8px",
+            }}
+            formatter={(value: unknown) => `${Number(value).toFixed(2)}%`}
+          />
+          <Bar
+            dataKey="rate"
+            fill="hsl(var(--primary))"
+            name={rateLabel}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+/** Cumulative price index (base 100 at start of period). */
+export interface InflationCumulativeChartProps {
+  title?: string;
+  data: { year: number; index: number }[];
+  indexLabel?: string;
+}
+
+export function InflationCumulativeChart({
+  title = "Cumulative price index",
+  data,
+  indexLabel = "Index",
+}: InflationCumulativeChartProps) {
+  if (!data.length) return null;
+  return (
+    <div
+      role="img"
+      aria-label={`${title}. ${data.length} points.`}
+      className="bg-white border border-border rounded-lg p-4 md:p-5"
+    >
+      <h3 className="font-semibold text-sm text-foreground mb-3">{title}</h3>
+      <ResponsiveContainer width="100%" height={220}>
+        <LineChart
+          data={data}
+          margin={{ top: 5, right: 5, left: -20, bottom: 5 }}
+        >
+          <CartesianGrid
+            strokeDasharray="2 2"
+            stroke="hsl(var(--border))"
+            vertical={false}
+          />
+          <XAxis
+            dataKey="year"
+            stroke="hsl(var(--muted-foreground))"
+            style={{ fontSize: "11px" }}
+            tick={{ dy: 5 }}
+          />
+          <YAxis
+            stroke="hsl(var(--muted-foreground))"
+            style={{ fontSize: "11px" }}
+            tickFormatter={(value) => String(Number(value).toFixed(0))}
+            width={40}
+          />
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "hsl(var(--card))",
+              border: "1px solid hsl(var(--border))",
+              borderRadius: "6px",
+              fontSize: "11px",
+              padding: "6px 8px",
+            }}
+            formatter={(value: unknown) => Number(value).toFixed(2)}
+          />
+          <Line
+            type="monotone"
+            dataKey="index"
+            stroke="hsl(var(--accent))"
+            strokeWidth={2}
+            dot={{ r: 3 }}
+            name={indexLabel}
+            isAnimationActive={true}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+/** Progressive (cumulative) inflation in percent over the period. */
+export interface InflationProgressiveChartProps {
+  title?: string;
+  data: { year: number; cumulativePercent: number }[];
+  percentLabel?: string;
+}
+
+export function InflationProgressiveChart({
+  title = "Progressive inflation over period",
+  data,
+  percentLabel = "Cumulative inflation (%)",
+}: InflationProgressiveChartProps) {
+  if (!data.length) return null;
+  return (
+    <div
+      role="img"
+      aria-label={`${title}. ${data.length} points.`}
+      className="bg-white border border-border rounded-lg p-4 md:p-5"
+    >
+      <h3 className="font-semibold text-sm text-foreground mb-3">{title}</h3>
+      <ResponsiveContainer width="100%" height={220}>
+        <LineChart
+          data={data}
+          margin={{ top: 5, right: 5, left: -20, bottom: 5 }}
+        >
+          <CartesianGrid
+            strokeDasharray="2 2"
+            stroke="hsl(var(--border))"
+            vertical={false}
+          />
+          <XAxis
+            dataKey="year"
+            stroke="hsl(var(--muted-foreground))"
+            style={{ fontSize: "11px" }}
+            tick={{ dy: 5 }}
+          />
+          <YAxis
+            stroke="hsl(var(--muted-foreground))"
+            style={{ fontSize: "11px" }}
+            tickFormatter={(value) => `${Number(value).toFixed(0)}%`}
+            width={40}
+          />
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "hsl(var(--card))",
+              border: "1px solid hsl(var(--border))",
+              borderRadius: "6px",
+              fontSize: "11px",
+              padding: "6px 8px",
+            }}
+            formatter={(value: unknown) => `${Number(value).toFixed(2)}%`}
+          />
+          <Line
+            type="monotone"
+            dataKey="cumulativePercent"
+            stroke="hsl(var(--chart-2, var(--primary)))"
+            strokeWidth={2}
+            dot={{ r: 3 }}
+            name={percentLabel}
+            isAnimationActive={true}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
