@@ -5,6 +5,12 @@ export const supportedLanguages = [
   "de",
   "ar",
   "pes",
+  "pl",
+  "uk",
+  "es",
+  "pt",
+  "nl",
+  "sv",
 ] as const;
 
 export const supportedCountries = [
@@ -15,6 +21,20 @@ export const supportedCountries = [
   "de",
   "fr",
   "iran",
+  "pl",
+  "ua",
+  "es",
+  "kz",
+  "br",
+  "in",
+  "by",
+  "uz",
+  "eg",
+  "ae",
+  "sa",
+  "qa",
+  "nl",
+  "se",
 ] as const;
 
 export type SupportedLanguage = (typeof supportedLanguages)[number];

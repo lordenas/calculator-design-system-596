@@ -155,6 +155,20 @@ export default function InflationCalculatorPage({
     fr: "EUR",
     ru: "RUB",
     iran: "IRR",
+    pl: "PLN",
+    ua: "UAH",
+    es: "EUR",
+    kz: "KZT",
+    br: "BRL",
+    in: "INR",
+    by: "BYN",
+    uz: "UZS",
+    eg: "EGP",
+    ae: "AED",
+    sa: "SAR",
+    qa: "QAR",
+    nl: "EUR",
+    se: "SEK",
   };
   /** Locale for number formatting: follows selected language so numerals match UI (Western vs Arabic/Persian digits). */
   const localeByLanguage: Record<string, string> = {
@@ -164,6 +178,12 @@ export default function InflationCalculatorPage({
     fr: "fr-FR",
     ar: "ar-EG",
     pes: "fa-IR",
+    pl: "pl-PL",
+    uk: "uk-UA",
+    es: "es-ES",
+    pt: "pt-BR",
+    nl: "nl-NL",
+    sv: "sv-SE",
   };
   const currency = currencyByCountry[currentCountry] ?? "USD";
   const formatLocale = localeByLanguage[currentLanguage] ?? "en-US";

@@ -5,7 +5,13 @@
     "fr": "Français",
     "de": "Deutsch",
     "ar": "العربية",
-    "pes": "فارسی"
+    "pes": "فارسی",
+    "pl": "Polski",
+    "uk": "Українська",
+    "es": "Español",
+    "pt": "Português",
+    "nl": "Nederlands",
+    "sv": "Svenska"
   },
   "country": {
     "global": "Global",
@@ -14,7 +20,21 @@
     "uk": "Vereinigtes Königreich",
     "de": "Deutschland",
     "fr": "Frankreich",
-    "iran": "Iran"
+    "iran": "Iran",
+    "pl": "Polen",
+    "ua": "Ukraine",
+    "es": "Spanien",
+    "kz": "Kasachstan",
+    "br": "Brasilien",
+    "in": "Indien",
+    "by": "Belarus",
+    "uz": "Usbekistan",
+    "eg": "Ägypten",
+    "ae": "VAE",
+    "sa": "Saudi-Arabien",
+    "qa": "Katar",
+    "nl": "Niederlande",
+    "se": "Schweden"
   },
   "header": {
     "searchPlaceholder": "Rechner suchen..."

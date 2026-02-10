@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { defaultCountry, defaultLanguage } from "@shared/i18n-config";
+import {
+  defaultCountry,
+  defaultLanguage,
+  supportedCountries,
+} from "@shared/i18n-config";
 
 export function Footer() {
   const { t } = useTranslation();
@@ -74,38 +78,18 @@ export function Footer() {
               {t("footer.countriesTitle")}
             </h2>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href={`/${currentLanguage}/us`}
-                  className="opacity-80 hover:opacity-100 transition-opacity"
-                >
-                  {t("country.us")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${currentLanguage}/uk`}
-                  className="opacity-80 hover:opacity-100 transition-opacity"
-                >
-                  {t("country.uk")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${currentLanguage}/fr`}
-                  className="opacity-80 hover:opacity-100 transition-opacity"
-                >
-                  {t("country.fr")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${currentLanguage}/ru`}
-                  className="opacity-80 hover:opacity-100 transition-opacity"
-                >
-                  {t("country.ru")}
-                </Link>
-              </li>
+              {supportedCountries
+                .filter((c) => c !== "global")
+                .map((country) => (
+                  <li key={country}>
+                    <Link
+                      href={`/${currentLanguage}/${country}`}
+                      className="opacity-80 hover:opacity-100 transition-opacity"
+                    >
+                      {t(`country.${country}`)}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
 

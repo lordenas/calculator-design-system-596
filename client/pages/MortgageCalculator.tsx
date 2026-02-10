@@ -103,6 +103,20 @@ export default function MortgageCalculatorPage({
     fr: { locale: "fr-FR", currency: "EUR" },
     ru: { locale: "ru-RU", currency: "RUB" },
     iran: { locale: "fa-IR", currency: "IRR" },
+    pl: { locale: "pl-PL", currency: "PLN" },
+    ua: { locale: "uk-UA", currency: "UAH" },
+    es: { locale: "es-ES", currency: "EUR" },
+    kz: { locale: "ru-RU", currency: "KZT" },
+    br: { locale: "pt-BR", currency: "BRL" },
+    in: { locale: "en-IN", currency: "INR" },
+    by: { locale: "ru-RU", currency: "BYN" },
+    uz: { locale: "ru-RU", currency: "UZS" },
+    eg: { locale: "ar-EG", currency: "EGP" },
+    ae: { locale: "ar-AE", currency: "AED" },
+    sa: { locale: "ar-SA", currency: "SAR" },
+    qa: { locale: "ar-QA", currency: "QAR" },
+    nl: { locale: "nl-NL", currency: "EUR" },
+    se: { locale: "sv-SE", currency: "SEK" },
   } as const;
 
   const { locale, currency } =

@@ -40,6 +40,20 @@ export function Header() {
     de: "🇩🇪",
     fr: "🇫🇷",
     iran: "🇮🇷",
+    pl: "🇵🇱",
+    ua: "🇺🇦",
+    es: "🇪🇸",
+    kz: "🇰🇿",
+    br: "🇧🇷",
+    in: "🇮🇳",
+    by: "🇧🇾",
+    uz: "🇺🇿",
+    eg: "🇪🇬",
+    ae: "🇦🇪",
+    sa: "🇸🇦",
+    qa: "🇶🇦",
+    nl: "🇳🇱",
+    se: "🇸🇪",
   };
 
   const pathSegments = pathname.split("/").filter(Boolean);

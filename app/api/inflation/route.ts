@@ -9,6 +9,20 @@ const COUNTRY_TO_ISO2: Record<string, string> = {
   fr: "FR",
   ru: "RU",
   iran: "IR",
+  pl: "PL",
+  ua: "UA",
+  es: "ES",
+  kz: "KZ",
+  br: "BR",
+  in: "IN",
+  by: "BY",
+  uz: "UZ",
+  eg: "EG",
+  ae: "AE",
+  sa: "SA",
+  qa: "QA",
+  nl: "NL",
+  se: "SE",
 };
 
 /** IMF DataMapper uses ISO3. Used only to fill gaps (no IMF for global). */
@@ -20,6 +34,20 @@ const COUNTRY_TO_ISO3: Record<string, string | null> = {
   fr: "FRA",
   ru: "RUS",
   iran: "IRN",
+  pl: "POL",
+  ua: "UKR",
+  es: "ESP",
+  kz: "KAZ",
+  br: "BRA",
+  in: "IND",
+  by: "BLR",
+  uz: "UZB",
+  eg: "EGY",
+  ae: "ARE",
+  sa: "SAU",
+  qa: "QAT",
+  nl: "NLD",
+  se: "SWE",
 };
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -83,9 +111,10 @@ export async function GET(request: NextRequest) {
   const country = request.nextUrl.searchParams.get("country")?.toLowerCase() ?? "global";
   const iso2 = COUNTRY_TO_ISO2[country];
   if (!iso2) {
+    const supported = Object.keys(COUNTRY_TO_ISO2).join(", ");
     const response: InflationApiResponse = {
       data: {},
-      error: `Unsupported country: ${country}. Use one of: global, us, uk, de, fr, ru, iran`,
+      error: `Unsupported country: ${country}. Use one of: ${supported}`,
     };
     return NextResponse.json(response, { status: 400 });
   }

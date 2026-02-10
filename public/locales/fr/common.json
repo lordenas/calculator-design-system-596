@@ -5,7 +5,13 @@
     "fr": "Français",
     "de": "Deutsch",
     "ar": "العربية",
-    "pes": "فارسی"
+    "pes": "فارسی",
+    "pl": "Polski",
+    "uk": "Українська",
+    "es": "Español",
+    "pt": "Português",
+    "nl": "Nederlands",
+    "sv": "Svenska"
   },
   "country": {
     "global": "Global",
@@ -14,7 +20,21 @@
     "uk": "Royaume-Uni",
     "de": "Allemagne",
     "fr": "France",
-    "iran": "Iran"
+    "iran": "Iran",
+    "pl": "Pologne",
+    "ua": "Ukraine",
+    "es": "Espagne",
+    "kz": "Kazakhstan",
+    "br": "Brésil",
+    "in": "Inde",
+    "by": "Biélorussie",
+    "uz": "Ouzbékistan",
+    "eg": "Égypte",
+    "ae": "Émirats arabes unis",
+    "sa": "Arabie saoudite",
+    "qa": "Qatar",
+    "nl": "Pays-Bas",
+    "se": "Suède"
   },
   "header": {
     "searchPlaceholder": "Rechercher des calculateurs..."
