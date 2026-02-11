@@ -1292,6 +1292,33 @@ export default function CreditEarlyRepaymentCalculatorPage({
               </div>
 
               <div className="space-y-6 md:space-y-8">
+                {isCapturingPdf && (
+                  <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
+                    <h3 className="text-sm font-semibold text-foreground mb-2">
+                      {t("calculator.refinancing.inputParameters")}
+                    </h3>
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                      <div>
+                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.loanAmount")}: </dt>
+                        <dd className="inline font-medium">{formatCurrency(principal, 0)}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.rate")}: </dt>
+                        <dd className="inline font-medium">{annualRate}%</dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.term")}: </dt>
+                        <dd className="inline font-medium">
+                          {term} {termUnit === "years" ? t("calculator.years") : t("calculator.months")}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.date")}: </dt>
+                        <dd className="inline font-medium">{issueDate}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
                 <div ref={resultsCardRef} className="print-area-full space-y-6 md:space-y-8">
                 <div className="bg-white border border-border rounded-xl p-4 md:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -1315,33 +1342,6 @@ export default function CreditEarlyRepaymentCalculatorPage({
                       </button>
                     </div>
                   </div>
-                  {isCapturingPdf && (
-                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border">
-                      <h3 className="text-sm font-semibold text-foreground mb-2">
-                        {t("calculator.refinancing.inputParameters")}
-                      </h3>
-                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.loanAmount")}: </dt>
-                          <dd className="inline font-medium">{formatCurrency(principal, 0)}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.rate")}: </dt>
-                          <dd className="inline font-medium">{annualRate}%</dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.term")}: </dt>
-                          <dd className="inline font-medium">
-                            {term} {termUnit === "years" ? t("calculator.years") : t("calculator.months")}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.date")}: </dt>
-                          <dd className="inline font-medium">{issueDate}</dd>
-                        </div>
-                      </dl>
-                    </div>
-                  )}
                   <CalculatorStats
                     monthlyPayment={
                       result.monthlyPayment > 0

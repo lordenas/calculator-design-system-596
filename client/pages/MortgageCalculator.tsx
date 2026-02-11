@@ -470,9 +470,8 @@ export default function MortgageCalculatorPage({
                       </button>
                     </div>
                   </div>
-                  <div ref={resultsCardRef} className="print-area-full">
                   {isCapturingPdf && (
-                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border">
+                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
                       <h3 className="text-sm font-semibold text-foreground mb-2">
                         {t("calculator.refinancing.inputParameters")}
                       </h3>
@@ -504,6 +503,7 @@ export default function MortgageCalculatorPage({
                       </dl>
                     </div>
                   )}
+                  <div ref={resultsCardRef} className="print-area-full">
                   <div
                     className="sr-only"
                     aria-live="polite"

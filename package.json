@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
-    "setup:fonts": "node scripts/setup-fonts.mjs"
+    "setup:fonts": "node scripts/setup-fonts.mjs",
+    "update-key-rate": "node scripts/update-key-rate.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.20",

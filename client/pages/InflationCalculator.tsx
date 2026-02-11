@@ -477,6 +477,31 @@ export default function InflationCalculatorPage({
                       </div>
                     )}
                   </div>
+                  {isCapturingPdf && result && (
+                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
+                      <h3 className="text-sm font-semibold text-foreground mb-2">
+                        {t("calculator.refinancing.inputParameters")}
+                      </h3>
+                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                        <div>
+                          <dt className="text-muted-foreground inline">
+                            {t("calculator.inflation.startMonth")}:{" "}
+                          </dt>
+                          <dd className="inline font-medium">
+                            {t(`calculator.inflation.months.${startMonth}`)} {startYear}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground inline">
+                            {t("calculator.inflation.endMonth")}:{" "}
+                          </dt>
+                          <dd className="inline font-medium">
+                            {t(`calculator.inflation.months.${endMonth}`)} {endYear}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  )}
                   <div ref={resultsCardRef} className="print-area-full">
                     {loading && (
                       <p className="text-sm text-muted-foreground">
@@ -492,31 +517,6 @@ export default function InflationCalculatorPage({
                       <p className="text-sm text-muted-foreground">
                         {t("calculator.inflation.noData")}
                       </p>
-                    )}
-                    {isCapturingPdf && result && (
-                      <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border">
-                        <h3 className="text-sm font-semibold text-foreground mb-2">
-                          {t("calculator.refinancing.inputParameters")}
-                        </h3>
-                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                          <div>
-                            <dt className="text-muted-foreground inline">
-                              {t("calculator.inflation.startMonth")}:{" "}
-                            </dt>
-                            <dd className="inline font-medium">
-                              {t(`calculator.inflation.months.${startMonth}`)} {startYear}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt className="text-muted-foreground inline">
-                              {t("calculator.inflation.endMonth")}:{" "}
-                            </dt>
-                            <dd className="inline font-medium">
-                              {t(`calculator.inflation.months.${endMonth}`)} {endYear}
-                            </dd>
-                          </div>
-                        </dl>
-                      </div>
                     )}
                     {canShowResults && result && (
                       <>

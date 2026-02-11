@@ -511,9 +511,8 @@ export default function RefinancingCalculatorPage({
                     </button>
                   </div>
                 </div>
-                <div ref={resultsCardRef} className="print-area-full">
                 {isCapturingPdf && (
-                  <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border">
+                  <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
                     <h3 className="text-sm font-semibold text-foreground mb-2">
                       {t("calculator.refinancing.inputParameters")}
                     </h3>
@@ -555,6 +554,7 @@ export default function RefinancingCalculatorPage({
                     </dl>
                   </div>
                 )}
+                <div ref={resultsCardRef} className="print-area-full">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="bg-primary/5 rounded-md p-3">
                     <p className="text-xs text-muted-foreground mb-0.5">

@@ -424,64 +424,64 @@ export default function MicroloanCalculatorPage({
                       </div>
                     )}
                   </div>
+                  {isCapturingPdf && (
+                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
+                      <h3 className="text-sm font-semibold text-foreground mb-2">
+                        {t("calculator.refinancing.inputParameters")}
+                      </h3>
+                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                        <div>
+                          <dt className="text-muted-foreground inline">
+                            {t("calculator.microloan.amount")}:{" "}
+                          </dt>
+                          <dd className="inline font-medium">
+                            {formatCurrency(amount, 0)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground inline">
+                            {t("calculator.microloan.loanTermDays")}:{" "}
+                          </dt>
+                          <dd className="inline font-medium">{termDays}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground inline">
+                            {t("calculator.microloan.rate")}:{" "}
+                          </dt>
+                          <dd className="inline font-medium">
+                            {rate}%{" "}
+                            {rateUnit === "day"
+                              ? t("calculator.microloan.ratePerDay")
+                              : t("calculator.microloan.ratePerMonth")}
+                          </dd>
+                        </div>
+                        {hasOverdue && (
+                          <>
+                            <div>
+                              <dt className="text-muted-foreground inline">
+                                {t("calculator.microloan.overduePeriod")}:{" "}
+                              </dt>
+                              <dd className="inline font-medium">
+                                {overduePeriod}{" "}
+                                {overdueUnit === "days"
+                                  ? t("calculator.microloan.overdueDays")
+                                  : t("calculator.microloan.overdueMonths")}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-muted-foreground inline">
+                                {t("calculator.microloan.penaltyAmount")}:{" "}
+                              </dt>
+                              <dd className="inline font-medium">
+                                {formatCurrency(penaltyAmount, 0)}
+                              </dd>
+                            </div>
+                          </>
+                        )}
+                      </dl>
+                    </div>
+                  )}
                   <div ref={resultsCardRef} className="print-area-full">
-                    {isCapturingPdf && (
-                      <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border">
-                        <h3 className="text-sm font-semibold text-foreground mb-2">
-                          {t("calculator.refinancing.inputParameters")}
-                        </h3>
-                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                          <div>
-                            <dt className="text-muted-foreground inline">
-                              {t("calculator.microloan.amount")}:{" "}
-                            </dt>
-                            <dd className="inline font-medium">
-                              {formatCurrency(amount, 0)}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt className="text-muted-foreground inline">
-                              {t("calculator.microloan.loanTermDays")}:{" "}
-                            </dt>
-                            <dd className="inline font-medium">{termDays}</dd>
-                          </div>
-                          <div>
-                            <dt className="text-muted-foreground inline">
-                              {t("calculator.microloan.rate")}:{" "}
-                            </dt>
-                            <dd className="inline font-medium">
-                              {rate}%{" "}
-                              {rateUnit === "day"
-                                ? t("calculator.microloan.ratePerDay")
-                                : t("calculator.microloan.ratePerMonth")}
-                            </dd>
-                          </div>
-                          {hasOverdue && (
-                            <>
-                              <div>
-                                <dt className="text-muted-foreground inline">
-                                  {t("calculator.microloan.overduePeriod")}:{" "}
-                                </dt>
-                                <dd className="inline font-medium">
-                                  {overduePeriod}{" "}
-                                  {overdueUnit === "days"
-                                    ? t("calculator.microloan.overdueDays")
-                                    : t("calculator.microloan.overdueMonths")}
-                                </dd>
-                              </div>
-                              <div>
-                                <dt className="text-muted-foreground inline">
-                                  {t("calculator.microloan.penaltyAmount")}:{" "}
-                                </dt>
-                                <dd className="inline font-medium">
-                                  {formatCurrency(penaltyAmount, 0)}
-                                </dd>
-                              </div>
-                            </>
-                          )}
-                        </dl>
-                      </div>
-                    )}
                     {canShowResults && (
                       <>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

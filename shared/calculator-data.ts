@@ -155,6 +155,14 @@ export const popularCalculators: PopularCalculator[] = [
     uses: 500000,
     path: "/ndfl",
   },
+  {
+    id: "peni",
+    name: "Калькулятор пеней",
+    description: "Расчёт пеней по налогам, ЖКХ и задержке зарплаты по ключевой ставке ЦБ РФ",
+    category: "Taxes",
+    uses: 400000,
+    path: "/peni",
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -297,6 +305,23 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "налог на доходы физических лиц калькулятор",
     ],
   },
+  peni: {
+    name: "Калькулятор пеней онлайн — расчёт по налогам, ЖКХ и зарплате",
+    description:
+      "Бесплатный калькулятор пеней: штраф за просрочку налогов и взносов (1/300, 1/150), пени за коммунальные услуги, компенсация за задержку зарплаты (ст. 236 ТК РФ). Ключевая ставка ЦБ РФ, ст. 75 НК РФ. Расчёт по дням с учётом изменения ставки.",
+    searches: [
+      "калькулятор пеней",
+      "расчёт пеней",
+      "пени по налогам",
+      "пени по налогам калькулятор",
+      "пени ЖКХ",
+      "калькулятор пеней по налогам",
+      "компенсация за задержку зарплаты",
+      "ключевая ставка пеней",
+      "пени 1/300 ключевой ставки",
+      "калькулятор пеней онлайн",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -402,6 +427,13 @@ export const calculatorsByCategory: Record<
       uses: 500000,
       path: "/ndfl",
     },
+    {
+      id: "peni",
+      name: "Калькулятор пеней",
+      description: "Расчёт пеней по налогам, ЖКХ и задержке зарплаты",
+      uses: 400000,
+      path: "/peni",
+    },
   ],
   salary: [
     {
@@ -474,6 +506,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   inflation: allCountries,
   vat: allCountries,
   ndfl: ["ru"],
+  peni: ["ru"],
   breakeven: allCountries,
   utility: allCountries,
 };

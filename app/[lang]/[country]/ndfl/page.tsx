@@ -12,8 +12,6 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const calculatorId = "ndfl";
 
 const TITLE_RU = "Калькулятор НДФЛ";
-const DESCRIPTION_RU =
-  "Расчёт НДФЛ по НК РФ с учётом прогрессивной шкалы 2025 года, налоговых вычетов, районного коэффициента и северной надбавки.";
 
 type PageProps = {
   params: Promise<{ lang: string; country: string }>;

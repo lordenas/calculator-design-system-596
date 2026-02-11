@@ -220,6 +220,8 @@ function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
+const PDF_PAGE_MARGIN_MM = 10;
+
 export async function exportFullToPdf(
   element: HTMLElement,
   filename = "refinancing-calculation.pdf",
@@ -236,14 +238,19 @@ export async function exportFullToPdf(
   const imgH = canvas.height;
   const a4W = 210;
   const a4H = 297;
+  const margin = PDF_PAGE_MARGIN_MM;
+  const contentW = a4W - 2 * margin;
+  const contentH = a4H - 2 * margin;
   const pdf = new jsPDF({ unit: "mm", format: "a4" });
   const ratio = imgW / imgH;
-  let w = a4W;
-  let h = a4W / ratio;
-  if (h > a4H) {
-    h = a4H;
-    w = a4H * ratio;
+  let w = contentW;
+  let h = contentW / ratio;
+  if (h > contentH) {
+    h = contentH;
+    w = contentH * ratio;
   }
-  pdf.addImage(imgData, "PNG", 0, 0, w, h);
+  const x = margin + (contentW - w) / 2;
+  const y = margin;
+  pdf.addImage(imgData, "PNG", x, y, w, h);
   pdf.save(filename);
 }
