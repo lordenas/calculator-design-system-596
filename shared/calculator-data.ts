@@ -147,6 +147,14 @@ export const popularCalculators: PopularCalculator[] = [
     uses: 800000,
     path: "/vat",
   },
+  {
+    id: "ndfl",
+    name: "Калькулятор НДФЛ",
+    description: "Расчёт НДФЛ с учётом прогрессивной шкалы 2025",
+    category: "Taxes",
+    uses: 500000,
+    path: "/ndfl",
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -274,6 +282,21 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "sales tax calculator",
     ],
   },
+  ndfl: {
+    name: "Калькулятор НДФЛ",
+    description:
+      "Бесплатный калькулятор НДФЛ по НК РФ: прогрессивная шкала с 2025 года, все виды дохода (зарплата, продажа имущества, аренда, дивиденды, вклады, призы), вычеты, районный коэффициент и северная надбавка. Расчёт до и после налога.",
+    searches: [
+      "калькулятор НДФЛ",
+      "расчёт НДФЛ",
+      "подоходный налог калькулятор",
+      "НДФЛ онлайн",
+      "калькулятор подоходного налога",
+      "прогрессивная шкала НДФЛ",
+      "калькулятор НДФЛ с вычетом",
+      "налог на доходы физических лиц калькулятор",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -372,6 +395,13 @@ export const calculatorsByCategory: Record<
       uses: 800000,
       path: "/vat",
     },
+    {
+      id: "ndfl",
+      name: "Калькулятор НДФЛ",
+      description: "Расчёт НДФЛ с учётом прогрессивной шкалы 2025",
+      uses: 500000,
+      path: "/ndfl",
+    },
   ],
   salary: [
     {
@@ -443,6 +473,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   microloan: allCountries,
   inflation: allCountries,
   vat: allCountries,
+  ndfl: ["ru"],
   breakeven: allCountries,
   utility: allCountries,
 };
