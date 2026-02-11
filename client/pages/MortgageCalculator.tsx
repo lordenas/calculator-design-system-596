@@ -26,13 +26,17 @@ import {
   type TableTotals,
 } from "../lib/refinancing-export";
 import { cn } from "@/lib/utils";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type MortgageCalculatorPageProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 export default function MortgageCalculatorPage({
   calculatorId,
+  breadcrumbItems,
 }: MortgageCalculatorPageProps) {
   const params = useParams();
   const { t } = useTranslation();
@@ -226,6 +230,14 @@ export default function MortgageCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       {/* Back Button */}
       <div className="px-4 md:px-6 py-4 border-b border-border">

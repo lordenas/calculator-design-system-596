@@ -24,9 +24,12 @@ import {
 import { cn } from "@/lib/utils";
 import * as XLSX from "xlsx";
 import { exportFullToPdf } from "@/lib/refinancing-export";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type InflationCalculatorProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 const inputClass =
@@ -39,6 +42,7 @@ const getCurrentMonth = () => new Date().getMonth() + 1;
 
 export default function InflationCalculatorPage({
   calculatorId,
+  breadcrumbItems,
 }: InflationCalculatorProps) {
   const params = useParams();
   const { t } = useTranslation();
@@ -279,6 +283,14 @@ export default function InflationCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       <div className="px-4 md:px-6 py-4 border-b border-border">
         <div className="container max-w-7xl mx-auto">
@@ -648,6 +660,42 @@ export default function InflationCalculatorPage({
                     )}
                   </div>
                 </div>
+
+                <section
+                  className="mt-8 md:mt-10 space-y-6"
+                  aria-labelledby="inflation-seo-heading"
+                >
+                  <h2 id="inflation-seo-heading" className="text-lg font-bold text-foreground">
+                    {t("seo.inflationBlock.title")}
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.inflationBlock.description")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.inflationBlock.formulaTitle")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.inflationBlock.formula")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.inflationBlock.examplesTitle")}
+                  </h3>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>{t("seo.inflationBlock.example1")}</p>
+                    <p>{t("seo.inflationBlock.example2")}</p>
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.inflationBlock.howToUseTitle")}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                    <li>{t("seo.inflationBlock.step1")}</li>
+                    <li>{t("seo.inflationBlock.step2")}</li>
+                    <li>{t("seo.inflationBlock.step3")}</li>
+                  </ul>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.inflationBlock.keywords")}
+                  </p>
+                </section>
               </div>
             </div>
           </div>

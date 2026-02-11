@@ -19,9 +19,12 @@ import {
 import { addVat, excludeVat } from "@/lib/vat";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import * as XLSX from "xlsx";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type VatCalculatorProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 const inputClass =
@@ -29,6 +32,7 @@ const inputClass =
 
 export default function VatCalculatorPage({
   calculatorId = "vat",
+  breadcrumbItems,
 }: VatCalculatorProps) {
   const params = useParams();
   const { t } = useTranslation();
@@ -159,6 +163,14 @@ export default function VatCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       <div className="px-4 md:px-6 py-4 border-b border-border">
         <div className="container max-w-7xl mx-auto">
@@ -465,6 +477,29 @@ export default function VatCalculatorPage({
                       </p>
                     </div>
                   )}
+
+                  <h3 className="text-base font-bold text-foreground mb-2">
+                    {t("vat.examples.title")}
+                  </h3>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>{t("vat.examples.ex1")}</p>
+                    <p>{t("vat.examples.ex2")}</p>
+                    <p>{t("vat.examples.ex3")}</p>
+                  </div>
+
+                  <h3 className="text-base font-bold text-foreground mb-2">
+                    {t("vat.howToUse.title")}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                    <li>{t("vat.howToUse.step1")}</li>
+                    <li>{t("vat.howToUse.step2")}</li>
+                    <li>{t("vat.howToUse.step3")}</li>
+                    <li>{t("vat.howToUse.step4")}</li>
+                  </ul>
+
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("vat.keywords")}
+                  </p>
                 </section>
               </div>
             </div>

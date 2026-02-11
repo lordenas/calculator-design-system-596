@@ -67,6 +67,9 @@
     "categories": "Categories",
     "about": "About"
   },
+  "breadcrumbs": {
+    "home": "Home"
+  },
   "home": {
     "hero": {
       "title": "Online Calculators",
@@ -451,7 +454,21 @@
       "rates0": "0% — exports, international transport, and certain other operations.",
       "historyTitle": "VAT rate history (Russia)",
       "usn": "Simplified tax system (USN): businesses on USN are generally not VAT payers (with exceptions). Thresholds and rules may change; check current legislation for 2025–2026."
-    }
+    },
+    "examples": {
+      "title": "Calculation examples",
+      "ex1": "Example 1: 1,000 net at 20% VAT → 1,000 × 1.20 = 1,200 gross; VAT amount = 200.",
+      "ex2": "Example 2: 2,400 gross at 20% VAT → 2,400 ÷ 1.20 = 2,000 net; VAT = 400.",
+      "ex3": "Example 3: 500 net at 10% (reduced rate) → 500 × 1.10 = 550 gross; VAT = 50."
+    },
+    "howToUse": {
+      "title": "How to use the calculator",
+      "step1": "Select country to use the standard VAT rate (or enter a custom rate).",
+      "step2": "Choose mode: add VAT to net amount or extract VAT from gross amount.",
+      "step3": "Enter the amount; the result updates automatically.",
+      "step4": "Use the table below for reference rates by country."
+    },
+    "keywords": "Popular searches: VAT calculator, add VAT, remove VAT, VAT rate by country, gross to net, net to gross."
   },
   "footer": {
     "tagline": "Free online calculators for finance, taxes, and everyday calculations.",
@@ -513,6 +530,62 @@
     },
     "vat": {
       "titleInCountry": "VAT Calculator — {{country}}"
+    },
+    "refinancing": {
+      "title": "Refinancing calculator",
+      "description": "Compare your current loan with a new offer: see how much you save in interest and time by refinancing. The calculator uses the same repayment logic as the main loan calculator and shows side-by-side schedules.",
+      "howItWorksTitle": "How the comparison works",
+      "howItWorks": "You enter the remaining principal, current rate, and term of the existing loan, plus the new loan rate and term. Interest and total repayment are computed for both; the difference is your potential savings.",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: 100,000 left at 15% for 24 months. Total interest ≈ 16,100. Refinance to 10% for 24 months → interest ≈ 10,600. Savings ≈ 5,500.",
+      "example2": "Example 2: 500,000 left at 12% for 36 months. Refinance to 9% for 36 months reduces total interest by roughly 24,000.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the remaining balance and current loan rate and term.",
+      "step2": "Set the new loan rate and term (and any fees if applicable).",
+      "step3": "Compare total interest and repayment schedule of both options.",
+      "step4": "Check the charts for principal vs interest and repayment over time.",
+      "keywords": "Popular searches: refinancing calculator, compare loan rates, refinance savings, switch mortgage calculator, lower interest rate comparison."
+    },
+    "inflationBlock": {
+      "title": "Inflation calculator",
+      "description": "See how inflation erodes the purchasing power of money over time. Enter a starting amount and annual inflation rate to get the equivalent value in future years and the total inflation index.",
+      "formulaTitle": "Formula",
+      "formula": "Value after n years = Initial amount × (1 + rate/100)^n. The inflation index is (1 + rate/100)^n; the table shows year-by-year growth.",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: 10,000 at 5% for 10 years → 10,000 × 1.05^10 ≈ 16,289; purchasing power halves in about 14 years at 5%.",
+      "example2": "Example 2: 1,000 at 3% for 5 years → 1,000 × 1.03^5 ≈ 1,159; index ≈ 1.16.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the initial amount and the annual inflation rate (%).",
+      "step2": "Set the number of years to project.",
+      "step3": "Read the equivalent value and inflation index in the results and table.",
+      "keywords": "Popular searches: inflation calculator, purchasing power, inflation rate, money value over time, inflation index."
+    },
+    "microloan": {
+      "title": "Microloan calculator",
+      "description": "Calculate the cost of a short-term microloan: interest and late-payment penalties. Enter the principal, annual rate, term, and optional penalty rate to see the repayment schedule and total to repay.",
+      "howItWorksTitle": "How interest and penalties work",
+      "howItWorks": "Interest is applied to the principal over the loan term. If you add a penalty rate, it is applied per day on the overdue amount after the due date. Total to repay = principal + interest + penalties (if any).",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: 5,000 at 1% per day for 14 days → interest depends on the method (e.g. simple); total repayment is shown in the schedule.",
+      "example2": "Example 2: Same loan with 0.5% daily penalty and 5 days late → penalty accrues on the outstanding amount for 5 days.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the loan amount, annual interest rate, and term (days or months).",
+      "step2": "Optionally set a penalty rate for late payment.",
+      "step3": "View the schedule and total interest and total to repay.",
+      "keywords": "Popular searches: microloan calculator, short-term loan calculator, loan interest calculator, late payment penalty calculator."
+    },
+    "creditEarlyRepayment": {
+      "title": "Early repayment calculator",
+      "description": "See how making extra payments or a lump sum reduces your loan term and total interest. The calculator shows the impact of one-time or recurring early repayments on the schedule and total cost.",
+      "howItWorksTitle": "How early repayment works",
+      "howItWorks": "Extra payments reduce the principal, so less interest accrues. You can add a one-time lump sum and/or a recurring extra payment. The schedule is recalculated so that the loan is paid off sooner with less total interest.",
+      "exampleTitle": "Example",
+      "example": "Loan 1,000,000 at 12% for 60 months. Without early repayment: total interest ≈ 333,000. With a one-time 100,000 at month 12: term shortens and total interest drops; the chart and table show the new schedule.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the loan amount, rate, and term (annuity or differentiated).",
+      "step2": "Optionally add a one-time early repayment and/or recurring extra payment.",
+      "step3": "View the updated schedule, total interest saved, and charts.",
+      "keywords": "Popular searches: early repayment calculator, lump sum calculator, extra payment loan, reduce loan term, pay off loan faster."
     }
   },
   "legal": {

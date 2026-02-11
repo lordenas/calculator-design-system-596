@@ -67,6 +67,9 @@
     "categories": "Catégories",
     "about": "À propos"
   },
+  "breadcrumbs": {
+    "home": "Accueil"
+  },
   "home": {
     "hero": {
       "title": "Calculateurs en ligne",
@@ -346,7 +349,21 @@
       "rates0": "0 % — exportations, transports internationaux et certaines autres opérations.",
       "historyTitle": "Historique du taux de TVA (Russie)",
       "usn": "Régime fiscal simplifié (USN) : les entreprises au régime simplifié ne sont en général pas assujetties à la TVA (exceptions possibles). Seuils et règles susceptibles d'évoluer ; vérifier la législation en vigueur 2025–2026."
-    }
+    },
+    "examples": {
+      "title": "Exemples de calcul",
+      "ex1": "Exemple 1 : 1 000 € HT à 20 % TVA → 1 000 × 1,20 = 1 200 € TTC ; montant TVA = 200 €.",
+      "ex2": "Exemple 2 : 2 400 € TTC à 20 % TVA → 2 400 ÷ 1,20 = 2 000 € HT ; TVA = 400 €.",
+      "ex3": "Exemple 3 : 500 € HT à 10 % (taux réduit) → 500 × 1,10 = 550 € TTC ; TVA = 50 €."
+    },
+    "howToUse": {
+      "title": "Comment utiliser le calculateur",
+      "step1": "Choisissez le pays pour appliquer le taux de TVA standard (ou saisissez un taux personnalisé).",
+      "step2": "Choisissez le mode : ajouter la TVA au montant net ou extraire la TVA du montant TTC.",
+      "step3": "Saisissez le montant ; le résultat se met à jour automatiquement.",
+      "step4": "Consultez le tableau ci-dessous pour les taux par pays."
+    },
+    "keywords": "Recherches populaires : calculateur TVA, ajouter TVA, extraire TVA, taux TVA par pays."
   },
   "footer": {
     "tagline": "Calculateurs en ligne gratuits pour la finance, les impôts et les calculs du quotidien.",
@@ -408,6 +425,62 @@
     },
     "vat": {
       "titleInCountry": "Calculateur TVA — {{country}}"
+    },
+    "refinancing": {
+      "title": "Calculateur de refinancement",
+      "description": "Comparez votre prêt actuel à une nouvelle offre : voyez combien vous économisez en intérêts et en durée. Le calculateur utilise la même logique que le calculateur de prêt principal et affiche les échéanciers côte à côte.",
+      "howItWorksTitle": "Fonctionnement de la comparaison",
+      "howItWorks": "Vous saisissez le capital restant dû, le taux et la durée du prêt actuel, puis le taux et la durée du nouveau. Les intérêts et le remboursement total sont calculés pour les deux ; la différence est votre économie potentielle.",
+      "examplesTitle": "Exemples de calcul",
+      "example1": "Exemple 1 : 100 000 € restants à 15 % sur 24 mois. Intérêts totaux ≈ 16 100 €. Refinancement à 10 % sur 24 mois → intérêts ≈ 10 600 €. Économie ≈ 5 500 €.",
+      "example2": "Exemple 2 : 500 000 € restants à 12 % sur 36 mois. Refinancement à 9 % sur 36 mois réduit les intérêts d'environ 24 000 €.",
+      "howToUseTitle": "Comment utiliser le calculateur",
+      "step1": "Saisissez le solde restant dû, le taux et la durée du prêt actuel.",
+      "step2": "Indiquez le nouveau taux et la durée (et les frais éventuels).",
+      "step3": "Comparez les intérêts totaux et l'échéancier des deux options.",
+      "step4": "Consultez les graphiques : capital et intérêts, remboursements dans le temps.",
+      "keywords": "Recherches populaires : calculateur refinancement, comparer taux prêt, économie refinancement."
+    },
+    "inflationBlock": {
+      "title": "Calculateur d'inflation",
+      "description": "Voyez comment l'inflation réduit le pouvoir d'achat de l'argent dans le temps. Saisissez un montant initial et un taux d'inflation annuel pour obtenir la valeur équivalente dans les années futures et l'indice d'inflation total.",
+      "formulaTitle": "Formule",
+      "formula": "Valeur après n années = Montant initial × (1 + taux/100)^n. L'indice d'inflation est (1 + taux/100)^n ; le tableau montre la progression année par année.",
+      "examplesTitle": "Exemples de calcul",
+      "example1": "Exemple 1 : 10 000 € à 5 % sur 10 ans → 10 000 × 1,05^10 ≈ 16 289 € ; à 5 %, le pouvoir d'achat est environ divisé par deux en 14 ans.",
+      "example2": "Exemple 2 : 1 000 € à 3 % sur 5 ans → 1 000 × 1,03^5 ≈ 1 159 € ; indice ≈ 1,16.",
+      "howToUseTitle": "Comment utiliser le calculateur",
+      "step1": "Saisissez le montant initial et le taux d'inflation annuel (%).",
+      "step2": "Indiquez le nombre d'années à projeter.",
+      "step3": "Lisez la valeur équivalente et l'indice d'inflation dans les résultats et le tableau.",
+      "keywords": "Recherches populaires : calculateur inflation, pouvoir d'achat, taux d'inflation."
+    },
+    "microloan": {
+      "title": "Calculateur de microcrédit",
+      "description": "Calculez le coût d'un microcrédit à court terme : intérêts et pénalités de retard. Saisissez le capital, le taux annuel, la durée et éventuellement le taux de pénalité pour voir l'échéancier et le total à rembourser.",
+      "howItWorksTitle": "Intérêts et pénalités",
+      "howItWorks": "Les intérêts s'appliquent au capital sur la durée. Un taux de pénalité s'applique par jour au montant en retard après l'échéance. Total à rembourser = capital + intérêts + pénalités (le cas échéant).",
+      "examplesTitle": "Exemples de calcul",
+      "example1": "Exemple 1 : 5 000 € à 1 % par jour sur 14 jours — les intérêts dépendent de la méthode ; le total à rembourser figure dans l'échéancier.",
+      "example2": "Exemple 2 : Même prêt avec 0,5 % de pénalité par jour et 5 jours de retard — la pénalité s'accumule sur le solde pendant 5 jours.",
+      "howToUseTitle": "Comment utiliser le calculateur",
+      "step1": "Saisissez le montant du prêt, le taux d'intérêt annuel et la durée (jours ou mois).",
+      "step2": "Indiquez éventuellement un taux de pénalité pour retard.",
+      "step3": "Consultez l'échéancier, les intérêts totaux et le total à rembourser.",
+      "keywords": "Recherches populaires : calculateur microcrédit, prêt court terme, intérêts prêt."
+    },
+    "creditEarlyRepayment": {
+      "title": "Calculateur de remboursement anticipé",
+      "description": "Voyez comment des remboursements anticipés ou un versement unique réduisent la durée du prêt et les intérêts totaux. Le calculateur montre l'impact de remboursements ponctuels ou réguliers sur l'échéancier et le coût total.",
+      "howItWorksTitle": "Fonctionnement du remboursement anticipé",
+      "howItWorks": "Les remboursements anticipés réduisent le capital, donc moins d'intérêts. Vous pouvez ajouter un versement unique et/ou un remboursement régulier. L'échéancier est recalculé : le prêt est remboursé plus tôt avec moins d'intérêts.",
+      "exampleTitle": "Exemple",
+      "example": "Prêt de 1 000 000 € à 12 % sur 60 mois. Sans remboursement anticipé : intérêts totaux ≈ 333 000 €. Avec 100 000 € en mois 12 : la durée diminue, les intérêts baissent ; le nouvel échéancier apparaît dans le tableau et le graphique.",
+      "howToUseTitle": "Comment utiliser le calculateur",
+      "step1": "Saisissez le montant du prêt, le taux et la durée (annuités ou dégressif).",
+      "step2": "Ajoutez éventuellement un remboursement anticipé ponctuel et/ou régulier.",
+      "step3": "Consultez l'échéancier mis à jour, les intérêts économisés et les graphiques.",
+      "keywords": "Recherches populaires : calculateur remboursement anticipé, remboursement partiel, raccourcir durée prêt."
     }
   },
   "legal": {

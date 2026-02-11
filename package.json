@@ -19,7 +19,8 @@
     "format.fix": "prettier --write .",
     "typecheck": "tsc",
     "setup:fonts": "node scripts/setup-fonts.mjs",
-    "update-key-rate": "node scripts/update-key-rate.mjs"
+    "update-key-rate": "node scripts/update-key-rate.mjs",
+    "generate:og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.20",
@@ -74,6 +75,7 @@
     "@types/react-dom": "^18.3.7",
     "@types/three": "^0.176.0",
     "autoprefixer": "^10.4.21",
+    "canvas": "^3.2.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

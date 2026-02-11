@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import CalculatorPage from "@/pages/Calculator";
 import MortgageCalculatorPage from "@/pages/MortgageCalculator";
-import { StructuredData } from "../../../../components/StructuredData";
+import { CalculatorStructuredData } from "../../../../components/CalculatorStructuredData";
+import { buildAlternateLanguages } from "../../../../lib/alternates";
+import {
+  buildCalculatorSocialMetadata,
+  getOgImagePath,
+} from "../../../../lib/calculator-metadata";
 import {
   calculatorMetadata,
   isCalculatorAvailable,
@@ -38,13 +43,27 @@ export async function generateMetadata({
       metadata?.description ?? t("seo.calculator.descriptionFallback"),
   });
 
+  const canonicalUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/calculator/${resolvedParams.id}`;
   return {
     title,
     description,
     keywords: metadata?.searches ?? [t("seo.calculator.keywordsFallback")],
     alternates: {
-      canonical: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/calculator/${resolvedParams.id}`,
+      canonical: canonicalUrl,
+      languages: buildAlternateLanguages(
+        siteUrl,
+        `calculator/${resolvedParams.id}`,
+        resolvedParams.country,
+        resolvedParams.lang,
+      ),
     },
+    ...buildCalculatorSocialMetadata({
+      title,
+      description,
+      url: canonicalUrl,
+      lang: resolvedParams.lang,
+      imagePath: getOgImagePath(resolvedParams.id, resolvedParams.lang),
+    }),
   };
 }
 
@@ -61,30 +80,42 @@ export default async function Page({ params }: PageProps) {
   const { t } = await getServerTranslation(resolvedParams.lang);
   const metadata = calculatorMetadata[resolvedParams.id];
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: t(`calculatorNames.${resolvedParams.id}`, {
-      defaultValue: metadata?.name ?? t("seo.calculator.titleFallback"),
-    }),
-    description: t(`calculatorDescriptions.${resolvedParams.id}`, {
-      defaultValue:
-        metadata?.description ?? t("seo.calculator.descriptionFallback"),
-    }),
-    url: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/calculator/${resolvedParams.id}`,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "All",
-  };
+  const schemaName = t(`calculatorNames.${resolvedParams.id}`, {
+    defaultValue: metadata?.name ?? t("seo.calculator.titleFallback"),
+  });
+  const schemaDescription = t(`calculatorDescriptions.${resolvedParams.id}`, {
+    defaultValue: metadata?.description ?? t("seo.calculator.descriptionFallback"),
+  });
+  const pageUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/calculator/${resolvedParams.id}`;
+  const baseUrl = `/${resolvedParams.lang}/${resolvedParams.country}`;
+  const breadcrumbItems = [
+    { label: t("breadcrumbs.home"), href: baseUrl },
+    { label: schemaName },
+  ];
 
   const calculatorPageMap: Record<string, JSX.Element> = {
-    mortgage: <MortgageCalculatorPage calculatorId={resolvedParams.id} />,
+    mortgage: (
+      <MortgageCalculatorPage
+        calculatorId={resolvedParams.id}
+        breadcrumbItems={breadcrumbItems}
+      />
+    ),
   };
 
   return (
     <>
-      <StructuredData data={structuredData} />
+      <CalculatorStructuredData
+        calculatorId={resolvedParams.id}
+        lang={resolvedParams.lang}
+        name={schemaName}
+        description={schemaDescription}
+        url={pageUrl}
+      />
       {calculatorPageMap[resolvedParams.id] ?? (
-        <CalculatorPage calculatorId={resolvedParams.id} />
+        <CalculatorPage
+          calculatorId={resolvedParams.id}
+          breadcrumbItems={breadcrumbItems}
+        />
       )}
     </>
   );

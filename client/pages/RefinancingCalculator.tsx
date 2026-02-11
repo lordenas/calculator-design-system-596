@@ -28,9 +28,12 @@ import {
   type TableExportColumns,
   type TableTotals,
 } from "@/lib/refinancing-export";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type RefinancingCalculatorProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 const inputClass =
@@ -40,6 +43,7 @@ const inputClassNoFull =
 
 export default function RefinancingCalculatorPage({
   calculatorId,
+  breadcrumbItems,
 }: RefinancingCalculatorProps) {
   const params = useParams();
   const { t } = useTranslation();
@@ -261,6 +265,14 @@ export default function RefinancingCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       <div className="px-4 md:px-6 py-4 border-b border-border">
         <div className="container max-w-7xl mx-auto">
@@ -871,6 +883,43 @@ export default function RefinancingCalculatorPage({
                   </>
                 )}
                 </div>
+
+                <section
+                  className="mt-8 md:mt-10 space-y-6"
+                  aria-labelledby="refinancing-seo-heading"
+                >
+                  <h2 id="refinancing-seo-heading" className="text-lg font-bold text-foreground">
+                    {t("seo.refinancing.title")}
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.refinancing.description")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.refinancing.howItWorksTitle")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.refinancing.howItWorks")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.refinancing.examplesTitle")}
+                  </h3>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>{t("seo.refinancing.example1")}</p>
+                    <p>{t("seo.refinancing.example2")}</p>
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.refinancing.howToUseTitle")}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                    <li>{t("seo.refinancing.step1")}</li>
+                    <li>{t("seo.refinancing.step2")}</li>
+                    <li>{t("seo.refinancing.step3")}</li>
+                    <li>{t("seo.refinancing.step4")}</li>
+                  </ul>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.refinancing.keywords")}
+                  </p>
+                </section>
               </div>
             </div>
           </div>

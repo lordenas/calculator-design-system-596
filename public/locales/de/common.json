@@ -67,6 +67,9 @@
     "categories": "Kategorien",
     "about": "Über"
   },
+  "breadcrumbs": {
+    "home": "Start"
+  },
   "home": {
     "hero": {
       "title": "Online-Rechner",
@@ -346,7 +349,21 @@
       "rates0": "0 % — Export, internationale Beförderung und bestimmte andere Vorgänge.",
       "historyTitle": "Geschichte der MwSt.-Sätze (Russland)",
       "usn": "Vereinfachtes Steuersystem (USN): Unternehmen unter USN sind in der Regel keine MwSt.-Zahler (mit Ausnahmen). Schwellen und Regeln können sich ändern; Stand 2025–2026 bitte in der Gesetzgebung prüfen."
-    }
+    },
+    "examples": {
+      "title": "Rechenbeispiele",
+      "ex1": "Beispiel 1: 1.000 netto bei 20 % MwSt. → 1.000 × 1,20 = 1.200 brutto; MwSt.-Betrag = 200.",
+      "ex2": "Beispiel 2: 2.400 brutto bei 20 % MwSt. → 2.400 ÷ 1,20 = 2.000 netto; MwSt. = 400.",
+      "ex3": "Beispiel 3: 500 netto bei 10 % (ermäßigter Satz) → 500 × 1,10 = 550 brutto; MwSt. = 50."
+    },
+    "howToUse": {
+      "title": "So nutzen Sie den Rechner",
+      "step1": "Land wählen für den Standardsatz (oder eigenen Satz eingeben).",
+      "step2": "Modus wählen: MwSt. aufschlagen oder aus Bruttobetrag herausrechnen.",
+      "step3": "Betrag eingeben – das Ergebnis wird automatisch aktualisiert.",
+      "step4": "Tabelle unten zeigt die Sätze nach Ländern."
+    },
+    "keywords": "Beliebte Suchen: MwSt.-Rechner, MwSt. aufschlagen, MwSt. herausrechnen, MwSt.-Satz nach Land, brutto netto."
   },
   "footer": {
     "tagline": "Kostenlose Online-Rechner für Finanzen, Steuern und den Alltag.",
@@ -408,6 +425,62 @@
     },
     "vat": {
       "titleInCountry": "MwSt-Rechner — {{country}}"
+    },
+    "refinancing": {
+      "title": "Umfinanzierungsrechner",
+      "description": "Vergleichen Sie Ihren aktuellen Kredit mit einem neuen Angebot: sehen Sie, wie viel Sie an Zinsen und Laufzeit sparen. Der Rechner nutzt dieselbe Tilgungslogik wie der Hauptkreditrechner und zeigt beide Zahlungspläne nebeneinander.",
+      "howItWorksTitle": "So funktioniert der Vergleich",
+      "howItWorks": "Sie geben Restschuld, aktuellen Zinssatz und Laufzeit des bestehenden Kredits ein sowie Zinssatz und Laufzeit des neuen. Zinsen und Gesamtrückzahlung werden für beide berechnet; die Differenz ist Ihre mögliche Ersparnis.",
+      "examplesTitle": "Rechenbeispiele",
+      "example1": "Beispiel 1: 100.000 Restschuld bei 15 % für 24 Monate. Zinsen gesamt ≈ 16.100. Umfinanzierung auf 10 % für 24 Monate → Zinsen ≈ 10.600. Ersparnis ≈ 5.500.",
+      "example2": "Beispiel 2: 500.000 Restschuld bei 12 % für 36 Monate. Umfinanzierung auf 9 % für 36 Monate reduziert die Zinsen um etwa 24.000.",
+      "howToUseTitle": "So nutzen Sie den Rechner",
+      "step1": "Restschuld, aktuellen Zinssatz und Kreditlaufzeit eingeben.",
+      "step2": "Neuen Zinssatz und Laufzeit eingeben (ggf. Gebühren).",
+      "step3": "Zinsen und Tilgungsplan beider Optionen vergleichen.",
+      "step4": "Diagramme zu Tilgung vs. Zinsen und Verlauf ansehen.",
+      "keywords": "Beliebte Suchen: Umfinanzierungsrechner, Kredit vergleichen, Umfinanzierung Ersparnis, Kredit wechseln."
+    },
+    "inflationBlock": {
+      "title": "Inflationsrechner",
+      "description": "Sehen Sie, wie die Inflation die Kaufkraft des Geldes über die Zeit mindert. Startbetrag und jährliche Inflationsrate eingeben – Sie erhalten den äquivalenten Wert in künftigen Jahren und den Gesamtinflationsindex.",
+      "formulaTitle": "Formel",
+      "formula": "Wert nach n Jahren = Startbetrag × (1 + Rate/100)^n. Der Inflationsindex ist (1 + Rate/100)^n; die Tabelle zeigt das Jahr-für-Jahr-Wachstum.",
+      "examplesTitle": "Rechenbeispiele",
+      "example1": "Beispiel 1: 10.000 bei 5 % für 10 Jahre → 10.000 × 1,05^10 ≈ 16.289; bei 5 % halbiert sich die Kaufkraft in etwa 14 Jahren.",
+      "example2": "Beispiel 2: 1.000 bei 3 % für 5 Jahre → 1.000 × 1,03^5 ≈ 1.159; Index ≈ 1,16.",
+      "howToUseTitle": "So nutzen Sie den Rechner",
+      "step1": "Startbetrag und jährliche Inflationsrate (%) eingeben.",
+      "step2": "Anzahl der Jahre für die Projektion wählen.",
+      "step3": "Äquivalentwert und Inflationsindex in Ergebnissen und Tabelle ablesen.",
+      "keywords": "Beliebte Suchen: Inflationsrechner, Kaufkraft, Inflationsrate, Geldwert im Zeitverlauf."
+    },
+    "microloan": {
+      "title": "Mikrokreditrechner",
+      "description": "Berechnen Sie die Kosten eines kurzfristigen Mikrokredits: Zinsen und Überfälligkeitsstrafen. Betrag, jährlicher Zinssatz, Laufzeit und ggf. Strafzinssatz eingeben – Tilgungsplan und Gesamtrückzahlung werden angezeigt.",
+      "howItWorksTitle": "Zinsen und Strafen",
+      "howItWorks": "Zinsen werden auf den Betrag über die Laufzeit angewendet. Ein Strafzinssatz wird pro Tag auf den überfälligen Betrag nach Fälligkeit angewendet. Gesamtrückzahlung = Betrag + Zinsen + Strafen (falls vorhanden).",
+      "examplesTitle": "Rechenbeispiele",
+      "example1": "Beispiel 1: 5.000 bei 1 % pro Tag für 14 Tage – Zinsen hängen von der Methode ab; Gesamtrückzahlung steht im Plan.",
+      "example2": "Beispiel 2: Derselbe Kredit mit 0,5 % täglicher Strafe und 5 Tagen Verspätung – Strafe läuft auf den ausstehenden Betrag für 5 Tage.",
+      "howToUseTitle": "So nutzen Sie den Rechner",
+      "step1": "Kreditbetrag, jährlichen Zinssatz und Laufzeit (Tage oder Monate) eingeben.",
+      "step2": "Optional Strafzinssatz bei Verspätung eingeben.",
+      "step3": "Tilgungsplan, Gesamtzinsen und Gesamtrückzahlung ansehen.",
+      "keywords": "Beliebte Suchen: Mikrokreditrechner, Kurzfristkreditrechner, Kreditzinsen, Überfälligkeitsstrafe."
+    },
+    "creditEarlyRepayment": {
+      "title": "Rechner für Sondertilgung",
+      "description": "Sehen Sie, wie Sondertilgungen oder eine Einmalzahlung Laufzeit und Gesamtzinsen reduzieren. Der Rechner zeigt die Auswirkung einmaliger oder laufender Sondertilgungen auf Plan und Gesamtkosten.",
+      "howItWorksTitle": "So funktioniert die Sondertilgung",
+      "howItWorks": "Sondertilgungen verringern die Restschuld, daher fallen weniger Zinsen an. Sie können eine Einmalzahlung und/oder eine laufende Sondertilgung angeben. Der Plan wird neu berechnet – der Kredit ist früher getilgt mit geringeren Zinsen.",
+      "exampleTitle": "Beispiel",
+      "example": "Kredit 1.000.000 bei 12 % für 60 Monate. Ohne Sondertilgung: Zinsen gesamt ≈ 333.000. Mit einmaliger Sondertilgung 100.000 in Monat 12: Laufzeit verkürzt sich, Zinsen sinken; neuer Plan in Tabelle und Diagramm.",
+      "howToUseTitle": "So nutzen Sie den Rechner",
+      "step1": "Kreditbetrag, Zinssatz und Laufzeit eingeben (Annuität oder linear).",
+      "step2": "Optional einmalige Sondertilgung und/oder laufende Sondertilgung angeben.",
+      "step3": "Aktualisierten Plan, eingesparte Zinsen und Diagramme ansehen.",
+      "keywords": "Beliebte Suchen: Sondertilgungsrechner, Einmalzahlung Kredit, Sondertilgung, Kreditlaufzeit verkürzen."
     }
   },
   "legal": {

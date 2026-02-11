@@ -18,9 +18,12 @@ import { Button } from "@/components/ui/button";
 import { calculatorMetadata } from "@shared/calculator-data";
 import { PROGRESSIVE_BRACKETS_2025 } from "@shared/ndfl";
 import { rublesInWords } from "@/lib/rubles-in-words";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type NdflCalculatorProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 const inputClass =
@@ -47,6 +50,7 @@ function formatRublesLong(value: number): string {
 
 export default function NdflCalculatorPage({
   calculatorId = "ndfl",
+  breadcrumbItems,
 }: NdflCalculatorProps) {
   const params = useParams();
   const [incomeType, setIncomeType] = useState<IncomeType>("salary");
@@ -143,6 +147,14 @@ export default function NdflCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       <div className="px-4 md:px-6 py-4 border-b border-border">
         <div className="container max-w-7xl mx-auto">
@@ -887,6 +899,25 @@ export default function NdflCalculatorPage({
                       </table>
                     </div>
                   </div>
+
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground">
+                      Как работает калькулятор
+                    </h3>
+                    <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                      <li>Выберите вид дохода (зарплата, продажа имущества, аренда, дивиденды и др.).</li>
+                      <li>Укажите сумму дохода — до вычета налога или на руки.</li>
+                      <li>При необходимости задайте районный коэффициент и северную надбавку.</li>
+                      <li>Калькулятор рассчитает НДФЛ по актуальным ставкам и прогрессивной шкале.</li>
+                      <li>Используйте налоговый вычет при расчёте базы и суммы к получению.</li>
+                    </ul>
+                  </div>
+
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Популярные поисковые запросы: калькулятор НДФЛ, расчёт НДФЛ онлайн, подоходный налог
+                    калькулятор, НДФЛ с зарплаты, прогрессивная шкала НДФЛ 2025, НДФЛ с продажи
+                    квартиры, калькулятор НДФЛ с вычетом, районный коэффициент НДФЛ.
+                  </p>
                 </section>
               </div>
             </div>

@@ -12,9 +12,12 @@ import { calcPeni } from "@/lib/peni";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import { format, subDays } from "date-fns";
 import * as XLSX from "xlsx";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type PeniCalculatorProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 const inputClass =
@@ -35,6 +38,7 @@ const CALCULATION_TYPE_OPTIONS: { value: PeniCalculationType; label: string }[] 
 
 export default function PeniCalculatorPage({
   calculatorId = "peni",
+  breadcrumbItems,
 }: PeniCalculatorProps) {
   const params = useParams();
   const [calculationType, setCalculationType] = useState<PeniCalculationType>("tax");
@@ -148,6 +152,14 @@ export default function PeniCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       <div className="px-4 md:px-6 py-4 border-b border-border">
         <div className="container max-w-7xl mx-auto">
@@ -536,6 +548,44 @@ export default function PeniCalculatorPage({
                       большая величина, но не меньше установленной ТК РФ.
                     </p>
                   </div>
+
+                  <h3 className="text-base font-semibold text-foreground">
+                    Примеры расчёта пеней
+                  </h3>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>
+                      Пример 1 (налоги, физлицо). Долг 50 000 ₽, просрочка 40 дней, ключевая ставка
+                      21%. Коэффициент 1/300. Пени за день = 50 000 × (21/100) × (1/300) = 35 ₽. За 40
+                      дней: 35 × 40 = 1 400 ₽.
+                    </p>
+                    <p>
+                      Пример 2 (ЖКХ). Задолженность 15 000 ₽, просрочка 100 дней, ставка 21%. С 31 по
+                      90 день: 1/300; с 91 дня: 1/130. Сумма считается по частям за каждый период с
+                      соответствующей долей ставки.
+                    </p>
+                    <p>
+                      Пример 3 (задержка зарплаты). Не выплачено 80 000 ₽, задержка 15 дней, ставка
+                      21%. Компенсация за день = 80 000 × (21/100) × (1/150) ≈ 112 ₽. За 15 дней ≈
+                      1 680 ₽.
+                    </p>
+                  </div>
+
+                  <h3 className="text-base font-semibold text-foreground">
+                    Как работает калькулятор
+                  </h3>
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                    <li>Выберите вид задолженности: налоги/взносы, ЖКХ или задержка зарплаты.</li>
+                    <li>Введите сумму долга и даты — когда нужно было заплатить и когда заплатили.</li>
+                    <li>Калькулятор учтёт ключевую ставку ЦБ РФ и коэффициент по закону.</li>
+                    <li>При смене ставки в период просрочки расчёт выполняется по частям.</li>
+                    <li>Получите итоговую сумму пеней или компенсации.</li>
+                  </ul>
+
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Популярные поисковые запросы: калькулятор пеней, расчёт пеней по налогам, пени
+                    по ключевой ставке, калькулятор пеней ЖКХ, компенсация за задержку зарплаты
+                    калькулятор, пени 1/300 1/150, неустойка за просрочку оплаты.
+                  </p>
                 </section>
               </div>
             </div>

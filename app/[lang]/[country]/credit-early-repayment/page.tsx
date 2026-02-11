@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import CreditEarlyRepaymentCalculatorPage from "@/pages/CreditEarlyRepaymentCalculator";
-import { StructuredData } from "../../../components/StructuredData";
+import { CalculatorStructuredData } from "../../../components/CalculatorStructuredData";
+import { buildAlternateLanguages } from "../../../lib/alternates";
+import {
+  buildCalculatorSocialMetadata,
+  getOgImagePath,
+} from "../../../lib/calculator-metadata";
 import {
   calculatorMetadata,
   isCalculatorAvailable,
@@ -38,13 +43,27 @@ export async function generateMetadata({
       metadata?.description ?? t("seo.calculator.descriptionFallback"),
   });
 
+  const canonicalUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/credit-early-repayment`;
   return {
     title,
     description,
     keywords: metadata?.searches ?? [t("seo.calculator.keywordsFallback")],
     alternates: {
-      canonical: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/credit-early-repayment`,
+      canonical: canonicalUrl,
+      languages: buildAlternateLanguages(
+        siteUrl,
+        "credit-early-repayment",
+        resolvedParams.country,
+        resolvedParams.lang,
+      ),
     },
+    ...buildCalculatorSocialMetadata({
+      title,
+      description,
+      url: canonicalUrl,
+      lang: resolvedParams.lang,
+      imagePath: getOgImagePath(calculatorId, resolvedParams.lang),
+    }),
   };
 }
 
@@ -61,25 +80,32 @@ export default async function Page({ params }: PageProps) {
   const { t } = await getServerTranslation(resolvedParams.lang);
   const metadata = calculatorMetadata[calculatorId];
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: t(`calculatorNames.${calculatorId}`, {
-      defaultValue: metadata?.name ?? t("seo.calculator.titleFallback"),
-    }),
-    description: t(`calculatorDescriptions.${calculatorId}`, {
-      defaultValue:
-        metadata?.description ?? t("seo.calculator.descriptionFallback"),
-    }),
-    url: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/credit-early-repayment`,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "All",
-  };
+  const schemaName = t(`calculatorNames.${calculatorId}`, {
+    defaultValue: metadata?.name ?? t("seo.calculator.titleFallback"),
+  });
+  const schemaDescription = t(`calculatorDescriptions.${calculatorId}`, {
+    defaultValue: metadata?.description ?? t("seo.calculator.descriptionFallback"),
+  });
+  const pageUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/credit-early-repayment`;
+  const baseUrl = `/${resolvedParams.lang}/${resolvedParams.country}`;
+  const breadcrumbItems = [
+    { label: t("breadcrumbs.home"), href: baseUrl },
+    { label: schemaName },
+  ];
 
   return (
     <>
-      <StructuredData data={structuredData} />
-      <CreditEarlyRepaymentCalculatorPage calculatorId={calculatorId} />
+      <CalculatorStructuredData
+        calculatorId={calculatorId}
+        lang={resolvedParams.lang}
+        name={schemaName}
+        description={schemaDescription}
+        url={pageUrl}
+      />
+      <CreditEarlyRepaymentCalculatorPage
+        calculatorId={calculatorId}
+        breadcrumbItems={breadcrumbItems}
+      />
     </>
   );
 }

@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import NdflCalculatorPage from "../../../../client/pages/NdflCalculator";
-import { StructuredData } from "../../../components/StructuredData";
+import { CalculatorStructuredData } from "../../../components/CalculatorStructuredData";
+import { buildAlternateLanguages } from "../../../lib/alternates";
+import {
+  buildCalculatorSocialMetadata,
+  getOgImagePath,
+} from "../../../lib/calculator-metadata";
 import {
   calculatorMetadata,
   isCalculatorAvailable,
 } from "@shared/calculator-data";
 import { isSupportedCountry, isSupportedLanguage } from "@shared/i18n-config";
 import { notFound } from "next/navigation";
+import { getServerTranslation } from "../i18n";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const calculatorId = "ndfl";
@@ -45,14 +51,22 @@ export async function generateMetadata({
       "подоходный налог калькулятор",
       `НДФЛ ${currentYear} калькулятор`,
     ],
-    alternates: { canonical: canonicalUrl },
-    openGraph: {
+    alternates: {
+      canonical: canonicalUrl,
+      languages: buildAlternateLanguages(
+        siteUrl,
+        "ndfl",
+        resolvedParams.country,
+        resolvedParams.lang,
+      ),
+    },
+    ...buildCalculatorSocialMetadata({
       title,
       description,
       url: canonicalUrl,
-      type: "website",
-      locale: "ru_RU",
-    },
+      lang: resolvedParams.lang,
+      imagePath: getOgImagePath(calculatorId, resolvedParams.lang),
+    }),
   };
 }
 
@@ -67,24 +81,31 @@ export default async function Page({ params }: PageProps) {
     notFound();
   }
 
+  const { t } = await getServerTranslation(resolvedParams.lang);
   const metadata = calculatorMetadata[calculatorId];
   const ndflYear = new Date().getFullYear();
   const ndflTitle = `${TITLE_RU} ${ndflYear} — расчёт налога на доходы физических лиц онлайн`;
   const ndflDescription = `Бесплатный калькулятор НДФЛ на ${ndflYear} год по НК РФ: прогрессивная шкала с 2025 года, все виды дохода, вычеты, РК и северная надбавка.`;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: ndflTitle,
-    description: ndflDescription,
-    url: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/ndfl`,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "All",
-  };
+  const pageUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/ndfl`;
+  const baseUrl = `/${resolvedParams.lang}/${resolvedParams.country}`;
+  const breadcrumbItems = [
+    { label: t("breadcrumbs.home"), href: baseUrl },
+    { label: ndflTitle },
+  ];
 
   return (
     <>
-      <StructuredData data={structuredData} />
-      <NdflCalculatorPage calculatorId={calculatorId} />
+      <CalculatorStructuredData
+        calculatorId={calculatorId}
+        lang={resolvedParams.lang}
+        name={ndflTitle}
+        description={ndflDescription}
+        url={pageUrl}
+      />
+      <NdflCalculatorPage
+        calculatorId={calculatorId}
+        breadcrumbItems={breadcrumbItems}
+      />
     </>
   );
 }

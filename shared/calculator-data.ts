@@ -128,7 +128,8 @@ export const popularCalculators: PopularCalculator[] = [
   {
     id: "microloan",
     name: "Payday Loan Calculator",
-    description: "Calculate microloan interest, overdue penalties, and total repayment",
+    description:
+      "Calculate microloan interest, overdue penalties, and total repayment",
     category: "Finance",
     uses: 750000,
   },
@@ -158,7 +159,8 @@ export const popularCalculators: PopularCalculator[] = [
   {
     id: "peni",
     name: "Калькулятор пеней",
-    description: "Расчёт пеней по налогам, ЖКХ и задержке зарплаты по ключевой ставке ЦБ РФ",
+    description:
+      "Расчёт пеней по налогам, ЖКХ и задержке зарплаты по ключевой ставке ЦБ РФ",
     category: "Taxes",
     uses: 400000,
     path: "/peni",
@@ -169,6 +171,8 @@ export type CalculatorMetadata = {
   name: string;
   description: string;
   searches: string[];
+  /** Optional path to OG image (e.g. "/og-ndfl.png") for this calculator. */
+  ogImagePath?: string;
 };
 
 export const calculatorMetadata: Record<string, CalculatorMetadata> = {
@@ -322,6 +326,26 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "калькулятор пеней онлайн",
     ],
   },
+  "property-deduction": {
+    name: "Калькулятор имущественного вычета",
+    description:
+      "Расчёт налогового вычета при покупке квартиры: лимит 2 млн ₽, возврат НДФЛ до 260 000 ₽. Учёт ранее использованного вычета, дохода по годам и остатка на последующие годы.",
+    searches: [
+      "калькулятор имущественного вычета",
+      "налоговый вычет при покупке квартиры",
+      "вычет за квартиру",
+      "имущественный вычет калькулятор",
+      "возврат НДФЛ за квартиру",
+      "как рассчитать имущественный вычет",
+      "3-НДФЛ имущественный вычет",
+      "вычет при покупке жилья",
+      "налоговый вычет 260000",
+      "калькулятор вычета за квартиру онлайн",
+      "имущественный вычет в 2026 году",
+      "декларация 3-ндфл вычет за квартиру",
+      "расчет налогового вычета при покупке квартиры",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -375,14 +399,16 @@ export const calculatorsByCategory: Record<
     {
       id: "refinancing",
       name: "Refinancing Calculator",
-      description: "Compare current loan with refinancing terms and see savings",
+      description:
+        "Compare current loan with refinancing terms and see savings",
       uses: 500000,
       path: "/refinancing",
     },
     {
       id: "microloan",
       name: "Payday Loan Calculator",
-      description: "Calculate microloan interest, overdue penalties, and total repayment",
+      description:
+        "Calculate microloan interest, overdue penalties, and total repayment",
       uses: 750000,
       path: "/microloan",
     },
@@ -433,6 +459,14 @@ export const calculatorsByCategory: Record<
       description: "Расчёт пеней по налогам, ЖКХ и задержке зарплаты",
       uses: 400000,
       path: "/peni",
+    },
+    {
+      id: "property-deduction",
+      name: "Калькулятор имущественного вычета",
+      description:
+        "Налоговый вычет при покупке квартиры, возврат НДФЛ до 260 000 ₽",
+      uses: 350000,
+      path: "/property-deduction",
     },
   ],
   salary: [
@@ -507,6 +541,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   vat: allCountries,
   ndfl: ["ru"],
   peni: ["ru"],
+  "property-deduction": ["ru"],
   breakeven: allCountries,
   utility: allCountries,
 };
@@ -542,3 +577,26 @@ export const getAvailableCategories = (country: string) =>
       isCalculatorAvailable(calculator.id, country),
     );
   });
+
+/** Path segment for a calculator (e.g. "vat" or "calculator/mortgage") for URL building. */
+export function getCalculatorPathSegment(id: string, path?: string): string {
+  if (path) return path.replace(/^\//, "");
+  return `calculator/${id}`;
+}
+
+/** All calculators with id and path segment for sitemap/routing. */
+export function getAllCalculatorRoutes(): { id: string; segment: string }[] {
+  const seen = new Set<string>();
+  const result: { id: string; segment: string }[] = [];
+  for (const list of Object.values(calculatorsByCategory)) {
+    for (const calc of list) {
+      if (seen.has(calc.id)) continue;
+      seen.add(calc.id);
+      result.push({
+        id: calc.id,
+        segment: getCalculatorPathSegment(calc.id, calc.path),
+      });
+    }
+  }
+  return result;
+}

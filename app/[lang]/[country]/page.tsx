@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import HomePage from "@/pages/Index";
 import { StructuredData } from "../../components/StructuredData";
+import { buildAlternateLanguages } from "../../lib/alternates";
+import {
+  buildCalculatorSocialMetadata,
+  getOgImagePath,
+} from "../../lib/calculator-metadata";
 import { getServerTranslation } from "./i18n";
 import { isSupportedCountry, isSupportedLanguage } from "@shared/i18n-config";
 import { notFound } from "next/navigation";
@@ -26,14 +31,28 @@ export async function generateMetadata({
   const { t } = await getServerTranslation(resolvedParams.lang);
   const title = t("seo.home.title");
   const description = t("seo.home.description");
+  const canonicalUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}`;
 
   return {
     title,
     description,
     keywords: t("seo.home.keywords", { returnObjects: true }) as string[],
     alternates: {
-      canonical: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}`,
+      canonical: canonicalUrl,
+      languages: buildAlternateLanguages(
+        siteUrl,
+        "",
+        resolvedParams.country,
+        resolvedParams.lang,
+      ),
     },
+    ...buildCalculatorSocialMetadata({
+      title,
+      description,
+      url: canonicalUrl,
+      lang: resolvedParams.lang,
+      imagePath: getOgImagePath("default", resolvedParams.lang),
+    }),
   };
 }
 

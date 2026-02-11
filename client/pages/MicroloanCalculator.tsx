@@ -18,9 +18,12 @@ import { BalanceChart } from "../components/CalculatorCharts";
 import { cn } from "@/lib/utils";
 import * as XLSX from "xlsx";
 import { exportFullToPdf } from "@/lib/refinancing-export";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type MicroloanCalculatorProps = {
   calculatorId?: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
 const inputClass =
@@ -28,6 +31,7 @@ const inputClass =
 
 export default function MicroloanCalculatorPage({
   calculatorId,
+  breadcrumbItems,
 }: MicroloanCalculatorProps) {
   const params = useParams();
   const { t } = useTranslation();
@@ -199,6 +203,14 @@ export default function MicroloanCalculatorPage({
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       <div className="px-4 md:px-6 py-4 border-b border-border">
         <div className="container max-w-7xl mx-auto">
@@ -615,6 +627,42 @@ export default function MicroloanCalculatorPage({
                     )}
                   </div>
                 </div>
+
+                <section
+                  className="mt-8 md:mt-10 space-y-6"
+                  aria-labelledby="microloan-seo-heading"
+                >
+                  <h2 id="microloan-seo-heading" className="text-lg font-bold text-foreground">
+                    {t("seo.microloan.title")}
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.microloan.description")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.microloan.howItWorksTitle")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.microloan.howItWorks")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.microloan.examplesTitle")}
+                  </h3>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>{t("seo.microloan.example1")}</p>
+                    <p>{t("seo.microloan.example2")}</p>
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.microloan.howToUseTitle")}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                    <li>{t("seo.microloan.step1")}</li>
+                    <li>{t("seo.microloan.step2")}</li>
+                    <li>{t("seo.microloan.step3")}</li>
+                  </ul>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.microloan.keywords")}
+                  </p>
+                </section>
               </div>
             </div>
           </div>

@@ -4,6 +4,12 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, Zap } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PageBreadcrumbs } from "../../../../components/PageBreadcrumbs";
+import { buildAlternateLanguages } from "../../../../lib/alternates";
+import {
+  buildCalculatorSocialMetadata,
+  getOgImagePath,
+} from "../../../../lib/calculator-metadata";
 import { StructuredData } from "../../../../components/StructuredData";
 import {
   categoryData,
@@ -48,6 +54,7 @@ export async function generateMetadata({
     name: categoryName.toLowerCase(),
     description: categoryDescription,
   });
+  const canonicalUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/category/${resolvedParams.categoryId}`;
 
   return {
     title: seoTitle,
@@ -57,8 +64,24 @@ export async function generateMetadata({
       returnObjects: true,
     }) as string[],
     alternates: {
-      canonical: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/category/${resolvedParams.categoryId}`,
+      canonical: canonicalUrl,
+      languages: buildAlternateLanguages(
+        siteUrl,
+        `category/${resolvedParams.categoryId}`,
+        resolvedParams.country,
+        resolvedParams.lang,
+      ),
     },
+    ...buildCalculatorSocialMetadata({
+      title: seoTitle,
+      description: seoDescription,
+      url: canonicalUrl,
+      lang: resolvedParams.lang,
+      imagePath: getOgImagePath(
+        `category-${resolvedParams.categoryId}`,
+        resolvedParams.lang,
+      ),
+    }),
   };
 }
 
@@ -92,19 +115,45 @@ export default async function Page({ params }: PageProps) {
     description: categoryDescription,
   });
 
+  const baseUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}`;
+  const categoryUrl = `${baseUrl}/category/${resolvedParams.categoryId}`;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: seoTitle,
     description: seoDescription,
-    url: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/category/${resolvedParams.categoryId}`,
+    url: categoryUrl,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: calculators.length,
+      itemListElement: calculators.map((calc, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: t(`calculatorNames.${calc.id}`, { defaultValue: calc.name }),
+        url: calc.path
+          ? `${baseUrl}${calc.path}`
+          : `${baseUrl}/calculator/${calc.id}`,
+      })),
+    },
   };
+
+  const homePath = `/${resolvedParams.lang}/${resolvedParams.country}`;
+  const breadcrumbItems = [
+    { label: t("breadcrumbs.home"), href: homePath },
+    { label: categoryName },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <StructuredData data={structuredData} />
 
       <Header />
+
+      <div className="px-4 md:px-6 py-3 border-b border-border">
+        <div className="container max-w-6xl mx-auto">
+          <PageBreadcrumbs items={breadcrumbItems} />
+        </div>
+      </div>
 
       {/* Back Button */}
       <div className="px-4 md:px-6 py-4 border-b border-border">

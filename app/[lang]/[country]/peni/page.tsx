@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import PeniCalculatorPage from "@/pages/PeniCalculator";
-import { StructuredData } from "../../../components/StructuredData";
+import { CalculatorStructuredData } from "../../../components/CalculatorStructuredData";
+import { buildAlternateLanguages } from "../../../lib/alternates";
+import {
+  buildCalculatorSocialMetadata,
+  getOgImagePath,
+} from "../../../lib/calculator-metadata";
 import {
   calculatorMetadata,
   isCalculatorAvailable,
 } from "@shared/calculator-data";
 import { isSupportedCountry, isSupportedLanguage } from "@shared/i18n-config";
 import { notFound } from "next/navigation";
+import { getServerTranslation } from "../i18n";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const calculatorId = "peni";
@@ -45,14 +51,22 @@ export async function generateMetadata({
       "расчёт пеней",
       "пени по налогам",
     ],
-    alternates: { canonical: canonicalUrl },
-    openGraph: {
+    alternates: {
+      canonical: canonicalUrl,
+      languages: buildAlternateLanguages(
+        siteUrl,
+        "peni",
+        resolvedParams.country,
+        resolvedParams.lang,
+      ),
+    },
+    ...buildCalculatorSocialMetadata({
       title,
       description,
       url: canonicalUrl,
-      type: "website",
-      locale: "ru_RU",
-    },
+      lang: resolvedParams.lang,
+      imagePath: getOgImagePath(calculatorId, resolvedParams.lang),
+    }),
   };
 }
 
@@ -67,23 +81,31 @@ export default async function Page({ params }: PageProps) {
     notFound();
   }
 
+  const { t } = await getServerTranslation(resolvedParams.lang);
   const metadata = calculatorMetadata[calculatorId];
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: metadata?.name ?? TITLE_RU,
-    description:
-      metadata?.description ??
-      "Калькулятор пеней по налогам, ЖКХ и задержке зарплаты.",
-    url: `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/peni`,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "All",
-  };
+  const schemaName = metadata?.name ?? TITLE_RU;
+  const schemaDescription =
+    metadata?.description ?? "Калькулятор пеней по налогам, ЖКХ и задержке зарплаты.";
+  const pageUrl = `${siteUrl}/${resolvedParams.lang}/${resolvedParams.country}/peni`;
+  const baseUrl = `/${resolvedParams.lang}/${resolvedParams.country}`;
+  const breadcrumbItems = [
+    { label: t("breadcrumbs.home"), href: baseUrl },
+    { label: schemaName },
+  ];
 
   return (
     <>
-      <StructuredData data={structuredData} />
-      <PeniCalculatorPage calculatorId={calculatorId} />
+      <CalculatorStructuredData
+        calculatorId={calculatorId}
+        lang={resolvedParams.lang}
+        name={schemaName}
+        description={schemaDescription}
+        url={pageUrl}
+      />
+      <PeniCalculatorPage
+        calculatorId={calculatorId}
+        breadcrumbItems={breadcrumbItems}
+      />
     </>
   );
 }

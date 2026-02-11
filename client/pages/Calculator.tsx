@@ -15,12 +15,18 @@ import { calculatorMetadata } from "@shared/calculator-data";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { defaultCountry, defaultLanguage } from "@shared/i18n-config";
+import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
+import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
 type CalculatorPageProps = {
   calculatorId: string;
+  breadcrumbItems?: BreadcrumbItemProp[];
 };
 
-export default function CalculatorPage({ calculatorId }: CalculatorPageProps) {
+export default function CalculatorPage({
+  calculatorId,
+  breadcrumbItems,
+}: CalculatorPageProps) {
   const params = useParams();
   const { t } = useTranslation();
   const currentLanguage =
@@ -89,6 +95,14 @@ export default function CalculatorPage({ calculatorId }: CalculatorPageProps) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {(breadcrumbItems?.length ?? 0) > 0 && (
+        <div className="px-4 md:px-6 py-3 border-b border-border">
+          <div className="container max-w-7xl mx-auto">
+            <VisibleBreadcrumbs items={breadcrumbItems ?? []} />
+          </div>
+        </div>
+      )}
 
       {/* Back Button */}
       <div className="px-4 md:px-6 py-4 border-b border-border">
