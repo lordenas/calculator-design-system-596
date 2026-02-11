@@ -162,6 +162,7 @@ export default function MicroloanCalculatorPage({
 
   const handleDownloadPdfFull = useCallback(async () => {
     if (!resultsCardRef.current) return;
+    document.body.classList.add("pdf-capturing");
     setIsCapturingPdf(true);
     await new Promise((r) => setTimeout(r, 350));
     try {
@@ -171,6 +172,7 @@ export default function MicroloanCalculatorPage({
         2,
       );
     } finally {
+      document.body.classList.remove("pdf-capturing");
       setIsCapturingPdf(false);
     }
   }, []);
@@ -418,7 +420,7 @@ export default function MicroloanCalculatorPage({
                       {t("calculator.results")}
                     </h2>
                     {canShowResults && (
-                      <div className="flex flex-wrap gap-2">
+                      <div className="hide-in-pdf-capture flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={handlePrintFull}
@@ -437,7 +439,7 @@ export default function MicroloanCalculatorPage({
                     )}
                   </div>
                   {isCapturingPdf && (
-                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
+                    <div className="hide-in-pdf-capture mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
                       <h3 className="text-sm font-semibold text-foreground mb-2">
                         {t("calculator.refinancing.inputParameters")}
                       </h3>

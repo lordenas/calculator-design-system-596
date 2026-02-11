@@ -106,8 +106,7 @@ const calculatorStructuredDataConfig: Record<
           "The unused part of the property deduction carries forward to future years until fully claimed.",
       },
       {
-        question:
-          "Can I still claim if I used a property deduction before?",
+        question: "Can I still claim if I used a property deduction before?",
         answer:
           "It depends on when the previous deduction was used. If it was after 2014 and your limit was not fully exhausted, the remaining amount may still be available.",
       },
@@ -145,6 +144,62 @@ const calculatorStructuredDataConfig: Record<
       ],
     },
   },
+  "property-sale-tax:ru": {
+    faqItems: [
+      {
+        question: "Когда не нужно платить налог с продажи квартиры?",
+        answer:
+          "Если срок владения недвижимостью не менее минимального (3 или 5 лет в зависимости от способа приобретения и того, единственное ли это жильё), декларацию подавать и налог платить не нужно.",
+      },
+      {
+        question: "Какой вычет можно применить при продаже квартиры?",
+        answer:
+          "Можно использовать фиксированный вычет 1 000 000 ₽ или вычесть фактические расходы на покупку этой квартиры. Вычет уменьшает налогооблагаемый доход.",
+      },
+      {
+        question: "Как учитывается кадастровая стоимость?",
+        answer:
+          "Если цена по договору ниже, чем кадастровая стоимость × понижающий коэффициент, для расчёта налога берётся кадастровая стоимость × коэффициент. С 2025 года коэффициент устанавливают регионы.",
+      },
+      {
+        question: "Какая ставка НДФЛ с продажи квартиры с 2025 года?",
+        answer:
+          "С 2025 года действует прогрессия: 13% с дохода до 2,4 млн ₽ и 15% с суммы, превышающей 2,4 млн ₽.",
+      },
+    ],
+    howTo: {
+      name: "Как рассчитать налог с продажи квартиры",
+      description:
+        "Онлайн-расчёт НДФЛ с продажи квартиры с учётом срока владения, вычета 1 млн ₽ или расходов на покупку и кадастровой стоимости.",
+      totalTime: "PT3M",
+      steps: [
+        {
+          name: "Укажите дату и способ приобретения",
+          text: "Выберите, когда возникло право собственности и как квартира была получена (покупка, наследство, дарение и т.д.).",
+        },
+        {
+          name: "Отметьте единственное жильё",
+          text: "Если это единственное жильё, минимальный срок владения может быть 3 года.",
+        },
+        {
+          name: "Введите срок владения и суммы",
+          text: "Укажите полных лет владения, цену продажи, кадастровую стоимость и понижающий коэффициент.",
+        },
+        {
+          name: "Выберите вычет",
+          text: "Укажите вычет 1 000 000 ₽ или фактические расходы на покупку.",
+        },
+        {
+          name: "Получите результат",
+          text: "Калькулятор покажет налогооблагаемую базу, сумму налога и пояснение.",
+        },
+      ],
+      supplies: [
+        "Данные о продаже и кадастровой стоимости",
+        "Сведения о способе и дате приобретения",
+      ],
+    },
+  },
 };
 
 export function getCalculatorStructuredDataOverrides(
@@ -153,7 +208,8 @@ export function getCalculatorStructuredDataOverrides(
 ): CalculatorStructuredDataOverrides | null {
   if (!calculatorId) return null;
   if (lang) {
-    const localizedConfig = calculatorStructuredDataConfig[`${calculatorId}:${lang}`];
+    const localizedConfig =
+      calculatorStructuredDataConfig[`${calculatorId}:${lang}`];
     if (localizedConfig) return localizedConfig;
   }
   return calculatorStructuredDataConfig[calculatorId] ?? null;

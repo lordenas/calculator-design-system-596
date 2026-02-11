@@ -260,6 +260,11 @@
   line-height: inherit;
 }
 
+/* PDF capture: hide buttons and "Формирование PDF…" when capturing for PDF export */
+body.pdf-capturing .hide-in-pdf-capture {
+  display: none !important;
+}
+
 /* Print: show only refinancing calculation area when printing full calculation */
 @media print {
   body.print-refinancing-full * {

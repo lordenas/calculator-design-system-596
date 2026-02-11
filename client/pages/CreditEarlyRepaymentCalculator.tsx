@@ -420,6 +420,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
   }, []);
   const handleDownloadPdfFull = useCallback(async () => {
     if (!resultsCardRef.current) return;
+    document.body.classList.add("pdf-capturing");
     setIsCapturingPdf(true);
     await new Promise((r) => setTimeout(r, 350));
     try {
@@ -429,6 +430,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
         2,
       );
     } finally {
+      document.body.classList.remove("pdf-capturing");
       setIsCapturingPdf(false);
     }
   }, []);
@@ -1305,7 +1307,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
 
               <div className="space-y-6 md:space-y-8">
                 {isCapturingPdf && (
-                  <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
+                  <div className="hide-in-pdf-capture mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
                     <h3 className="text-sm font-semibold text-foreground mb-2">
                       {t("calculator.refinancing.inputParameters")}
                     </h3>
@@ -1337,7 +1339,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     <h2 className="text-base font-bold text-foreground">
                       {t("calculator.results")}
                     </h2>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="hide-in-pdf-capture flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={handlePrintFull}

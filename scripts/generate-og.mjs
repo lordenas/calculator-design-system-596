@@ -57,6 +57,7 @@ const CALCULATOR_IDS = [
   "ndfl",
   "peni",
   "property-deduction",
+  "property-sale-tax",
 ];
 
 const CATEGORY_IDS = [
@@ -116,8 +117,7 @@ const CALCULATOR_FALLBACKS = {
   },
   vat: {
     name: "VAT Calculator",
-    description:
-      "Calculate VAT or sales tax: add or exclude tax by country.",
+    description: "Calculate VAT or sales tax: add or exclude tax by country.",
   },
   ndfl: {
     name: "Калькулятор НДФЛ",
@@ -133,6 +133,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор имущественного вычета",
     description:
       "Расчёт налогового вычета при покупке квартиры: лимит 2 млн ₽, возврат НДФЛ до 260 000 ₽.",
+  },
+  "property-sale-tax": {
+    name: "Калькулятор налога с продажи квартиры",
+    description:
+      "Расчёт НДФЛ с продажи квартиры: срок владения, вычет 1 млн ₽, кадастровая стоимость.",
   },
 };
 
@@ -182,7 +187,7 @@ function get(obj, keyPath, fallback) {
     v = v?.[k];
     if (v === undefined) return fallback ?? "";
   }
-  return typeof v === "string" ? v : fallback ?? "";
+  return typeof v === "string" ? v : (fallback ?? "");
 }
 
 function drawLogoPlaceholder(ctx) {

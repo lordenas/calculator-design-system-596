@@ -346,6 +346,21 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "расчет налогового вычета при покупке квартиры",
     ],
   },
+  "property-sale-tax": {
+    name: "Калькулятор налога с продажи квартиры",
+    description:
+      "Расчёт НДФЛ с продажи квартиры: срок владения 3 или 5 лет, вычет 1 млн ₽ или расходы на покупку, учёт кадастровой стоимости. Ставки 13% и 15% с 2025 года.",
+    searches: [
+      "калькулятор налога с продажи квартиры",
+      "налог с продажи квартиры",
+      "НДФЛ с продажи недвижимости",
+      "налог с продажи квартиры калькулятор",
+      "калькулятор НДФЛ при продаже квартиры",
+      "срок владения 3 года продажа квартиры",
+      "налог с продажи квартиры 2025",
+      "вычет 1 миллион при продаже квартиры",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -468,6 +483,13 @@ export const calculatorsByCategory: Record<
       uses: 350000,
       path: "/property-deduction",
     },
+    {
+      id: "property-sale-tax",
+      name: "Калькулятор налога с продажи квартиры",
+      description: "НДФЛ с продажи квартиры, срок владения, вычет 1 млн ₽",
+      uses: 300000,
+      path: "/property-sale-tax",
+    },
   ],
   salary: [
     {
@@ -542,6 +564,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   ndfl: ["ru"],
   peni: ["ru"],
   "property-deduction": ["ru"],
+  "property-sale-tax": ["ru"],
   breakeven: allCountries,
   utility: allCountries,
 };

@@ -124,6 +124,7 @@ export default function VatCalculatorPage({
 
   const handleDownloadPdf = useCallback(async () => {
     if (!resultsCardRef.current || !result) return;
+    document.body.classList.add("pdf-capturing");
     setIsCapturingPdf(true);
     await new Promise((r) => setTimeout(r, 200));
     try {
@@ -133,6 +134,7 @@ export default function VatCalculatorPage({
         2,
       );
     } finally {
+      document.body.classList.remove("pdf-capturing");
       setIsCapturingPdf(false);
     }
   }, [result]);
@@ -320,7 +322,7 @@ export default function VatCalculatorPage({
                       {t("calculator.results")}
                     </h2>
                     {result && (
-                      <div className="flex flex-wrap gap-2">
+                      <div className="hide-in-pdf-capture flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={handleDownloadPdf}

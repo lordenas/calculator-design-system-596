@@ -3,12 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import {
-  ChevronLeft,
-  Download,
-  FileSpreadsheet,
-  Printer,
-} from "lucide-react";
+import { ChevronLeft, Download, FileSpreadsheet, Printer } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { calculatorMetadata } from "@shared/calculator-data";
@@ -103,6 +98,7 @@ export default function PropertyDeductionCalculatorPage({
 
   const handleDownloadPdf = useCallback(async () => {
     if (!resultsCardRef.current || !result) return;
+    document.body.classList.add("pdf-capturing");
     setIsCapturingPdf(true);
     await new Promise((r) => setTimeout(r, 200));
     try {
@@ -112,6 +108,7 @@ export default function PropertyDeductionCalculatorPage({
         2,
       );
     } finally {
+      document.body.classList.remove("pdf-capturing");
       setIsCapturingPdf(false);
     }
   }, [result]);
@@ -150,14 +147,11 @@ export default function PropertyDeductionCalculatorPage({
     return lastThreeYears.filter((y) => y >= purchaseYear);
   }, [purchaseYear]);
 
-  const updateIncomeRow = useCallback(
-    (index: number, value: number) => {
-      setIncomeRows((prev) =>
-        prev.map((row, i) => (i === index ? { ...row, income: value } : row)),
-      );
-    },
-    [],
-  );
+  const updateIncomeRow = useCallback((index: number, value: number) => {
+    setIncomeRows((prev) =>
+      prev.map((row, i) => (i === index ? { ...row, income: value } : row)),
+    );
+  }, []);
 
   useEffect(() => {
     setIncomeRows((prev) => {
@@ -340,7 +334,10 @@ export default function PropertyDeductionCalculatorPage({
                       </p>
                       <div className="space-y-2">
                         {incomeRows.map((row, index) => (
-                          <div key={row.year} className="flex gap-2 items-center">
+                          <div
+                            key={row.year}
+                            className="flex gap-2 items-center"
+                          >
                             <div
                               className="w-[5.3125rem] shrink-0 px-2.5 py-1.5 text-sm border border-input-border rounded-md bg-muted/30 text-center"
                               aria-label={`Год ${row.year}`}
@@ -376,7 +373,7 @@ export default function PropertyDeductionCalculatorPage({
                       Результат
                     </h2>
                     {result && (
-                      <div className="flex flex-wrap gap-2">
+                      <div className="hide-in-pdf-capture flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={handlePrintFull}
@@ -406,7 +403,7 @@ export default function PropertyDeductionCalculatorPage({
                     )}
                   </div>
                   {isCapturingPdf && result && (
-                    <div className="mb-4 p-3 bg-muted/50 rounded-md border border-border text-sm text-muted-foreground print:hidden">
+                    <div className="hide-in-pdf-capture mb-4 p-3 bg-muted/50 rounded-md border border-border text-sm text-muted-foreground print:hidden">
                       Формирование PDF…
                     </div>
                   )}
@@ -423,7 +420,9 @@ export default function PropertyDeductionCalculatorPage({
                             Неиспользованный налоговый вычет
                           </p>
                           <p className="text-xl font-bold text-foreground">
-                            {formatRubles(result.unusedDeduction)}
+                            <span className="text-[#1F244C] dark:text-[#1F244C]">
+                              {formatRubles(result.unusedDeduction)}
+                            </span>
                           </p>
                         </div>
                         <div>
@@ -431,7 +430,9 @@ export default function PropertyDeductionCalculatorPage({
                             Сумма налога к возврату
                           </p>
                           <p className="text-xl font-bold text-foreground">
-                            {formatRubles(result.taxToReturn)}
+                            <span className="text-green-600 dark:text-green-400">
+                              {formatRubles(result.taxToReturn)}
+                            </span>
                           </p>
                         </div>
                         <div>
@@ -439,7 +440,9 @@ export default function PropertyDeductionCalculatorPage({
                             Доступно к возврату за {yearsLabel} г.
                           </p>
                           <p className="text-lg font-bold text-foreground">
-                            {formatRubles(result.availableFromEnteredYears)}
+                            <span className="text-emerald-600 dark:text-emerald-400">
+                              {formatRubles(result.availableFromEnteredYears)}
+                            </span>
                           </p>
                         </div>
                         <div>
@@ -448,7 +451,9 @@ export default function PropertyDeductionCalculatorPage({
                             последующие годы
                           </p>
                           <p className="text-lg font-bold text-foreground">
-                            {formatRubles(result.remainingForFutureYears)}
+                            <span className="text-amber-600 dark:text-amber-400">
+                              {formatRubles(result.remainingForFutureYears)}
+                            </span>
                           </p>
                         </div>
                       </div>
@@ -509,8 +514,8 @@ export default function PropertyDeductionCalculatorPage({
                   </h3>
                   <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                     <p>
-                      Пример 1. Квартира за 1 700 000 ₽. База вычета = 1 700
-                      000 ₽. Максимальный возврат НДФЛ = 221 000 ₽ (1 700 000 ×
+                      Пример 1. Квартира за 1 700 000 ₽. База вычета = 1 700 000
+                      ₽. Максимальный возврат НДФЛ = 221 000 ₽ (1 700 000 ×
                       13%).
                     </p>
                     <p>
@@ -529,9 +534,7 @@ export default function PropertyDeductionCalculatorPage({
                   </h3>
                   <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
                     <li>Введите стоимость жилья и год покупки.</li>
-                    <li>
-                      Укажите, использовали ли имущественный вычет ранее.
-                    </li>
+                    <li>Укажите, использовали ли имущественный вычет ранее.</li>
                     <li>
                       Заполните доходы по годам, чтобы рассчитать доступный
                       возврат налога.
