@@ -148,6 +148,9 @@ const data: MyRouteResponse = await response.json();
 <Route path="/my-page" element={<MyPage />} />
 ```
 
+### New calculator (SEO and OG)
+When adding a new calculator, apply the same SEO rules as for existing ones (metadata, hreflang, OG image, structured data, breadcrumbs, locale keys, on-page SEO block). Use the checklist: **[docs/SEO_CALCULATOR_CHECKLIST.md](docs/SEO_CALCULATOR_CHECKLIST.md)**.
+
 ## Production Deployment
 
 - **Standard**: `pnpm build`

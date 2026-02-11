@@ -140,11 +140,14 @@ export default function PropertyDeductionCalculatorPage({
     XLSX.writeFile(wb, "property-deduction.xlsx");
   }, [result]);
 
+  // Последние 3 года до текущего (2026 → 2025, 2024, 2023; 2027 → 2026, 2025, 2024)
   const incomeYears = useMemo(() => {
-    const maxYears = 3;
-    const firstYear = Math.max(purchaseYear, CURRENT_YEAR - (maxYears - 1));
-    const count = CURRENT_YEAR - firstYear + 1;
-    return Array.from({ length: count }, (_, index) => CURRENT_YEAR - index);
+    const lastThreeYears = [
+      CURRENT_YEAR - 1,
+      CURRENT_YEAR - 2,
+      CURRENT_YEAR - 3,
+    ];
+    return lastThreeYears.filter((y) => y >= purchaseYear);
   }, [purchaseYear]);
 
   const updateIncomeRow = useCallback(
