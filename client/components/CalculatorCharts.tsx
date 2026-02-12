@@ -482,6 +482,10 @@ export function PrincipalInterestChart({
 
 interface CalculatorStatsProps {
   monthlyPayment?: number;
+  /** First payment amount (for differentiated schedule). When set with monthlyPaymentEnd, shows range "from X to Y". */
+  monthlyPaymentStart?: number;
+  /** Last payment amount (for differentiated schedule). */
+  monthlyPaymentEnd?: number;
   totalInterest?: number;
   totalDebt?: number;
   overpaymentPercent?: number;
@@ -491,6 +495,8 @@ interface CalculatorStatsProps {
 
 export function CalculatorStats({
   monthlyPayment = 536.82,
+  monthlyPaymentStart,
+  monthlyPaymentEnd,
   totalInterest = 64530,
   totalDebt = 164530,
   overpaymentPercent = 13.23,
@@ -508,6 +514,20 @@ export function CalculatorStats({
   const overpaymentId = testIdPrefix
     ? `${testIdPrefix}-overpayment`
     : undefined;
+
+  const showPaymentRange =
+    monthlyPaymentStart != null &&
+    monthlyPaymentEnd != null &&
+    Math.abs(monthlyPaymentStart - monthlyPaymentEnd) > 0.01;
+  const paymentDisplay = showPaymentRange ? (
+    t("calculator.stats.monthlyPaymentRange", {
+      first: formatCurrency(monthlyPaymentStart),
+      last: formatCurrency(monthlyPaymentEnd),
+    })
+  ) : (
+    formatCurrency(monthlyPayment)
+  );
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div className="bg-white border border-border rounded-lg p-4">
@@ -515,9 +535,7 @@ export function CalculatorStats({
           {t("calculator.stats.monthlyPayment")}
         </p>
         <p className="font-bold text-lg md:text-xl text-primary">
-          <span data-testid={monthlyPaymentId}>
-            {formatCurrency(monthlyPayment)}
-          </span>
+          <span data-testid={monthlyPaymentId}>{paymentDisplay}</span>
         </p>
       </div>
 

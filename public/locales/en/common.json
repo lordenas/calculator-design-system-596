@@ -181,6 +181,7 @@
     },
     "stats": {
       "monthlyPayment": "Monthly Payment",
+      "monthlyPaymentRange": "{{first}} – {{last}}",
       "accruedInterest": "Accrued Interest",
       "debtPlusInterest": "Debt + Interest",
       "overpayment": "Overpayment"
@@ -247,6 +248,11 @@
         "overpayment": "Total overpayment"
       },
       "mainParamsLabel": "Main parameters",
+      "inputHint": "Result updates automatically when you change the inputs.",
+      "issueDateHint": "Date the loan was disbursed. Used to compute the first interest period.",
+      "paymentParamsTitle": "Payment type and schedule",
+      "paymentParamsHint": "Enter loan amount, rate, term and issue date — the calculation will update automatically.",
+      "paymentDayHint": "Day of month or tied to the loan issue date.",
       "rateChangeExplainer": "If the rate changes during the term (e.g. after a teaser period), add the change here.",
       "rateChangeFrom": "From {{date}}",
       "rateChangeRate": "Rate: {{rate}}%",

@@ -1,1 +1,623 @@
-{"language":{"en":"English","ru":"Русский","fr":"Français","de":"Deutsch","ar":"العربية","pes":"فارسی","pl":"Polski","uk":"Українська","es":"Español","pt":"Português","nl":"Nederlands","sv":"Svenska"},"country":{"global":"عالمي","ru":"روسيا","us":"الولايات المتحدة","uk":"المملكة المتحدة","de":"ألمانيا","fr":"فرنسا","iran":"إيران","pl":"بولندا","ua":"أوكرانيا","es":"إسبانيا","kz":"كازاخستان","br":"البرازيل","in":"الهند","by":"بيلاروس","uz":"أوزبكستان","eg":"مصر","ae":"الإمارات","sa":"السعودية","qa":"قطر","nl":"هولندا","se":"السويد"},"header":{"searchPlaceholder":"ابحث عن الحاسبات..."},"accessibility":{"toggleLabel":"وضع إمكانية الوصول","toggleDescription":"تطبيق ملف إمكانية الوصول لمنطقتك (تباين، تركيز، تقليل الحركة)","currentProfile":"الملف: {{profile}}","openMenu":"فتح خيارات إمكانية الوصول","profileLabel":"ملف إمكانية الوصول","useDefault":"الافتراضي للمنطقة","contrastHigh":"تباين عالٍ","contrastDefault":"تباين افتراضي","contrastBlackWhite":"أسود/أبيض","motionReduce":"تقليل الحركة","motionDefault":"حركة افتراضية","fontScaleLarge":"نص أكبر","fontScaleDefault":"حجم نص افتراضي","fontScaleXLarge":"نص كبير جداً","profile_EN301549_WCAG21_AA":"الاتحاد الأوروبي (EN 301 549 / WCAG 2.1 AA)","profile_UK_WCAG21_AA":"المملكة المتحدة (WCAG 2.1 AA)","profile_SECTION508_WCAG21_AA":"الولايات المتحدة (Section 508 / WCAG 2.1 AA)","profile_WCAG21_AA_AR":"المنطقة العربية (WCAG 2.1 AA)","profile_WCAG21_AA_CIS":"دول الاتحاد (WCAG 2.1 AA)","profile_WCAG21_AA_FA":"إيران (WCAG 2.1 AA)","profile_WCAG21_AA_DEFAULT":"افتراضي (WCAG 2.1 AA)"},"nav":{"calculators":"الحاسبات","categories":"الفئات","about":"حول"},"breadcrumbs":{"home":"الرئيسية"},"home":{"hero":{"title":"حاسبات عبر الإنترنت","subtitle":"حسابات مالية ويومية بسهولة","description":"أدوات مجانية ودقيقة وسهلة الاستخدام للجميع"},"searchPlaceholder":"ابحث عن حاسبة (مثل الرهن، الضرائب، الراتب)...","quick":{"mortgage":"رهن عقاري","taxReturn":"الضرائب","salary":"الراتب"},"categories":{"title":"فئات الحاسبات","subtitle":"تصفح حسب الفئة للعثور على ما تحتاجه","viewAll":"عرض الكل"},"popular":{"title":"الحاسبات الشائعة","subtitle":"الأكثر استخدامًا من قبل المستخدمين","found":"تم العثور على {{count}} حاسبة","uses":"{{count}} استخدام","open":"فتح","noResults":"لم يتم العثور على حاسبات تطابق البحث.","clearSearch":"مسح البحث"},"about":{"title":"حول حاسباتنا","paragraph1":"يوفّر Calcify مجموعة شاملة من الحاسبات المجانية عبر الإنترنت لتبسيط الحسابات المالية واليومية. سواء كنت تخطط لشراء منزل أو تقدّم ضرائبك أو تدير استثماراتك، تساعدك أدواتنا على اتخاذ قرارات دقيقة وسريعة.","paragraph2":"يتم بناء كل حاسبة بدقة باستخدام صيغ محدثة. تدعم المنصة عملات وتنسيقات متعددة، ما يجعلها مفيدة عالميًا. تتم جميع الحسابات محليًا في المتصفح لتعزيز الخصوصية.","paragraph3":"من حسابات الرهن والقروض إلى تقديرات الضرائب وتوقعات الاستثمار، نغطي نطاقًا واسعًا من السيناريوهات. واجهتنا سهلة الاستخدام تُظهر النتائج مباشرة.","disclaimer":"تنبيه: هذه الحاسبات لأغراض معلوماتية وتعليمية فقط وليست نصيحة مالية. يُرجى استشارة مختص مؤهل."}},"category":{"finance":"التمويل","taxes":"الضرائب","salary":"الراتب","investments":"الاستثمارات","business":"الأعمال","home":"المنزل والحياة","backToCategories":"العودة إلى الفئات","title":"حاسبات {{name}}","open":"فتح","uses":"{{count}} استخدام","noCalculators":"لا توجد حاسبات في هذه الفئة بعد.","browseOtherCategories":"تصفح فئات أخرى"},"categoryDescription":{"finance":"حاسبات القروض والرهن والاستثمار","taxes":"حسابات الضرائب والخصومات","salary":"حسابات الرواتب والدخل","investments":"تحليل الاستثمارات والمحفظة","business":"أدوات الأعمال والمحاسبة","home":"حسابات منزلية يومية"},"calculator":{"backToCalculators":"العودة إلى الحاسبات","inputTitle":"الإدخال","fields":{"propertyPrice":"سعر العقار","downPayment":"الدفعة الأولى","interestRate":"معدل الفائدة (%)","loanTerm":"مدة القرض","paymentType":"نوع الدفعة","principalAmount":"المبلغ الأساسي","timePeriod":"المدة (بالسنوات)"},"placeholders":{"amount":"أدخل المبلغ","rate":"أدخل المعدل","years":"أدخل السنوات"},"years":"سنوات","months":"أشهر","paymentType":{"annuity":"أقساط متساوية","annuityDesc":"دفعات شهرية متساوية طوال مدة القرض","differentiated":"متدرّج","differentiatedDesc":"دفعات أعلى في البداية وتنخفض مع الوقت"},"calculate":"احسب","tip":"💡 نصيحة: عدّل القيم لرؤية النتائج فورًا.","results":"النتائج","download":"تنزيل","monthlyPayment":"الدفعة الشهرية","totalInterest":"إجمالي الفائدة","totalAmount":"المبلغ الإجمالي","paymentBreakdown":"تفصيل الدفعات","table":{"year":"السنة","payment":"الدفعة","interest":"الفائدة","balance":"الرصيد"},"charts":{"principalVsInterest":"الأصل مقابل الفائدة","balanceOverTime":"رصيد القرض عبر الوقت","annualBreakdown":"تفصيل الدفعات السنوي","cumulative":"الدفعات التراكمية","labels":{"principal":"الأصل","interest":"الفائدة","totalPrincipal":"إجمالي الأصل","totalInterest":"إجمالي الفائدة"}},"stats":{"monthlyPayment":"الدفعة الشهرية","accruedInterest":"الفوائد المتراكمة","debtPlusInterest":"الدين + الفوائد","overpayment":"الزيادة في الدفع"},"about":{"title":"حول هذه الحاسبة","description":"تستخدم هذه الحاسبة صيغًا مالية قياسية للحصول على نتائج دقيقة. تتم الحسابات محليًا في المتصفح.","formula":"المعادلة","formulaNote":"حيث: A = المبلغ، P = الأصل، r = المعدل، t = الزمن"},"refinancing":{"remainingDebt":"الرصيد المتبقي","remainingTerm":"المدة المتبقية","currentRate":"معدل الفائدة الحالي","perYear":"% سنوياً","refinancingParams":"معلمات إعادة التمويل","amountChanged":"تغير المبلغ","newAmount":"المبلغ الجديد","termChanged":"تغيرت المدة","newTerm":"المدة الجديدة","termUnit":"وحدة المدة","rateChanged":"تغير معدل الفائدة","newRate":"المعدل الجديد","monthlyPayment":"الدفعة الشهرية","totalInterest":"إجمالي الفوائد","afterRefinancing":"بعد إعادة التمويل","monthlyPaymentWithRef":"الدفعة الشهرية بعد إعادة التمويل","totalInterestWithRef":"إجمالي الفوائد مع إعادة التمويل","savings":"الادخار","monthlySavings":"تنخفض الدفعة الشهرية بمقدار {{amount}}","monthlyIncrease":"ترتفع الدفعة الشهرية بمقدار {{amount}}","interestSavings":"تنخفض الفوائد الإجمالية بمقدار {{amount}}","interestIncrease":"ترتفع الفوائد الإجمالية بمقدار {{amount}}","repaymentChartTitle":"جدول السداد: أصل الدين والفائدة حسب السنة","byYear":"حسب السنة","byMonth":"حسب الشهر","month":"الشهر","monthShort":"{{n}}","total":"المجموع","exportExcel":"تحميل Excel","exportPdfTable":"PDF الجدول","printTable":"طباعة الجدول","printFull":"طباعة الحساب","downloadPdfFull":"تحميل PDF الحساب","inputParameters":"معلمات الإدخال"},"microloan":{"amount":"المبلغ","loanTermDays":"مدة القرض (أيام)","rate":"المعدل","ratePerDay":"% يومياً","ratePerMonth":"% شهرياً","hasOverdue":"يوجد تأخر","overduePeriod":"فترة التأخر","overdueDays":"أيام","overdueMonths":"أشهر","overdueRate":"معدل التأخر","penaltyAmount":"مبلغ الغرامة","interestAccrued":"الفائدة المتراكمة","totalToRepay":"المجموع للرد","overdueInterest":"فائدة التأخر","overdueTotal":"إجمالي التأخر","grandTotal":"المجموع الكلي","day":"اليوم","chartTitle":"جدول تراكم الفائدة"},"inflation":{"startMonth":"شهر البداية","endMonth":"شهر النهاية","month":"شهر","year":"سنة","calculatePriceChange":"حساب تغير السعر","calculateSavingsDepreciation":"حساب انخفاض قيمة المدخرات","amount":"المبلغ","inflationForPeriod":"التضخم في الفترة","priceChangeResult":"نتيجة تغير السعر","savingsDepreciationResult":"انخفاض قيمة المدخرات","annualRatesTable":"معدلات التضخم السنوية","annualRate":"المعدل (%)","chartRates":"معدلات التضخم السنوية","chartCumulative":"مؤشر الأسعار التراكمي","chartProgressive":"التضخم التصاعدي خلال الفترة","cumulativeInflationPercent":"التضخم التراكمي (%)","indexLabel":"المؤشر","noData":"لا توجد بيانات تضخم لهذه الدولة.","loading":"جاري تحميل بيانات التضخم…","months":{"1":"يناير","2":"فبراير","3":"مارس","4":"أبريل","5":"مايو","6":"يونيو","7":"يوليو","8":"أغسطس","9":"سبتمبر","10":"أكتوبر","11":"نوفمبر","12":"ديسمبر"}}},"calculatorNames":{"mortgage":"حاسبة الرهن العقاري","tax-return":"حاسبة استرداد الضرائب","salary":"حاسبة الراتب","investment":"حاسبة الاستثمار","compound-interest":"حاسبة الفائدة المركبة","loan":"حاسبة القرض","credit-early-repayment":"حاسبة الائتمان مع السداد المبكر","breakeven":"حاسبة نقطة التعادل","utility":"حاسبة تكاليف المرافق","refinancing":"حاسبة إعادة التمويل","microloan":"حاسبة القروض الصغيرة","microloan_iran":"حاسبة القروض الصغيرة","inflation":"حاسبة التضخم","vat":"حاسبة ضريبة القيمة المضافة"},"calculatorDescriptions":{"mortgage":"احسب الدفعات الشهرية وجدول السداد","tax-return":"قدّر استرداد الضرائب وحالة الإقرار","salary":"احسب صافي الراتب والاستقطاعات","investment":"توقّع عوائد الاستثمار بمرور الوقت","compound-interest":"احسب الفائدة المكتسبة على المدخرات","loan":"احسب دفعات القرض وإجمالي الفائدة","credit-early-repayment":"احسب الدفعات مع السداد المبكر وتغيير المعدل","breakeven":"تحديد وقت تحقيق الربحية","utility":"تقدير فواتير المرافق الشهرية","refinancing":"قارن القرض الحالي بشروط إعادة التمويل وادخارك","microloan":"احسب الفائدة والغرامات والمجموع للرد","inflation":"احسب التضخم وتغير الأسعار عبر الزمن","vat":"احسب ضريبة القيمة المضافة: إضافة أو استخراج حسب الدولة"},"vat":{"amount":"المبلغ","mode":"وضع الحساب","modeAdd":"إضافة الضريبة","modeExclude":"استخراج الضريبة","country":"الدولة","rate":"المعدل","enterAmount":"أدخل المبلغ.","result":{"amountExcl":"المبلغ بدون ضريبة","vatAmount":"الضريبة","amountWithVat":"المبلغ مع الضريبة"},"exportPdf":"تحميل PDF","exportExcel":"تصدير Excel","usSalesTaxNote":"الولايات المتحدة: ضريبة مبيعات حسب الولاية.","countryName":{"it":"إيطاليا","be":"بلجيكا"},"taxName":{"default":"ضريبة القيمة المضافة"},"about":{"title":"حول حاسبة ضريبة القيمة المضافة","paragraph":"ضريبة القيمة المضافة هي ضريبة استهلاك تُطبَّق على السلع والخدمات. تساعدك هذه الحاسبة على إضافة الضريبة إلى المبلغ الصافي أو استخراجها من المبلغ الإجمالي حسب المعدل القياسي للدولة المختارة."},"formulas":{"title":"الصيغ","addFormula":"المبلغ مع الضريبة = المبلغ بدون ضريبة × (1 + المعدل / 100)","excludeFormula":"المبلغ بدون ضريبة = المبلغ مع الضريبة ÷ (1 + المعدل / 100). مبلغ الضريبة = المبلغ مع الضريبة − المبلغ بدون ضريبة."},"ratesTable":{"title":"معدلات ضريبة القيمة المضافة حسب الدولة","country":"الدولة","taxName":"اسم الضريبة","standardRate":"المعدل القياسي (%)","reducedRates":"المعدلات المخفضة"},"ru":{"ratesTitle":"معدلات ضريبة القيمة المضافة في روسيا","rates20":"20% — المعدل العام (معظم السلع والخدمات).","rates10":"10% — الأغذية، سلع الأطفال، المنتجات الطبية، المطبوعات.","rates0":"0% — التصدير، النقل الدولي وعمليات أخرى محددة.","historyTitle":"تاريخ معدل ضريبة القيمة المضافة (روسيا)","usn":"النظام الضريبي المبسط: المشاريع الخاضعة له ليست عادةً خاضعة لضريبة القيمة المضافة (مع استثناءات). قد تتغير العتبات والقواعد؛ راجع التشريع الحالي 2025–2026."},"examples":{"title":"Calculation examples","ex1":"Example 1: 1,000 net at 20% VAT → 1,000 × 1.20 = 1,200 gross; VAT amount = 200.","ex2":"Example 2: 2,400 gross at 20% VAT → 2,400 ÷ 1.20 = 2,000 net; VAT = 400.","ex3":"Example 3: 500 net at 10% (reduced rate) → 500 × 1.10 = 550 gross; VAT = 50."},"howToUse":{"title":"How to use the calculator","step1":"Select country to use the standard VAT rate (or enter a custom rate).","step2":"Choose mode: add VAT to net amount or extract VAT from gross amount.","step3":"Enter the amount; the result updates automatically.","step4":"Use the table below for reference rates by country."},"keywords":"Popular searches: VAT calculator, add VAT, remove VAT, VAT rate by country, gross to net, net to gross."},"footer":{"tagline":"حاسبات مجانية عبر الإنترنت للتمويل والضرائب والحسابات اليومية.","categoriesTitle":"الفئات","countriesTitle":"الدول","legalTitle":"قانوني","connectTitle":"تواصل","privacy":"سياسة الخصوصية","terms":"شروط الخدمة","disclaimer":"تنبيه","contact":"اتصل بنا","twitter":"تويتر","linkedin":"لينكدإن","github":"GitHub","email":"البريد الإلكتروني","countryCanada":"كندا","copyright":"© 2024 Calcify. جميع الحقوق محفوظة.","disclaimerLong":"لأغراض معلوماتية فقط وليست نصيحة مالية."},"notFound":{"title":"الصفحة غير موجودة","description":"الصفحة التي تبحث عنها غير موجودة أو تم نقلها.","backHome":"العودة إلى الرئيسية"},"seo":{"home":{"title":"حاسبات مجانية عبر الإنترنت — الرهن، الضرائب، الراتب","description":"استخدم حاسبات مجانية للرهن والضرائب والراتب والاستثمار والمزيد.","keywords":["حاسبة","حاسبة الرهن","حاسبة الضرائب","حاسبة الراتب","حاسبة القرض","حاسبة الاستثمار","حاسبة مجانية","حاسبة مالية"],"siteName":"Calcify - حاسبات مجانية عبر الإنترنت","siteDescription":"حاسبات مجانية عبر الإنترنت للتمويل والضرائب والراتب والاستثمار والحسابات اليومية"},"category":{"title":"حاسبات {{name}} | Calcify","description":"تصفح مجموعة حاسبات {{name}} المجانية. {{description}}","keywords":["حاسبة {{name}}","مجانية {{name}}","حاسبة","حاسبة عبر الإنترنت"]},"calculator":{"titleFallback":"حاسبة","descriptionFallback":"احسب المؤشرات المالية باستخدام حاسبتنا المجانية عبر الإنترنت.","keywordsFallback":"حاسبة مالية"},"inflation":{"titleInCountry":"حاسبة التضخم في {{country}}"},"vat":{"titleInCountry":"حاسبة ضريبة القيمة المضافة — {{country}}"},"refinancing":{"title":"Refinancing calculator","description":"Compare your current loan with a new offer: see how much you save in interest and time by refinancing. The calculator uses the same repayment logic as the main loan calculator and shows side-by-side schedules.","howItWorksTitle":"How the comparison works","howItWorks":"You enter the remaining principal, current rate, and term of the existing loan, plus the new loan rate and term. Interest and total repayment are computed for both; the difference is your potential savings.","examplesTitle":"Calculation examples","example1":"Example 1: 100,000 left at 15% for 24 months. Total interest ≈ 16,100. Refinance to 10% for 24 months → interest ≈ 10,600. Savings ≈ 5,500.","example2":"Example 2: 500,000 left at 12% for 36 months. Refinance to 9% for 36 months reduces total interest by roughly 24,000.","howToUseTitle":"How to use the calculator","step1":"Enter the remaining balance and current loan rate and term.","step2":"Set the new loan rate and term (and any fees if applicable).","step3":"Compare total interest and repayment schedule of both options.","step4":"Check the charts for principal vs interest and repayment over time.","keywords":"Popular searches: refinancing calculator, compare loan rates, refinance savings, switch mortgage calculator, lower interest rate comparison."},"inflationBlock":{"title":"Inflation calculator","description":"See how inflation erodes the purchasing power of money over time. Enter a starting amount and annual inflation rate to get the equivalent value in future years and the total inflation index.","formulaTitle":"Formula","formula":"Value after n years = Initial amount × (1 + rate/100)^n. The inflation index is (1 + rate/100)^n; the table shows year-by-year growth.","examplesTitle":"Calculation examples","example1":"Example 1: 10,000 at 5% for 10 years → 10,000 × 1.05^10 ≈ 16,289; purchasing power halves in about 14 years at 5%.","example2":"Example 2: 1,000 at 3% for 5 years → 1,000 × 1.03^5 ≈ 1,159; index ≈ 1.16.","howToUseTitle":"How to use the calculator","step1":"Enter the initial amount and the annual inflation rate (%).","step2":"Set the number of years to project.","step3":"Read the equivalent value and inflation index in the results and table.","keywords":"Popular searches: inflation calculator, purchasing power, inflation rate, money value over time, inflation index."},"microloan":{"title":"Microloan calculator","description":"Calculate the cost of a short-term microloan: interest and late-payment penalties. Enter the principal, annual rate, term, and optional penalty rate to see the repayment schedule and total to repay.","howItWorksTitle":"How interest and penalties work","howItWorks":"Interest is applied to the principal over the loan term. If you add a penalty rate, it is applied per day on the overdue amount after the due date. Total to repay = principal + interest + penalties (if any).","examplesTitle":"Calculation examples","example1":"Example 1: 5,000 at 1% per day for 14 days → interest depends on the method (e.g. simple); total repayment is shown in the schedule.","example2":"Example 2: Same loan with 0.5% daily penalty and 5 days late → penalty accrues on the outstanding amount for 5 days.","howToUseTitle":"How to use the calculator","step1":"Enter the loan amount, annual interest rate, and term (days or months).","step2":"Optionally set a penalty rate for late payment.","step3":"View the schedule and total interest and total to repay.","keywords":"Popular searches: microloan calculator, short-term loan calculator, loan interest calculator, late payment penalty calculator."},"creditEarlyRepayment":{"title":"Early repayment calculator","description":"See how making extra payments or a lump sum reduces your loan term and total interest. The calculator shows the impact of one-time or recurring early repayments on the schedule and total cost.","howItWorksTitle":"How early repayment works","howItWorks":"Extra payments reduce the principal, so less interest accrues. You can add a one-time lump sum and/or a recurring extra payment. The schedule is recalculated so that the loan is paid off sooner with less total interest.","exampleTitle":"Example","example":"Loan 1,000,000 at 12% for 60 months. Without early repayment: total interest ≈ 333,000. With a one-time 100,000 at month 12: term shortens and total interest drops; the chart and table show the new schedule.","howToUseTitle":"How to use the calculator","step1":"Enter the loan amount, rate, and term (annuity or differentiated).","step2":"Optionally add a one-time early repayment and/or recurring extra payment.","step3":"View the updated schedule, total interest saved, and charts.","keywords":"Popular searches: early repayment calculator, lump sum calculator, extra payment loan, reduce loan term, pay off loan faster."}},"legal":{"privacy":{"title":"سياسة الخصوصية","description":"نحن نحترم خصوصيتك. تشرح هذه الصفحة كيفية التعامل مع البيانات عند استخدام الحاسبات."},"terms":{"title":"شروط الخدمة","description":"توضح هذه الشروط قواعد استخدام الموقع والحاسبات."},"disclaimer":{"title":"تنبيه","description":"جميع الحاسبات لأغراض معلوماتية فقط ولا تُعد نصيحة مالية."},"contact":{"title":"اتصل بنا","description":"لديك أسئلة أو ملاحظات؟ تواصل معنا وسنرد عليك."}}}
+{
+  "language": {
+    "en": "English",
+    "ru": "Русский",
+    "fr": "Français",
+    "de": "Deutsch",
+    "ar": "العربية",
+    "pes": "فارسی",
+    "pl": "Polski",
+    "uk": "Українська",
+    "es": "Español",
+    "pt": "Português",
+    "nl": "Nederlands",
+    "sv": "Svenska"
+  },
+  "country": {
+    "global": "عالمي",
+    "ru": "روسيا",
+    "us": "الولايات المتحدة",
+    "uk": "المملكة المتحدة",
+    "de": "ألمانيا",
+    "fr": "فرنسا",
+    "iran": "إيران",
+    "pl": "بولندا",
+    "ua": "أوكرانيا",
+    "es": "إسبانيا",
+    "kz": "كازاخستان",
+    "br": "البرازيل",
+    "in": "الهند",
+    "by": "بيلاروس",
+    "uz": "أوزبكستان",
+    "eg": "مصر",
+    "ae": "الإمارات",
+    "sa": "السعودية",
+    "qa": "قطر",
+    "nl": "هولندا",
+    "se": "السويد"
+  },
+  "header": {
+    "searchPlaceholder": "ابحث عن الحاسبات..."
+  },
+  "accessibility": {
+    "toggleLabel": "وضع إمكانية الوصول",
+    "toggleDescription": "تطبيق ملف إمكانية الوصول لمنطقتك (تباين، تركيز، تقليل الحركة)",
+    "currentProfile": "الملف: {{profile}}",
+    "openMenu": "فتح خيارات إمكانية الوصول",
+    "profileLabel": "ملف إمكانية الوصول",
+    "useDefault": "الافتراضي للمنطقة",
+    "contrastHigh": "تباين عالٍ",
+    "contrastDefault": "تباين افتراضي",
+    "contrastBlackWhite": "أسود/أبيض",
+    "motionReduce": "تقليل الحركة",
+    "motionDefault": "حركة افتراضية",
+    "fontScaleLarge": "نص أكبر",
+    "fontScaleDefault": "حجم نص افتراضي",
+    "fontScaleXLarge": "نص كبير جداً",
+    "profile_EN301549_WCAG21_AA": "الاتحاد الأوروبي (EN 301 549 / WCAG 2.1 AA)",
+    "profile_UK_WCAG21_AA": "المملكة المتحدة (WCAG 2.1 AA)",
+    "profile_SECTION508_WCAG21_AA": "الولايات المتحدة (Section 508 / WCAG 2.1 AA)",
+    "profile_WCAG21_AA_AR": "المنطقة العربية (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_CIS": "دول الاتحاد (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_FA": "إيران (WCAG 2.1 AA)",
+    "profile_WCAG21_AA_DEFAULT": "افتراضي (WCAG 2.1 AA)"
+  },
+  "nav": {
+    "calculators": "الحاسبات",
+    "categories": "الفئات",
+    "about": "حول"
+  },
+  "breadcrumbs": {
+    "home": "الرئيسية"
+  },
+  "home": {
+    "hero": {
+      "title": "حاسبات عبر الإنترنت",
+      "subtitle": "حسابات مالية ويومية بسهولة",
+      "description": "أدوات مجانية ودقيقة وسهلة الاستخدام للجميع"
+    },
+    "searchPlaceholder": "ابحث عن حاسبة (مثل الرهن، الضرائب، الراتب)...",
+    "quick": {
+      "mortgage": "رهن عقاري",
+      "taxReturn": "الضرائب",
+      "salary": "الراتب"
+    },
+    "categories": {
+      "title": "فئات الحاسبات",
+      "subtitle": "تصفح حسب الفئة للعثور على ما تحتاجه",
+      "viewAll": "عرض الكل"
+    },
+    "popular": {
+      "title": "الحاسبات الشائعة",
+      "subtitle": "الأكثر استخدامًا من قبل المستخدمين",
+      "found": "تم العثور على {{count}} حاسبة",
+      "uses": "{{count}} استخدام",
+      "open": "فتح",
+      "noResults": "لم يتم العثور على حاسبات تطابق البحث.",
+      "clearSearch": "مسح البحث"
+    },
+    "about": {
+      "title": "حول حاسباتنا",
+      "paragraph1": "يوفّر Calcify مجموعة شاملة من الحاسبات المجانية عبر الإنترنت لتبسيط الحسابات المالية واليومية. سواء كنت تخطط لشراء منزل أو تقدّم ضرائبك أو تدير استثماراتك، تساعدك أدواتنا على اتخاذ قرارات دقيقة وسريعة.",
+      "paragraph2": "يتم بناء كل حاسبة بدقة باستخدام صيغ محدثة. تدعم المنصة عملات وتنسيقات متعددة، ما يجعلها مفيدة عالميًا. تتم جميع الحسابات محليًا في المتصفح لتعزيز الخصوصية.",
+      "paragraph3": "من حسابات الرهن والقروض إلى تقديرات الضرائب وتوقعات الاستثمار، نغطي نطاقًا واسعًا من السيناريوهات. واجهتنا سهلة الاستخدام تُظهر النتائج مباشرة.",
+      "disclaimer": "تنبيه: هذه الحاسبات لأغراض معلوماتية وتعليمية فقط وليست نصيحة مالية. يُرجى استشارة مختص مؤهل."
+    }
+  },
+  "category": {
+    "finance": "التمويل",
+    "taxes": "الضرائب",
+    "salary": "الراتب",
+    "investments": "الاستثمارات",
+    "business": "الأعمال",
+    "home": "المنزل والحياة",
+    "backToCategories": "العودة إلى الفئات",
+    "title": "حاسبات {{name}}",
+    "open": "فتح",
+    "uses": "{{count}} استخدام",
+    "noCalculators": "لا توجد حاسبات في هذه الفئة بعد.",
+    "browseOtherCategories": "تصفح فئات أخرى"
+  },
+  "categoryDescription": {
+    "finance": "حاسبات القروض والرهن والاستثمار",
+    "taxes": "حسابات الضرائب والخصومات",
+    "salary": "حسابات الرواتب والدخل",
+    "investments": "تحليل الاستثمارات والمحفظة",
+    "business": "أدوات الأعمال والمحاسبة",
+    "home": "حسابات منزلية يومية"
+  },
+  "calculator": {
+    "backToCalculators": "العودة إلى الحاسبات",
+    "inputTitle": "الإدخال",
+    "fields": {
+      "propertyPrice": "سعر العقار",
+      "downPayment": "الدفعة الأولى",
+      "interestRate": "معدل الفائدة (%)",
+      "loanTerm": "مدة القرض",
+      "paymentType": "نوع الدفعة",
+      "principalAmount": "المبلغ الأساسي",
+      "timePeriod": "المدة (بالسنوات)"
+    },
+    "placeholders": {
+      "amount": "أدخل المبلغ",
+      "rate": "أدخل المعدل",
+      "years": "أدخل السنوات"
+    },
+    "years": "سنوات",
+    "months": "أشهر",
+    "paymentType": {
+      "annuity": "أقساط متساوية",
+      "annuityDesc": "دفعات شهرية متساوية طوال مدة القرض",
+      "differentiated": "متدرّج",
+      "differentiatedDesc": "دفعات أعلى في البداية وتنخفض مع الوقت"
+    },
+    "calculate": "احسب",
+    "tip": "💡 نصيحة: عدّل القيم لرؤية النتائج فورًا.",
+    "results": "النتائج",
+    "download": "تنزيل",
+    "monthlyPayment": "الدفعة الشهرية",
+    "totalInterest": "إجمالي الفائدة",
+    "totalAmount": "المبلغ الإجمالي",
+    "paymentBreakdown": "تفصيل الدفعات",
+    "table": {
+      "year": "السنة",
+      "payment": "الدفعة",
+      "interest": "الفائدة",
+      "balance": "الرصيد"
+    },
+    "charts": {
+      "principalVsInterest": "الأصل مقابل الفائدة",
+      "balanceOverTime": "رصيد القرض عبر الوقت",
+      "annualBreakdown": "تفصيل الدفعات السنوي",
+      "cumulative": "الدفعات التراكمية",
+      "labels": {
+        "principal": "الأصل",
+        "interest": "الفائدة",
+        "totalPrincipal": "إجمالي الأصل",
+        "totalInterest": "إجمالي الفائدة"
+      }
+    },
+    "stats": {
+      "monthlyPayment": "الدفعة الشهرية",
+      "monthlyPaymentRange": "{{first}} – {{last}}",
+      "accruedInterest": "الفوائد المتراكمة",
+      "debtPlusInterest": "الدين + الفوائد",
+      "overpayment": "الزيادة في الدفع"
+    },
+    "about": {
+      "title": "حول هذه الحاسبة",
+      "description": "تستخدم هذه الحاسبة صيغًا مالية قياسية للحصول على نتائج دقيقة. تتم الحسابات محليًا في المتصفح.",
+      "formula": "المعادلة",
+      "formulaNote": "حيث: A = المبلغ، P = الأصل، r = المعدل، t = الزمن"
+    },
+    "refinancing": {
+      "remainingDebt": "الرصيد المتبقي",
+      "remainingTerm": "المدة المتبقية",
+      "currentRate": "معدل الفائدة الحالي",
+      "perYear": "% سنوياً",
+      "refinancingParams": "معلمات إعادة التمويل",
+      "amountChanged": "تغير المبلغ",
+      "newAmount": "المبلغ الجديد",
+      "termChanged": "تغيرت المدة",
+      "newTerm": "المدة الجديدة",
+      "termUnit": "وحدة المدة",
+      "rateChanged": "تغير معدل الفائدة",
+      "newRate": "المعدل الجديد",
+      "monthlyPayment": "الدفعة الشهرية",
+      "totalInterest": "إجمالي الفوائد",
+      "afterRefinancing": "بعد إعادة التمويل",
+      "monthlyPaymentWithRef": "الدفعة الشهرية بعد إعادة التمويل",
+      "totalInterestWithRef": "إجمالي الفوائد مع إعادة التمويل",
+      "savings": "الادخار",
+      "monthlySavings": "تنخفض الدفعة الشهرية بمقدار {{amount}}",
+      "monthlyIncrease": "ترتفع الدفعة الشهرية بمقدار {{amount}}",
+      "interestSavings": "تنخفض الفوائد الإجمالية بمقدار {{amount}}",
+      "interestIncrease": "ترتفع الفوائد الإجمالية بمقدار {{amount}}",
+      "repaymentChartTitle": "جدول السداد: أصل الدين والفائدة حسب السنة",
+      "byYear": "حسب السنة",
+      "byMonth": "حسب الشهر",
+      "month": "الشهر",
+      "monthShort": "{{n}}",
+      "total": "المجموع",
+      "exportExcel": "تحميل Excel",
+      "exportPdfTable": "PDF الجدول",
+      "printTable": "طباعة الجدول",
+      "printFull": "طباعة الحساب",
+      "downloadPdfFull": "تحميل PDF الحساب",
+      "inputParameters": "معلمات الإدخال"
+    },
+    "microloan": {
+      "amount": "المبلغ",
+      "loanTermDays": "مدة القرض (أيام)",
+      "rate": "المعدل",
+      "ratePerDay": "% يومياً",
+      "ratePerMonth": "% شهرياً",
+      "hasOverdue": "يوجد تأخر",
+      "overduePeriod": "فترة التأخر",
+      "overdueDays": "أيام",
+      "overdueMonths": "أشهر",
+      "overdueRate": "معدل التأخر",
+      "penaltyAmount": "مبلغ الغرامة",
+      "interestAccrued": "الفائدة المتراكمة",
+      "totalToRepay": "المجموع للرد",
+      "overdueInterest": "فائدة التأخر",
+      "overdueTotal": "إجمالي التأخر",
+      "grandTotal": "المجموع الكلي",
+      "day": "اليوم",
+      "chartTitle": "جدول تراكم الفائدة"
+    },
+    "inflation": {
+      "startMonth": "شهر البداية",
+      "endMonth": "شهر النهاية",
+      "month": "شهر",
+      "year": "سنة",
+      "calculatePriceChange": "حساب تغير السعر",
+      "calculateSavingsDepreciation": "حساب انخفاض قيمة المدخرات",
+      "amount": "المبلغ",
+      "inflationForPeriod": "التضخم في الفترة",
+      "priceChangeResult": "نتيجة تغير السعر",
+      "savingsDepreciationResult": "انخفاض قيمة المدخرات",
+      "annualRatesTable": "معدلات التضخم السنوية",
+      "annualRate": "المعدل (%)",
+      "chartRates": "معدلات التضخم السنوية",
+      "chartCumulative": "مؤشر الأسعار التراكمي",
+      "chartProgressive": "التضخم التصاعدي خلال الفترة",
+      "cumulativeInflationPercent": "التضخم التراكمي (%)",
+      "indexLabel": "المؤشر",
+      "noData": "لا توجد بيانات تضخم لهذه الدولة.",
+      "loading": "جاري تحميل بيانات التضخم…",
+      "months": {
+        "1": "يناير",
+        "2": "فبراير",
+        "3": "مارس",
+        "4": "أبريل",
+        "5": "مايو",
+        "6": "يونيو",
+        "7": "يوليو",
+        "8": "أغسطس",
+        "9": "سبتمبر",
+        "10": "أكتوبر",
+        "11": "نوفمبر",
+        "12": "ديسمبر"
+      }
+    },
+    "creditEarly": {
+      "fields": {
+        "loanAmount": "مبلغ القرض",
+        "term": "مدة القرض",
+        "termUnit": "وحدة المدة",
+        "issueDate": "تاريخ الصرف",
+        "rate": "معدل الفائدة (%)",
+        "rateChanges": "تغييرات المعدل",
+        "addRate": "إضافة معدل",
+        "remove": "إزالة",
+        "noRateChanges": "لا توجد تغييرات في المعدل بعد.",
+        "paymentDay": "يوم الدفع الشهري",
+        "firstPaymentInterestOnly": "الدفعة الأولى — فوائد فقط",
+        "skipFirstMonth": "تخطي الشهر الأول",
+        "increaseToInterest": "زيادة الدفعة إلى مبلغ الفائدة",
+        "roundPayment": "تقريب الدفعة",
+        "shiftWeekend": "نقل الدفع من عطلة نهاية الأسبوع",
+        "paymentDayChanged": "تم تغيير يوم الدفع",
+        "paymentDayChangeInterest": "إذا تجاوزت الفترة بعد تغيير التاريخ شهراً، ادفع الفوائد الوسيطة",
+        "earlyRepayments": "السدادات المبكرة",
+        "addEarlyRepayment": "إضافة سداد مبكر",
+        "oneTime": "مرة واحدة",
+        "regular": "دوري",
+        "date": "التاريخ",
+        "amount": "المبلغ",
+        "recalc": "إعادة الحساب",
+        "principalOnly": "كامل المبلغ لخفض الأصل",
+        "nextPaymentInterestOnly": "الدفعة التالية — فوائد فقط",
+        "period": "التكرار",
+        "tieToPaymentDate": "ربط بيوم الدفع الشهري",
+        "periodStart": "تاريخ البداية",
+        "periodEnd": "تاريخ النهاية",
+        "add": "إضافة",
+        "noEarlyRepayments": "لا توجد سدادات مبكرة بعد.",
+        "overallPayment": "إجمالي الدفع الشهري",
+        "overallPaymentHelp": "حدد المبلغ الذي تخطط لدفعه شهرياً. يغطي جزء منه القسط المجدول والباقي يعامل كسداد مبكر.",
+        "loanHoliday": "إجازة القرض",
+        "loanHolidayHelp": "أثناء إجازة القرض تستمر الفوائد في التحقق.",
+        "holidayStart": "البداية",
+        "holidayDuration": "المدة (أشهر)",
+        "holidayPayment": "الدفع",
+        "holidayPaymentNone": "لا شيء",
+        "holidayPaymentInterest": "فوائد فقط",
+        "principal": "الأصل",
+        "extraPayment": "سداد مبكر"
+      },
+      "microHints": {
+        "loanAmount": "يمكن السداد المبكر",
+        "term": "يؤثر على التكلفة الإجمالية",
+        "rate": "قد يغيّر البنك المعدل"
+      },
+      "preview": {
+        "monthlyPayment": "الدفع الشهري",
+        "overpayment": "إجمالي الفوائد"
+      },
+      "mainParamsLabel": "المعاملات الرئيسية",
+      "inputHint": "يتحدث النتيجة تلقائياً عند تغيير المدخلات.",
+      "issueDateHint": "تاريخ صرف القرض. يُستخدم لفترة الفائدة الأولى.",
+      "paymentParamsTitle": "نوع الدفع والجدول",
+      "paymentParamsHint": "أدخل المبلغ، المعدل، المدة وتاريخ الصرف — سيُحدّث الحساب تلقائياً.",
+      "paymentDayHint": "يوم الشهر أو مرتبط بتاريخ الصرف.",
+      "rateChangeExplainer": "إذا تغير المعدل خلال المدة (مثلاً بعد فترة ترويجية)، أضف التغيير هنا.",
+      "rateChangeFrom": "من {{date}}",
+      "rateChangeRate": "المعدل: {{rate}}%",
+      "paymentTypeBlock": "نوع الدفع",
+      "additionalBlock": "خيارات إضافية",
+      "earlyBlockActive": "نشط",
+      "resultWithoutEarly": "بدون مبكر",
+      "resultWithEarly": "مع مبكر",
+      "youSave": "توفر",
+      "termLessBy": "المدة أقل بمقدار",
+      "monthsShort": "شهر",
+      "loanClosesSooner": "ينتهي القرض قبل {{count}} شهراً",
+      "disclaimerCalculation": "هذا الحساب للمعلومات فقط وليس عرضاً.",
+      "recalc": {
+        "payment": "الدفع",
+        "term": "المدة"
+      },
+      "paymentDay": {
+        "issue": "في تاريخ الصرف",
+        "last": "آخر يوم في الشهر",
+        "dayOfMonth": "اليوم {{day}} من كل شهر"
+      },
+      "periods": {
+        "1W": "أسبوعي",
+        "1M": "شهري",
+        "2M": "كل شهرين",
+        "3M": "ربع سنوي",
+        "6M": "كل 6 أشهر",
+        "1Y": "سنوي"
+      },
+      "kpi": {
+        "overpaymentWithoutEarly": "الفوائد بدون سداد مبكر",
+        "totalPayment": "إجمالي الدفع",
+        "savings": "التوفير",
+        "termReductionMonths": "تقليل المدة",
+        "termMonths": "المدة (أشهر)"
+      },
+      "summary": {
+        "totalEarlyRepayments": "إجمالي السدادات المبكرة",
+        "savingsText": "خفضت السدادات المبكرة تكلفة القرض بمقدار {{savings}}. قُصّرت المدة بمقدار {{duration}}.",
+        "savingsOnly": "خفضت السدادات المبكرة تكلفة القرض بمقدار {{savings}}.",
+        "yearsCount_one": "{{count}} سنة",
+        "yearsCount_other": "{{count}} سنوات",
+        "monthsCount_one": "{{count}} شهر",
+        "monthsCount_other": "{{count}} أشهر",
+        "and": "و"
+      }
+    }
+  },
+  "calculatorNames": {
+    "mortgage": "حاسبة الرهن العقاري",
+    "tax-return": "حاسبة استرداد الضرائب",
+    "salary": "حاسبة الراتب",
+    "investment": "حاسبة الاستثمار",
+    "compound-interest": "حاسبة الفائدة المركبة",
+    "loan": "حاسبة القرض",
+    "credit-early-repayment": "حاسبة الائتمان مع السداد المبكر",
+    "breakeven": "حاسبة نقطة التعادل",
+    "utility": "حاسبة تكاليف المرافق",
+    "refinancing": "حاسبة إعادة التمويل",
+    "microloan": "حاسبة القروض الصغيرة",
+    "microloan_iran": "حاسبة القروض الصغيرة",
+    "inflation": "حاسبة التضخم",
+    "vat": "حاسبة ضريبة القيمة المضافة"
+  },
+  "calculatorDescriptions": {
+    "mortgage": "احسب الدفعات الشهرية وجدول السداد",
+    "tax-return": "قدّر استرداد الضرائب وحالة الإقرار",
+    "salary": "احسب صافي الراتب والاستقطاعات",
+    "investment": "توقّع عوائد الاستثمار بمرور الوقت",
+    "compound-interest": "احسب الفائدة المكتسبة على المدخرات",
+    "loan": "احسب دفعات القرض وإجمالي الفائدة",
+    "credit-early-repayment": "احسب الدفعات مع السداد المبكر وتغيير المعدل",
+    "breakeven": "تحديد وقت تحقيق الربحية",
+    "utility": "تقدير فواتير المرافق الشهرية",
+    "refinancing": "قارن القرض الحالي بشروط إعادة التمويل وادخارك",
+    "microloan": "احسب الفائدة والغرامات والمجموع للرد",
+    "inflation": "احسب التضخم وتغير الأسعار عبر الزمن",
+    "vat": "احسب ضريبة القيمة المضافة: إضافة أو استخراج حسب الدولة"
+  },
+  "vat": {
+    "amount": "المبلغ",
+    "mode": "وضع الحساب",
+    "modeAdd": "إضافة الضريبة",
+    "modeExclude": "استخراج الضريبة",
+    "country": "الدولة",
+    "rate": "المعدل",
+    "enterAmount": "أدخل المبلغ.",
+    "result": {
+      "amountExcl": "المبلغ بدون ضريبة",
+      "vatAmount": "الضريبة",
+      "amountWithVat": "المبلغ مع الضريبة"
+    },
+    "exportPdf": "تحميل PDF",
+    "exportExcel": "تصدير Excel",
+    "usSalesTaxNote": "الولايات المتحدة: ضريبة مبيعات حسب الولاية.",
+    "countryName": {
+      "it": "إيطاليا",
+      "be": "بلجيكا"
+    },
+    "taxName": {
+      "default": "ضريبة القيمة المضافة"
+    },
+    "about": {
+      "title": "حول حاسبة ضريبة القيمة المضافة",
+      "paragraph": "ضريبة القيمة المضافة هي ضريبة استهلاك تُطبَّق على السلع والخدمات. تساعدك هذه الحاسبة على إضافة الضريبة إلى المبلغ الصافي أو استخراجها من المبلغ الإجمالي حسب المعدل القياسي للدولة المختارة."
+    },
+    "formulas": {
+      "title": "الصيغ",
+      "addFormula": "المبلغ مع الضريبة = المبلغ بدون ضريبة × (1 + المعدل / 100)",
+      "excludeFormula": "المبلغ بدون ضريبة = المبلغ مع الضريبة ÷ (1 + المعدل / 100). مبلغ الضريبة = المبلغ مع الضريبة − المبلغ بدون ضريبة."
+    },
+    "ratesTable": {
+      "title": "معدلات ضريبة القيمة المضافة حسب الدولة",
+      "country": "الدولة",
+      "taxName": "اسم الضريبة",
+      "standardRate": "المعدل القياسي (%)",
+      "reducedRates": "المعدلات المخفضة"
+    },
+    "ru": {
+      "ratesTitle": "معدلات ضريبة القيمة المضافة في روسيا",
+      "rates20": "20% — المعدل العام (معظم السلع والخدمات).",
+      "rates10": "10% — الأغذية، سلع الأطفال، المنتجات الطبية، المطبوعات.",
+      "rates0": "0% — التصدير، النقل الدولي وعمليات أخرى محددة.",
+      "historyTitle": "تاريخ معدل ضريبة القيمة المضافة (روسيا)",
+      "usn": "النظام الضريبي المبسط: المشاريع الخاضعة له ليست عادةً خاضعة لضريبة القيمة المضافة (مع استثناءات). قد تتغير العتبات والقواعد؛ راجع التشريع الحالي 2025–2026."
+    },
+    "examples": {
+      "title": "Calculation examples",
+      "ex1": "Example 1: 1,000 net at 20% VAT → 1,000 × 1.20 = 1,200 gross; VAT amount = 200.",
+      "ex2": "Example 2: 2,400 gross at 20% VAT → 2,400 ÷ 1.20 = 2,000 net; VAT = 400.",
+      "ex3": "Example 3: 500 net at 10% (reduced rate) → 500 × 1.10 = 550 gross; VAT = 50."
+    },
+    "howToUse": {
+      "title": "How to use the calculator",
+      "step1": "Select country to use the standard VAT rate (or enter a custom rate).",
+      "step2": "Choose mode: add VAT to net amount or extract VAT from gross amount.",
+      "step3": "Enter the amount; the result updates automatically.",
+      "step4": "Use the table below for reference rates by country."
+    },
+    "keywords": "Popular searches: VAT calculator, add VAT, remove VAT, VAT rate by country, gross to net, net to gross."
+  },
+  "footer": {
+    "tagline": "حاسبات مجانية عبر الإنترنت للتمويل والضرائب والحسابات اليومية.",
+    "categoriesTitle": "الفئات",
+    "countriesTitle": "الدول",
+    "legalTitle": "قانوني",
+    "connectTitle": "تواصل",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الخدمة",
+    "disclaimer": "تنبيه",
+    "contact": "اتصل بنا",
+    "twitter": "تويتر",
+    "linkedin": "لينكدإن",
+    "github": "GitHub",
+    "email": "البريد الإلكتروني",
+    "countryCanada": "كندا",
+    "copyright": "© 2024 Calcify. جميع الحقوق محفوظة.",
+    "disclaimerLong": "لأغراض معلوماتية فقط وليست نصيحة مالية."
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "seo": {
+    "home": {
+      "title": "حاسبات مجانية عبر الإنترنت — الرهن، الضرائب، الراتب",
+      "description": "استخدم حاسبات مجانية للرهن والضرائب والراتب والاستثمار والمزيد.",
+      "keywords": [
+        "حاسبة",
+        "حاسبة الرهن",
+        "حاسبة الضرائب",
+        "حاسبة الراتب",
+        "حاسبة القرض",
+        "حاسبة الاستثمار",
+        "حاسبة مجانية",
+        "حاسبة مالية"
+      ],
+      "siteName": "Calcify - حاسبات مجانية عبر الإنترنت",
+      "siteDescription": "حاسبات مجانية عبر الإنترنت للتمويل والضرائب والراتب والاستثمار والحسابات اليومية"
+    },
+    "category": {
+      "title": "حاسبات {{name}} | Calcify",
+      "description": "تصفح مجموعة حاسبات {{name}} المجانية. {{description}}",
+      "keywords": [
+        "حاسبة {{name}}",
+        "مجانية {{name}}",
+        "حاسبة",
+        "حاسبة عبر الإنترنت"
+      ]
+    },
+    "calculator": {
+      "titleFallback": "حاسبة",
+      "descriptionFallback": "احسب المؤشرات المالية باستخدام حاسبتنا المجانية عبر الإنترنت.",
+      "keywordsFallback": "حاسبة مالية"
+    },
+    "inflation": {
+      "titleInCountry": "حاسبة التضخم في {{country}}"
+    },
+    "vat": {
+      "titleInCountry": "حاسبة ضريبة القيمة المضافة — {{country}}"
+    },
+    "refinancing": {
+      "title": "Refinancing calculator",
+      "description": "Compare your current loan with a new offer: see how much you save in interest and time by refinancing. The calculator uses the same repayment logic as the main loan calculator and shows side-by-side schedules.",
+      "howItWorksTitle": "How the comparison works",
+      "howItWorks": "You enter the remaining principal, current rate, and term of the existing loan, plus the new loan rate and term. Interest and total repayment are computed for both; the difference is your potential savings.",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: 100,000 left at 15% for 24 months. Total interest ≈ 16,100. Refinance to 10% for 24 months → interest ≈ 10,600. Savings ≈ 5,500.",
+      "example2": "Example 2: 500,000 left at 12% for 36 months. Refinance to 9% for 36 months reduces total interest by roughly 24,000.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the remaining balance and current loan rate and term.",
+      "step2": "Set the new loan rate and term (and any fees if applicable).",
+      "step3": "Compare total interest and repayment schedule of both options.",
+      "step4": "Check the charts for principal vs interest and repayment over time.",
+      "keywords": "Popular searches: refinancing calculator, compare loan rates, refinance savings, switch mortgage calculator, lower interest rate comparison."
+    },
+    "inflationBlock": {
+      "title": "Inflation calculator",
+      "description": "See how inflation erodes the purchasing power of money over time. Enter a starting amount and annual inflation rate to get the equivalent value in future years and the total inflation index.",
+      "formulaTitle": "Formula",
+      "formula": "Value after n years = Initial amount × (1 + rate/100)^n. The inflation index is (1 + rate/100)^n; the table shows year-by-year growth.",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: 10,000 at 5% for 10 years → 10,000 × 1.05^10 ≈ 16,289; purchasing power halves in about 14 years at 5%.",
+      "example2": "Example 2: 1,000 at 3% for 5 years → 1,000 × 1.03^5 ≈ 1,159; index ≈ 1.16.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the initial amount and the annual inflation rate (%).",
+      "step2": "Set the number of years to project.",
+      "step3": "Read the equivalent value and inflation index in the results and table.",
+      "keywords": "Popular searches: inflation calculator, purchasing power, inflation rate, money value over time, inflation index."
+    },
+    "microloan": {
+      "title": "Microloan calculator",
+      "description": "Calculate the cost of a short-term microloan: interest and late-payment penalties. Enter the principal, annual rate, term, and optional penalty rate to see the repayment schedule and total to repay.",
+      "howItWorksTitle": "How interest and penalties work",
+      "howItWorks": "Interest is applied to the principal over the loan term. If you add a penalty rate, it is applied per day on the overdue amount after the due date. Total to repay = principal + interest + penalties (if any).",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: 5,000 at 1% per day for 14 days → interest depends on the method (e.g. simple); total repayment is shown in the schedule.",
+      "example2": "Example 2: Same loan with 0.5% daily penalty and 5 days late → penalty accrues on the outstanding amount for 5 days.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the loan amount, annual interest rate, and term (days or months).",
+      "step2": "Optionally set a penalty rate for late payment.",
+      "step3": "View the schedule and total interest and total to repay.",
+      "keywords": "Popular searches: microloan calculator, short-term loan calculator, loan interest calculator, late payment penalty calculator."
+    },
+    "creditEarlyRepayment": {
+      "title": "Early repayment calculator",
+      "description": "See how making extra payments or a lump sum reduces your loan term and total interest. The calculator shows the impact of one-time or recurring early repayments on the schedule and total cost.",
+      "howItWorksTitle": "How early repayment works",
+      "howItWorks": "Extra payments reduce the principal, so less interest accrues. You can add a one-time lump sum and/or a recurring extra payment. The schedule is recalculated so that the loan is paid off sooner with less total interest.",
+      "exampleTitle": "Example",
+      "example": "Loan 1,000,000 at 12% for 60 months. Without early repayment: total interest ≈ 333,000. With a one-time 100,000 at month 12: term shortens and total interest drops; the chart and table show the new schedule.",
+      "howToUseTitle": "How to use the calculator",
+      "step1": "Enter the loan amount, rate, and term (annuity or differentiated).",
+      "step2": "Optionally add a one-time early repayment and/or recurring extra payment.",
+      "step3": "View the updated schedule, total interest saved, and charts.",
+      "keywords": "Popular searches: early repayment calculator, lump sum calculator, extra payment loan, reduce loan term, pay off loan faster."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "سياسة الخصوصية",
+      "description": "نحن نحترم خصوصيتك. تشرح هذه الصفحة كيفية التعامل مع البيانات عند استخدام الحاسبات."
+    },
+    "terms": {
+      "title": "شروط الخدمة",
+      "description": "توضح هذه الشروط قواعد استخدام الموقع والحاسبات."
+    },
+    "disclaimer": {
+      "title": "تنبيه",
+      "description": "جميع الحاسبات لأغراض معلوماتية فقط ولا تُعد نصيحة مالية."
+    },
+    "contact": {
+      "title": "اتصل بنا",
+      "description": "لديك أسئلة أو ملاحظات؟ تواصل معنا وسنرد عليك."
+    }
+  }
+}

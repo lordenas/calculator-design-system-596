@@ -179,6 +179,7 @@
     },
     "stats": {
       "monthlyPayment": "Paiement mensuel",
+      "monthlyPaymentRange": "{{first}} – {{last}}",
       "accruedInterest": "Intérêts cumulés",
       "debtPlusInterest": "Dette + intérêts",
       "overpayment": "Surpaiement"
@@ -279,6 +280,115 @@
         "11": "Novembre",
         "12": "Décembre"
       }
+    },
+    "creditEarly": {
+      "fields": {
+        "loanAmount": "Montant du prêt",
+        "term": "Durée du prêt",
+        "termUnit": "Unité de durée",
+        "issueDate": "Date de déblocage",
+        "rate": "Taux d'intérêt (%)",
+        "rateChanges": "Changements de taux",
+        "addRate": "Ajouter un taux",
+        "remove": "Supprimer",
+        "noRateChanges": "Aucun changement de taux pour l'instant.",
+        "paymentDay": "Jour du paiement mensuel",
+        "firstPaymentInterestOnly": "Premier paiement — intérêts seuls",
+        "skipFirstMonth": "Ignorer le premier mois",
+        "increaseToInterest": "Augmenter le paiement au montant des intérêts",
+        "roundPayment": "Arrondir le paiement",
+        "shiftWeekend": "Décaler le paiement tombant un week-end",
+        "paymentDayChanged": "Jour de paiement modifié",
+        "paymentDayChangeInterest": "Si l'écart après changement dépasse un mois, payer les intérêts intermédiaires",
+        "earlyRepayments": "Remboursements anticipés",
+        "addEarlyRepayment": "Ajouter un remboursement anticipé",
+        "oneTime": "Ponctuel",
+        "regular": "Régulier",
+        "date": "Date",
+        "amount": "Montant",
+        "recalc": "Recalcul",
+        "principalOnly": "Tout le montant en capital",
+        "nextPaymentInterestOnly": "Prochain paiement — intérêts seuls",
+        "period": "Fréquence",
+        "tieToPaymentDate": "Lier à la date de paiement mensuel",
+        "periodStart": "Date de début",
+        "periodEnd": "Date de fin",
+        "add": "Ajouter",
+        "noEarlyRepayments": "Aucun remboursement anticipé pour l'instant.",
+        "overallPayment": "Paiement mensuel total",
+        "overallPaymentHelp": "Indiquez le montant que vous prévoyez de payer chaque mois. Une partie couvre l'échéance, le reste est traité en remboursement anticipé.",
+        "loanHoliday": "Différé",
+        "loanHolidayHelp": "Pendant le différé, les intérêts continuent de courir.",
+        "holidayStart": "Début",
+        "holidayDuration": "Durée (mois)",
+        "holidayPayment": "Paiement",
+        "holidayPaymentNone": "Aucun",
+        "holidayPaymentInterest": "Intérêts seuls",
+        "principal": "Capital",
+        "extraPayment": "Remboursement anticipé"
+      },
+      "microHints": {
+        "loanAmount": "Remboursement anticipé possible",
+        "term": "Influe sur le coût total",
+        "rate": "La banque peut modifier le taux"
+      },
+      "preview": {
+        "monthlyPayment": "Paiement mensuel",
+        "overpayment": "Intérêts totaux"
+      },
+      "mainParamsLabel": "Paramètres principaux",
+      "inputHint": "Le résultat se met à jour automatiquement lorsque vous modifiez les données.",
+      "issueDateHint": "Date de déblocage du prêt. Utilisée pour la première période d'intérêts.",
+      "paymentParamsTitle": "Type de paiement et échéancier",
+      "paymentParamsHint": "Saisissez le montant, le taux, la durée et la date de déblocage — le calcul se met à jour automatiquement.",
+      "paymentDayHint": "Jour du mois ou lié à la date de déblocage.",
+      "rateChangeExplainer": "Si le taux change pendant la durée (ex. après un taux d'appel), ajoutez le changement ici.",
+      "rateChangeFrom": "À partir du {{date}}",
+      "rateChangeRate": "Taux : {{rate}} %",
+      "paymentTypeBlock": "Type de paiement",
+      "additionalBlock": "Options supplémentaires",
+      "earlyBlockActive": "Actif",
+      "resultWithoutEarly": "Sans anticipé",
+      "resultWithEarly": "Avec anticipé",
+      "youSave": "Vous économisez",
+      "termLessBy": "Durée raccourcie de",
+      "monthsShort": "mois",
+      "loanClosesSooner": "Prêt clôturé {{count}} mois plus tôt",
+      "disclaimerCalculation": "Ce calcul est à titre indicatif et ne constitue pas une offre.",
+      "recalc": {
+        "payment": "Paiement",
+        "term": "Durée"
+      },
+      "paymentDay": {
+        "issue": "À la date de déblocage",
+        "last": "Dernier jour du mois",
+        "dayOfMonth": "Le {{day}} de chaque mois"
+      },
+      "periods": {
+        "1W": "Hebdomadaire",
+        "1M": "Mensuel",
+        "2M": "Tous les 2 mois",
+        "3M": "Trimestriel",
+        "6M": "Tous les 6 mois",
+        "1Y": "Annuel"
+      },
+      "kpi": {
+        "overpaymentWithoutEarly": "Intérêts sans anticipé",
+        "totalPayment": "Total des paiements",
+        "savings": "Économie",
+        "termReductionMonths": "Réduction de durée",
+        "termMonths": "Durée (mois)"
+      },
+      "summary": {
+        "totalEarlyRepayments": "Total des remboursements anticipés",
+        "savingsText": "Les remboursements anticipés ont réduit le coût du prêt de {{savings}}. La durée a été raccourcie de {{duration}}.",
+        "savingsOnly": "Les remboursements anticipés ont réduit le coût du prêt de {{savings}}.",
+        "yearsCount_one": "{{count}} an",
+        "yearsCount_other": "{{count}} ans",
+        "monthsCount_one": "{{count}} mois",
+        "monthsCount_other": "{{count}} mois",
+        "and": "et"
+      }
     }
   },
   "calculatorNames": {
@@ -320,12 +430,21 @@
     "country": "Pays (taux)",
     "rate": "Taux",
     "enterAmount": "Saisissez un montant.",
-    "result": { "amountExcl": "Montant HT", "vatAmount": "TVA", "amountWithVat": "Montant TTC" },
+    "result": {
+      "amountExcl": "Montant HT",
+      "vatAmount": "TVA",
+      "amountWithVat": "Montant TTC"
+    },
     "exportPdf": "Télécharger PDF",
     "exportExcel": "Exporter Excel",
     "usSalesTaxNote": "Aux États-Unis, taxe par État ; taux indicatif.",
-    "countryName": { "it": "Italie", "be": "Belgique" },
-    "taxName": { "default": "TVA" },
+    "countryName": {
+      "it": "Italie",
+      "be": "Belgique"
+    },
+    "taxName": {
+      "default": "TVA"
+    },
     "about": {
       "title": "À propos du calculateur TVA",
       "paragraph": "La TVA (taxe sur la valeur ajoutée) est un impôt à la consommation appliqué aux biens et services. Ce calculateur permet d'ajouter la TVA à un montant HT ou d'extraire la TVA d'un montant TTC selon le taux standard du pays choisi."

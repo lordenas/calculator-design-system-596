@@ -179,6 +179,7 @@
     },
     "stats": {
       "monthlyPayment": "Monatliche Zahlung",
+      "monthlyPaymentRange": "{{first}} – {{last}}",
       "accruedInterest": "Aufgelaufene Zinsen",
       "debtPlusInterest": "Schuld + Zinsen",
       "overpayment": "Überzahlung"
@@ -279,6 +280,115 @@
         "11": "November",
         "12": "Dezember"
       }
+    },
+    "creditEarly": {
+      "fields": {
+        "loanAmount": "Kreditsumme",
+        "term": "Kreditlaufzeit",
+        "termUnit": "Zeiteinheit",
+        "issueDate": "Auszahlungsdatum",
+        "rate": "Zinssatz (%)",
+        "rateChanges": "Zinsänderungen",
+        "addRate": "Zinssatz hinzufügen",
+        "remove": "Entfernen",
+        "noRateChanges": "Noch keine Zinsänderungen.",
+        "paymentDay": "Monatlicher Zahlungstag",
+        "firstPaymentInterestOnly": "Erste Rate nur Zinsen",
+        "skipFirstMonth": "Ersten Monat überspringen",
+        "increaseToInterest": "Rate auf Zinsbetrag erhöhen",
+        "roundPayment": "Rate runden",
+        "shiftWeekend": "Zahlung von Wochenenden verschieben",
+        "paymentDayChanged": "Zahlungstag geändert",
+        "paymentDayChangeInterest": "Wenn nach Änderung des Zahlungstermins mehr als ein Monat liegt: Zwischenzinsen zahlen",
+        "earlyRepayments": "Sondertilgungen",
+        "addEarlyRepayment": "Sondertilgung hinzufügen",
+        "oneTime": "Einmalig",
+        "regular": "Regelmäßig",
+        "date": "Datum",
+        "amount": "Betrag",
+        "recalc": "Neuberechnung",
+        "principalOnly": "Gesamter Betrag zur Tilgung",
+        "nextPaymentInterestOnly": "Nächste Rate nur Zinsen",
+        "period": "Häufigkeit",
+        "tieToPaymentDate": "An monatlichen Zahlungstermin binden",
+        "periodStart": "Startdatum",
+        "periodEnd": "Enddatum",
+        "add": "Hinzufügen",
+        "noEarlyRepayments": "Noch keine Sondertilgungen.",
+        "overallPayment": "Gesamte monatliche Rate",
+        "overallPaymentHelp": "Geben Sie die geplante monatliche Zahlung ein. Ein Teil deckt die planmäßige Rate, der Rest gilt als Sondertilgung.",
+        "loanHoliday": "Kreditferien",
+        "loanHolidayHelp": "Während der Kreditferien laufen die Zinsen weiter.",
+        "holidayStart": "Start",
+        "holidayDuration": "Laufzeit (Monate)",
+        "holidayPayment": "Zahlung",
+        "holidayPaymentNone": "Keine",
+        "holidayPaymentInterest": "Nur Zinsen",
+        "principal": "Tilgung",
+        "extraPayment": "Sondertilgung"
+      },
+      "microHints": {
+        "loanAmount": "Frühzeitige Tilgung möglich",
+        "term": "Beeinflusst die Gesamtkosten",
+        "rate": "Bank kann den Zinssatz ändern"
+      },
+      "preview": {
+        "monthlyPayment": "Monatliche Rate",
+        "overpayment": "Gesamtzinsen"
+      },
+      "mainParamsLabel": "Hauptparameter",
+      "inputHint": "Das Ergebnis aktualisiert sich automatisch bei Änderung der Eingaben.",
+      "issueDateHint": "Datum der Kreditauszahlung. Wird für die erste Zinsperiode verwendet.",
+      "paymentParamsTitle": "Zahlungsart und -plan",
+      "paymentParamsHint": "Geben Sie Kreditsumme, Zinssatz, Laufzeit und Auszahlungsdatum ein — die Berechnung aktualisiert sich automatisch.",
+      "paymentDayHint": "Tag im Monat oder an Auszahlungsdatum gebunden.",
+      "rateChangeExplainer": "Wenn sich der Zinssatz während der Laufzeit ändert (z. B. nach der Zinsbindung), fügen Sie die Änderung hier hinzu.",
+      "rateChangeFrom": "Ab {{date}}",
+      "rateChangeRate": "Zinssatz: {{rate}}%",
+      "paymentTypeBlock": "Zahlungsart",
+      "additionalBlock": "Zusätzliche Optionen",
+      "earlyBlockActive": "Aktiv",
+      "resultWithoutEarly": "Ohne Sondertilgung",
+      "resultWithEarly": "Mit Sondertilgung",
+      "youSave": "Sie sparen",
+      "termLessBy": "Laufzeit kürzer um",
+      "monthsShort": "Mon.",
+      "loanClosesSooner": "Kredit endet {{count}} Mon. früher",
+      "disclaimerCalculation": "Diese Berechnung dient nur zur Information und ist kein Angebot.",
+      "recalc": {
+        "payment": "Rate",
+        "term": "Laufzeit"
+      },
+      "paymentDay": {
+        "issue": "Am Auszahlungstag",
+        "last": "Letzter Tag im Monat",
+        "dayOfMonth": "Am {{day}}. jedes Monats"
+      },
+      "periods": {
+        "1W": "Wöchentlich",
+        "1M": "Monatlich",
+        "2M": "Alle 2 Monate",
+        "3M": "Vierteljährlich",
+        "6M": "Alle 6 Monate",
+        "1Y": "Jährlich"
+      },
+      "kpi": {
+        "overpaymentWithoutEarly": "Zinsen ohne Sondertilgung",
+        "totalPayment": "Gesamtzahlung",
+        "savings": "Ersparnis",
+        "termReductionMonths": "Laufzeitverkürzung",
+        "termMonths": "Laufzeit (Mon.)"
+      },
+      "summary": {
+        "totalEarlyRepayments": "Summe der Sondertilgungen",
+        "savingsText": "Sondertilgungen haben die Kreditkosten um {{savings}} gesenkt. Die Laufzeit wurde um {{duration}} verkürzt.",
+        "savingsOnly": "Sondertilgungen haben die Kreditkosten um {{savings}} gesenkt.",
+        "yearsCount_one": "{{count}} Jahr",
+        "yearsCount_other": "{{count}} Jahre",
+        "monthsCount_one": "{{count}} Monat",
+        "monthsCount_other": "{{count}} Monate",
+        "and": "und"
+      }
     }
   },
   "calculatorNames": {
@@ -320,12 +430,21 @@
     "country": "Land (Steuersatz)",
     "rate": "Satz",
     "enterAmount": "Betrag eingeben für Ergebnis.",
-    "result": { "amountExcl": "Betrag ohne MwSt", "vatAmount": "MwSt-Betrag", "amountWithVat": "Betrag mit MwSt" },
+    "result": {
+      "amountExcl": "Betrag ohne MwSt",
+      "vatAmount": "MwSt-Betrag",
+      "amountWithVat": "Betrag mit MwSt"
+    },
     "exportPdf": "PDF herunterladen",
     "exportExcel": "Excel exportieren",
     "usSalesTaxNote": "In den USA gilt Umsatzsteuer je Bundesstaat; Satz ist Richtwert.",
-    "countryName": { "it": "Italien", "be": "Belgien" },
-    "taxName": { "default": "MwSt" },
+    "countryName": {
+      "it": "Italien",
+      "be": "Belgien"
+    },
+    "taxName": {
+      "default": "MwSt"
+    },
     "about": {
       "title": "Über den MwSt-Rechner",
       "paragraph": "Die Mehrwertsteuer (MwSt.) ist eine Verbrauchsteuer auf Waren und Dienstleistungen. Dieser Rechner hilft Ihnen, MwSt. zu einem Nettobetrag hinzuzurechnen oder aus einem Bruttobetrag herauszurechnen – mit dem Standardsatz des gewählten Landes."
