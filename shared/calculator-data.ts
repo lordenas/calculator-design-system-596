@@ -165,6 +165,15 @@ export const popularCalculators: PopularCalculator[] = [
     uses: 400000,
     path: "/peni",
   },
+  {
+    id: "gk395",
+    name: "Калькулятор процентов по статье 395 ГК РФ",
+    description:
+      "Расчёт процентов за пользование чужими средствами по ключевой ставке ЦБ РФ",
+    category: "Taxes",
+    uses: 200000,
+    path: "/gk395",
+  },
 ];
 
 export type CalculatorMetadata = {
@@ -374,6 +383,19 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "проценты по займу формула",
     ],
   },
+  gk395: {
+    name: "Калькулятор процентов по статье 395 ГК РФ",
+    description:
+      "Расчёт процентов за пользование чужими средствами по ключевой ставке ЦБ РФ: период, исключения, частичные оплаты, увеличение долга.",
+    searches: [
+      "калькулятор 395 ГК РФ",
+      "проценты по 395 ГК",
+      "проценты за пользование чужими деньгами",
+      "ключевая ставка проценты расчёт",
+      "ст 395 ГК РФ калькулятор",
+      "проценты по статье 395 ГК РФ",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -497,6 +519,14 @@ export const calculatorsByCategory: Record<
       path: "/peni",
     },
     {
+      id: "gk395",
+      name: "Калькулятор процентов по статье 395 ГК РФ",
+      description:
+        "Расчёт процентов за пользование чужими средствами по ключевой ставке ЦБ РФ",
+      uses: 200000,
+      path: "/gk395",
+    },
+    {
       id: "property-deduction",
       name: "Калькулятор имущественного вычета",
       description:
@@ -584,6 +614,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   vat: allCountries,
   ndfl: ["ru"],
   peni: ["ru"],
+  gk395: ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
   "loan-interest": ["ru"],
