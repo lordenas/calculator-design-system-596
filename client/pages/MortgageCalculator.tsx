@@ -963,27 +963,103 @@ export default function MortgageCalculatorPage({
                   />
                 </div>
 
-                {/* About Section */}
-                <Card className="rounded-xl border border-border bg-card shadow-sm">
-                  <CardContent className="p-4 md:p-6">
-                    <h2 className="text-sm font-bold text-foreground mb-3 flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-muted-foreground" />
-                      {t("calculator.about.title")}
-                    </h2>
-                    <p className="text-muted-foreground text-xs leading-relaxed mb-3">
-                      {t("calculator.about.description")}
-                    </p>
-                    <h3 className="font-semibold text-xs text-foreground mb-1.5">
-                      {t("calculator.about.formula")}
-                    </h3>
-                    <p className="text-muted-foreground text-xs font-mono bg-secondary/30 p-2 rounded mb-2">
-                      A = P(1 + r)^t
-                    </p>
-                    <p className="text-xs text-muted-foreground italic">
-                      {t("calculator.about.formulaNote")}
-                    </p>
-                  </CardContent>
-                </Card>
+                {/* SEO content block */}
+                <section
+                  className="mt-8 md:mt-10 space-y-6"
+                  aria-labelledby="mortgage-seo-heading"
+                >
+                  <h2
+                    id="mortgage-seo-heading"
+                    className="text-lg font-bold text-foreground"
+                  >
+                    {t("seo.mortgage.title")}
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.mortgage.description")}
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.mortgage.toolExplanation")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.mortgage.howToUseTitle")}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+                    <li>{t("seo.mortgage.step1")}</li>
+                    <li>{t("seo.mortgage.step2")}</li>
+                    <li>{t("seo.mortgage.step3")}</li>
+                    <li>{t("seo.mortgage.step4")}</li>
+                  </ul>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.mortgage.methodologyTitle")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground font-mono bg-muted/50 p-3 rounded-lg mb-1">
+                    {t("seo.mortgage.formula")}
+                  </p>
+                  <p className="text-xs text-muted-foreground italic">
+                    {t("seo.mortgage.formulaNote")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.mortgage.countrySpecificsTitle")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.mortgage.countrySpecifics")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.mortgage.examplesTitle")}
+                  </h3>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>{t("seo.mortgage.example1")}</p>
+                    <p>{t("seo.mortgage.example2")}</p>
+                    <p>{t("seo.mortgage.example3")}</p>
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.mortgage.commonMistakesTitle")}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.mortgage.commonMistakes")}
+                  </p>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {t("seo.mortgage.faqTitle")}
+                  </h3>
+                  <dl className="space-y-3 text-sm text-muted-foreground">
+                    <div>
+                      <dt className="font-medium text-foreground">
+                        {t("seo.mortgage.faq1q")}
+                      </dt>
+                      <dd className="mt-1 pl-0">{t("seo.mortgage.faq1a")}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-foreground">
+                        {t("seo.mortgage.faq2q")}
+                      </dt>
+                      <dd className="mt-1 pl-0">{t("seo.mortgage.faq2a")}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-foreground">
+                        {t("seo.mortgage.faq3q")}
+                      </dt>
+                      <dd className="mt-1 pl-0">{t("seo.mortgage.faq3a")}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-foreground">
+                        {t("seo.mortgage.faq4q")}
+                      </dt>
+                      <dd className="mt-1 pl-0">{t("seo.mortgage.faq4a")}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-foreground">
+                        {t("seo.mortgage.faq5q")}
+                      </dt>
+                      <dd className="mt-1 pl-0">{t("seo.mortgage.faq5a")}</dd>
+                    </div>
+                  </dl>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.mortgage.conclusion")}
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t("seo.mortgage.keywords")}
+                  </p>
+                </section>
               </div>
             </div>
           </div>
