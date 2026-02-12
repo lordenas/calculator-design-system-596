@@ -108,10 +108,21 @@ export default function MortgageCalculatorPage({
   const months = loanTermUnit === "years" ? loanTerm * 12 : loanTerm;
 
   const monthlyPayment =
-    principal > 0
+    principal > 0 && months > 0
       ? (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
         (Math.pow(1 + monthlyRate, months) - 1)
       : 0;
+
+  // Differentiated: first payment (highest) and last payment (lowest)
+  const differentiatedFirstPayment =
+    paymentType === "differentiated" && principal > 0 && months > 0
+      ? principal / months + principal * monthlyRate
+      : undefined;
+  const differentiatedLastPayment =
+    paymentType === "differentiated" && principal > 0 && months > 0
+      ? principal / months +
+        (principal - ((months - 1) * principal) / months) * monthlyRate
+      : undefined;
 
   const totalPayment = monthlyPayment * months;
   const totalInterest = totalPayment - principal;
@@ -318,11 +329,11 @@ export default function MortgageCalculatorPage({
               </p>
             </div>
 
-            {/* Two Column Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-              {/* Left Column - Input Form */}
-              <div className="lg:col-span-1 space-y-4">
-                <Card className="rounded-xl border border-border bg-card shadow-sm border-l-2 border-l-accent sticky top-24">
+            {/* Single column: input full width, results below */}
+            <div className="grid grid-cols-1 gap-6 md:gap-8">
+              {/* Input Form */}
+              <div className="space-y-4">
+                <Card className="rounded-xl border border-border bg-card shadow-sm border-l-2 border-l-accent">
                   <CardHeader className="pb-3 border-b border-border">
                     <CardTitle className="text-lg font-semibold text-foreground flex items-center gap-2">
                       <Home className="h-5 w-5 text-accent shrink-0" />
@@ -561,7 +572,7 @@ export default function MortgageCalculatorPage({
               </div>
 
               {/* Right Column - Results */}
-              <div className="lg:col-span-2 space-y-6 md:space-y-8">
+              <div className="space-y-6 md:space-y-8">
                 {/* Results Card */}
                 <Card className="rounded-xl border border-border bg-card shadow-sm">
                   <CardHeader className="flex flex-row items-center justify-between gap-2 pb-4 border-b border-border">
@@ -653,13 +664,31 @@ export default function MortgageCalculatorPage({
                         aria-live="polite"
                         aria-atomic="true"
                       >
-                        {`${t("calculator.monthlyPayment")}: ${formatCurrency(
-                          monthlyPayment,
-                          2,
-                        )}. ${t("calculator.totalInterest")}: ${formatCurrency(
-                          totalInterest,
-                          0,
-                        )}.`}
+                        {differentiatedFirstPayment != null &&
+                        differentiatedLastPayment != null
+                          ? `${t("calculator.monthlyPayment")}: ${t(
+                              "calculator.stats.monthlyPaymentRange",
+                              {
+                                first: formatCurrency(
+                                  differentiatedFirstPayment,
+                                  2,
+                                ),
+                                last: formatCurrency(
+                                  differentiatedLastPayment,
+                                  2,
+                                ),
+                              },
+                            )}. ${t("calculator.totalInterest")}: ${formatCurrency(
+                            totalInterest,
+                            0,
+                          )}.`
+                          : `${t("calculator.monthlyPayment")}: ${formatCurrency(
+                              monthlyPayment,
+                              2,
+                            )}. ${t("calculator.totalInterest")}: ${formatCurrency(
+                            totalInterest,
+                            0,
+                          )}.`}
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -668,7 +697,19 @@ export default function MortgageCalculatorPage({
                             {t("calculator.monthlyPayment")}
                           </p>
                           <p className="text-xl md:text-2xl font-bold text-primary tabular-nums">
-                            {formatCurrency(monthlyPayment, 2)}
+                            {differentiatedFirstPayment != null &&
+                            differentiatedLastPayment != null
+                              ? t("calculator.stats.monthlyPaymentRange", {
+                                  first: formatCurrency(
+                                    differentiatedFirstPayment,
+                                    2,
+                                  ),
+                                  last: formatCurrency(
+                                    differentiatedLastPayment,
+                                    2,
+                                  ),
+                                })
+                              : formatCurrency(monthlyPayment, 2)}
                           </p>
                         </div>
                         <div className="rounded-xl bg-success/10 border border-success/20 p-4">
@@ -685,6 +726,8 @@ export default function MortgageCalculatorPage({
                       <div className="mt-5">
                         <CalculatorStats
                           monthlyPayment={monthlyPayment}
+                          monthlyPaymentStart={differentiatedFirstPayment}
+                          monthlyPaymentEnd={differentiatedLastPayment}
                           totalInterest={totalInterest}
                           totalDebt={principal + totalInterest}
                           overpaymentPercent={Number(overpaymentPercent)}
@@ -775,13 +818,13 @@ export default function MortgageCalculatorPage({
                         {schedule.rows.length > 0 && (
                           <div
                             className={cn(
-                              "overflow-x-auto",
+                              "overflow-x-auto overflow-y-auto overscroll-contain rounded-lg border border-border",
                               isCapturingPdf
                                 ? ""
-                                : "max-h-[420px] overflow-y-auto",
+                                : "max-h-[50vh] sm:max-h-[420px]",
                             )}
                           >
-                            <table className="w-full text-xs">
+                            <table className="w-full min-w-[28rem] text-xs">
                               <caption className="sr-only">
                                 {t("calculator.paymentBreakdown")}
                               </caption>
@@ -789,39 +832,39 @@ export default function MortgageCalculatorPage({
                                 <tr className="border-b border-border">
                                   <th
                                     scope="col"
-                                    className="text-left py-2 px-2 font-medium text-muted-foreground"
+                                    className="sticky left-0 z-10 bg-muted text-left py-1.5 px-2 sm:py-2 font-medium text-muted-foreground whitespace-nowrap min-w-[3rem]"
                                   >
                                     {t("calculator.table.year")}
                                   </th>
                                   {schedulePeriod === "month" && (
                                     <th
                                       scope="col"
-                                      className="text-left py-2 px-2 font-medium text-muted-foreground"
+                                      className="text-left py-1.5 px-2 sm:py-2 font-medium text-muted-foreground whitespace-nowrap"
                                     >
                                       {t("calculator.refinancing.month")}
                                     </th>
                                   )}
                                   <th
                                     scope="col"
-                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    className="text-right py-1.5 px-2 sm:py-2 font-medium text-muted-foreground whitespace-nowrap"
                                   >
                                     {t("calculator.table.payment")}
                                   </th>
                                   <th
                                     scope="col"
-                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    className="text-right py-1.5 px-2 sm:py-2 font-medium text-muted-foreground whitespace-nowrap"
                                   >
                                     {t("calculator.charts.labels.principal")}
                                   </th>
                                   <th
                                     scope="col"
-                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    className="text-right py-1.5 px-2 sm:py-2 font-medium text-muted-foreground whitespace-nowrap"
                                   >
                                     {t("calculator.table.interest")}
                                   </th>
                                   <th
                                     scope="col"
-                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    className="text-right py-1.5 px-2 sm:py-2 font-medium text-muted-foreground whitespace-nowrap"
                                   >
                                     {t("calculator.table.balance")}
                                   </th>
@@ -838,22 +881,24 @@ export default function MortgageCalculatorPage({
                                     }
                                     className="border-b border-border hover:bg-secondary/20 transition-colors"
                                   >
-                                    <td className="py-2 px-2">{row.year}</td>
+                                    <td className="sticky left-0 z-[1] bg-card py-1.5 px-2 sm:py-2 font-medium whitespace-nowrap">
+                                      {row.year}
+                                    </td>
                                     {schedulePeriod === "month" && (
-                                      <td className="py-2 px-2">
+                                      <td className="py-1.5 px-2 sm:py-2 whitespace-nowrap">
                                         {row.month ?? idx + 1}
                                       </td>
                                     )}
-                                    <td className="text-right py-2 px-2">
+                                    <td className="text-right py-1.5 px-2 sm:py-2 tabular-nums whitespace-nowrap">
                                       {formatCurrency(row.payment, 2)}
                                     </td>
-                                    <td className="text-right py-2 px-2">
+                                    <td className="text-right py-1.5 px-2 sm:py-2 tabular-nums whitespace-nowrap">
                                       {formatCurrency(row.principal, 2)}
                                     </td>
-                                    <td className="text-right py-2 px-2 text-accent">
+                                    <td className="text-right py-1.5 px-2 sm:py-2 text-accent tabular-nums whitespace-nowrap">
                                       {formatCurrency(row.interest, 2)}
                                     </td>
-                                    <td className="text-right py-2 px-2 font-medium">
+                                    <td className="text-right py-1.5 px-2 sm:py-2 font-medium tabular-nums whitespace-nowrap">
                                       {formatCurrency(row.balance, 2)}
                                     </td>
                                   </tr>
@@ -862,21 +907,21 @@ export default function MortgageCalculatorPage({
                               <tfoot>
                                 <tr className="sticky bottom-0 border-t-2 border-border bg-muted font-medium z-10">
                                   <td
-                                    className="py-2 px-2"
+                                    className="sticky left-0 z-10 bg-muted py-1.5 px-2 sm:py-2 whitespace-nowrap"
                                     colSpan={schedulePeriod === "month" ? 2 : 1}
                                   >
                                     {t("calculator.refinancing.total")}
                                   </td>
-                                  <td className="text-right py-2 px-2">
+                                  <td className="text-right py-1.5 px-2 sm:py-2 tabular-nums whitespace-nowrap">
                                     {formatCurrency(tableTotals.payment, 2)}
                                   </td>
-                                  <td className="text-right py-2 px-2">
+                                  <td className="text-right py-1.5 px-2 sm:py-2 tabular-nums whitespace-nowrap">
                                     {formatCurrency(tableTotals.principal, 2)}
                                   </td>
-                                  <td className="text-right py-2 px-2 text-accent">
+                                  <td className="text-right py-1.5 px-2 sm:py-2 text-accent tabular-nums whitespace-nowrap">
                                     {formatCurrency(tableTotals.interest, 2)}
                                   </td>
-                                  <td className="text-right py-2 px-2">
+                                  <td className="text-right py-1.5 px-2 sm:py-2 tabular-nums whitespace-nowrap">
                                     {formatCurrency(0, 2)}
                                   </td>
                                 </tr>
