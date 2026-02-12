@@ -43,6 +43,9 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
+    --success: 134 47% 46%;
+    --success-foreground: 0 0% 100%;
+
     --border: 0 0% 92%;
     --input: 0 0% 100%;
     --input-border: 0 0% 88%;
@@ -84,6 +87,9 @@
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
+
+    --success: 134 47% 55%;
+    --success-foreground: 0 0% 100%;
 
     --border: 234 30% 35%;
     --input: 234 35% 27%;

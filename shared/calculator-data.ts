@@ -361,6 +361,19 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "вычет 1 миллион при продаже квартиры",
     ],
   },
+  "loan-interest": {
+    name: "Калькулятор процентов по договору займа",
+    description:
+      "Расчёт процентов по займу (ст. 809 ГК РФ): смена ставки, досрочные выплаты, увеличение долга. Проценты со дня, следующего за выдачей, по дату возврата включительно.",
+    searches: [
+      "калькулятор процентов по займу",
+      "проценты по договору займа",
+      "ст. 809 ГК РФ",
+      "расчёт процентов по займу",
+      "калькулятор процентов по займу онлайн",
+      "проценты по займу формула",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -433,6 +446,14 @@ export const calculatorsByCategory: Record<
       description: "Calculate inflation and price change over time",
       uses: 900000,
       path: "/inflation",
+    },
+    {
+      id: "loan-interest",
+      name: "Калькулятор процентов по займу",
+      description:
+        "Проценты по договору займа (ст. 809 ГК РФ), смена ставки, досрочные выплаты",
+      uses: 280000,
+      path: "/loan-interest",
     },
     {
       id: "loan",
@@ -565,6 +586,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   peni: ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
+  "loan-interest": ["ru"],
   breakeven: allCountries,
   utility: allCountries,
 };

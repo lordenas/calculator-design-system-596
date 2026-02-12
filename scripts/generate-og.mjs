@@ -58,6 +58,7 @@ const CALCULATOR_IDS = [
   "peni",
   "property-deduction",
   "property-sale-tax",
+  "loan-interest",
 ];
 
 const CATEGORY_IDS = [
@@ -138,6 +139,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор налога с продажи квартиры",
     description:
       "Расчёт НДФЛ с продажи квартиры: срок владения, вычет 1 млн ₽, кадастровая стоимость.",
+  },
+  "loan-interest": {
+    name: "Калькулятор процентов по договору займа",
+    description:
+      "Расчёт процентов по займу (ст. 809 ГК РФ): смена ставки, досрочные выплаты, увеличение долга.",
   },
 };
 

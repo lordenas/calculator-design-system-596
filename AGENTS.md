@@ -151,6 +151,10 @@ const data: MyRouteResponse = await response.json();
 ### New calculator (SEO and OG)
 When adding a new calculator, apply the same SEO rules as for existing ones (metadata, hreflang, OG image, structured data, breadcrumbs, locale keys, on-page SEO block). Use the checklist: **[docs/SEO_CALCULATOR_CHECKLIST.md](docs/SEO_CALCULATOR_CHECKLIST.md)**.
 
+### Calculator UI/UX standards
+- **New calculators**: Always follow **[docs/UI_UX_CALCULATOR_STANDARDS.md](docs/UI_UX_CALCULATOR_STANDARDS.md)** (buttons, accessibility, spacing, responsive rows, design tokens).
+- **Existing calculators**: Apply the same UI/UX standards when requested (e.g. "приведи калькулятор X к UI/UX стандартам" or "apply calculator UI standards to Y").
+
 ## Production Deployment
 
 - **Standard**: `pnpm build`
