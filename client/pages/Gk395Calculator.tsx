@@ -49,6 +49,18 @@ function formatRubles(value: number): string {
   );
 }
 
+/** Форматирование числа для отображения в инпуте (пробелы между разрядами). */
+function formatNumberInput(value: number): string {
+  if (value === 0) return "";
+  return new Intl.NumberFormat("ru-RU", { useGrouping: true }).format(value);
+}
+
+/** Парсинг строки инпута в число (игнорируем пробелы и нецифры). */
+function parseNumberInput(s: string): number {
+  const digits = s.replace(/\D/g, "");
+  return digits === "" ? 0 : parseInt(digits, 10) || 0;
+}
+
 const emptyExcluded: ExcludedPeriod = { from: "", to: "" };
 const emptyPayment: PartialPayment = { date: "", amount: 0 };
 const emptyIncrease: DebtIncrease = { date: "", amount: 0 };
@@ -304,12 +316,11 @@ export default function Gk395CalculatorPage({
                       </Label>
                       <Input
                         id="gk395-sum"
-                        type="number"
-                        min={0}
-                        step={1000}
-                        value={sum || ""}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(sum)}
                         onChange={(e) =>
-                          setSum(Math.max(0, Number(e.target.value) || 0))
+                          setSum(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                       />
@@ -503,15 +514,14 @@ export default function Gk395CalculatorPage({
                             </Label>
                             <Input
                               id={`pay-amount-${i}`}
-                              type="number"
-                              min={0}
-                              step={100}
-                              value={p.amount || ""}
+                              type="text"
+                              inputMode="numeric"
+                              value={formatNumberInput(p.amount)}
                               onChange={(e) =>
                                 updatePayment(i, {
                                   amount: Math.max(
                                     0,
-                                    Number(e.target.value) || 0
+                                    parseNumberInput(e.target.value)
                                   ),
                                 })
                               }
@@ -601,15 +611,14 @@ export default function Gk395CalculatorPage({
                             </Label>
                             <Input
                               id={`add-amount-${i}`}
-                              type="number"
-                              min={0}
-                              step={100}
-                              value={p.amount || ""}
+                              type="text"
+                              inputMode="numeric"
+                              value={formatNumberInput(p.amount)}
                               onChange={(e) =>
                                 updateIncrease(i, {
                                   amount: Math.max(
                                     0,
-                                    Number(e.target.value) || 0
+                                    parseNumberInput(e.target.value)
                                   ),
                                 })
                               }
