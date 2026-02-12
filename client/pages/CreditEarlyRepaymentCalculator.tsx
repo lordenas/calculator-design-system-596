@@ -473,7 +473,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
 
             <div className="grid grid-cols-1 gap-6 md:gap-8">
               <div>
-                <div className="bg-white border border-border rounded-xl p-3 md:p-4 space-y-3">
+                <div className="bg-card border border-border rounded-xl p-3 md:p-4 space-y-3">
                   <div>
                     <h2 className="text-base font-bold text-foreground mb-2">
                       {t("calculator.inputTitle")}
@@ -490,7 +490,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             setPrincipal(Number(event.target.value))
                           }
                           data-testid="cer-loan-amount"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                         />
                       </div>
                       <div>
@@ -505,7 +505,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             setAnnualRate(Number(event.target.value))
                           }
                           data-testid="cer-annual-rate"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                         />
                       </div>
                       <div>
@@ -519,7 +519,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             setTerm(Number(event.target.value))
                           }
                           data-testid="cer-term"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                         />
                       </div>
                       <div>
@@ -534,7 +534,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             )
                           }
                           data-testid="cer-term-unit"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                         >
                           <option value="years">{t("calculator.years")}</option>
                           <option value="months">
@@ -551,18 +551,18 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           value={issueDate}
                           onChange={(event) => setIssueDate(event.target.value)}
                           data-testid="cer-issue-date"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                         />
                       </div>
                     </div>
-                    <button
+                    <Button
                       type="button"
                       onClick={handleCalculate}
                       data-testid="cer-calculate"
-                      className="w-full mt-3 bg-accent hover:bg-accent/90 text-accent-foreground font-medium py-2 text-sm rounded-md transition-colors"
+                      className="w-full mt-3"
                     >
                       {t("calculator.calculate")}
-                    </button>
+                    </Button>
                   </div>
 
                   <div>
@@ -585,7 +585,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                       {rateChanges.map((change, index) => (
                         <div
                           key={change.id}
-                          className="grid grid-cols-[1fr_72px_100px_28px] gap-1.5 items-center"
+                          className="flex flex-wrap gap-2 items-center min-w-0"
                         >
                           <input
                             type="date"
@@ -598,7 +598,8 @@ export default function CreditEarlyRepaymentCalculatorPage({
                               )
                             }
                             data-testid={`cer-rate-date-${index}`}
-                            className="px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                            aria-label={t("calculator.creditEarly.fields.date")}
+                            className="w-full min-w-0 sm:w-[140px] px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                           />
                           <input
                             type="number"
@@ -612,7 +613,8 @@ export default function CreditEarlyRepaymentCalculatorPage({
                               )
                             }
                             data-testid={`cer-rate-value-${index}`}
-                            className="px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                            aria-label={t("calculator.creditEarly.fields.rate")}
+                            className="w-full min-w-0 sm:w-[72px] px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                           />
                           <select
                             value={change.recalcMode}
@@ -624,7 +626,8 @@ export default function CreditEarlyRepaymentCalculatorPage({
                               )
                             }
                             data-testid={`cer-rate-recalc-${index}`}
-                            className="px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                            aria-label={t("calculator.creditEarly.recalc.label", { defaultValue: "Recalc mode" })}
+                            className="w-full min-w-0 sm:w-[100px] px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                           >
                             <option value="payment">
                               {t("calculator.creditEarly.recalc.payment")}
@@ -633,16 +636,18 @@ export default function CreditEarlyRepaymentCalculatorPage({
                               {t("calculator.creditEarly.recalc.term")}
                             </option>
                           </select>
-                          <button
+<Button
                             type="button"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => removeRateChange(change.id)}
-                            className="p-1 text-muted-foreground hover:text-destructive"
+                            className="shrink-0 h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
                             aria-label={t(
                               "calculator.creditEarly.fields.remove",
                             )}
                           >
                             <Trash2 size={16} />
-                          </button>
+                          </Button>
                         </div>
                       ))}
                       {rateChanges.length === 0 && (
@@ -667,11 +672,12 @@ export default function CreditEarlyRepaymentCalculatorPage({
                               onClick={() => setPaymentType(type)}
                               aria-pressed={paymentType === type}
                               data-testid={`cer-payment-type-${type}`}
-                              className={`flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all ${
+                              className={cn(
+                                "flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                                 paymentType === type
                                   ? "bg-accent text-accent-foreground"
-                                  : "border border-input-border text-foreground hover:border-accent"
-                              }`}
+                                  : "border border-input-border text-foreground hover:border-accent hover:bg-accent/10",
+                              )}
                             >
                               {t(`calculator.paymentType.${type}`)}
                             </button>
@@ -689,7 +695,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           setPaymentDay(event.target.value as PaymentDayOption)
                         }
                         data-testid="cer-payment-day"
-                        className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                        className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                       >
                         {paymentDayOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -709,6 +715,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           setFirstPaymentInterestOnly(event.target.checked)
                         }
                         data-testid="cer-first-payment-interest-only"
+                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       />
                       {t(
                         "calculator.creditEarly.fields.firstPaymentInterestOnly",
@@ -722,6 +729,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           setSkipFirstMonth(event.target.checked)
                         }
                         data-testid="cer-skip-first-month"
+                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       />
                       {t("calculator.creditEarly.fields.skipFirstMonth")}
                     </label>
@@ -733,6 +741,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           setIncreasePaymentToInterest(event.target.checked)
                         }
                         data-testid="cer-increase-to-interest"
+                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       />
                       {t("calculator.creditEarly.fields.increaseToInterest")}
                     </label>
@@ -744,6 +753,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           setRoundPayment(event.target.checked)
                         }
                         data-testid="cer-round-payment"
+                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       />
                       {t("calculator.creditEarly.fields.roundPayment")}
                     </label>
@@ -755,6 +765,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           setShiftWeekend(event.target.checked)
                         }
                         data-testid="cer-shift-weekend"
+                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       />
                       {t("calculator.creditEarly.fields.shiftWeekend")}
                     </label>
@@ -777,7 +788,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           onChange={(event) =>
                             setPaymentDayChangeDate(event.target.value)
                           }
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                         />
                         <label className="flex items-start gap-2 text-xs text-foreground">
                           <input
@@ -786,6 +797,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             onChange={(event) =>
                               setPaymentDayChargeInterest(event.target.checked)
                             }
+                            className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                           {t(
                             "calculator.creditEarly.fields.paymentDayChangeInterest",
@@ -854,7 +866,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                         }))
                                       }
                                       data-testid="cer-one-time-date"
-                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                                     />
                                   </div>
                                   <div>
@@ -873,7 +885,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                         }))
                                       }
                                       data-testid="cer-one-time-amount"
-                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                                     />
                                   </div>
                                 </div>
@@ -892,7 +904,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                       }))
                                     }
                                     data-testid="cer-one-time-recalc"
-                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                                   >
                                     <option value="term">
                                       {t("calculator.creditEarly.recalc.term")}
@@ -969,7 +981,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                       }))
                                     }
                                     data-testid="cer-regular-period"
-                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                                   >
                                     {regularPeriodOptions.map((option) => (
                                       <option
@@ -1014,7 +1026,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                         }))
                                       }
                                       data-testid="cer-regular-start"
-                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                                     />
                                   </div>
                                   <div>
@@ -1033,7 +1045,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                         }))
                                       }
                                       data-testid="cer-regular-end"
-                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                                      className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                                     />
                                   </div>
                                 </div>
@@ -1051,7 +1063,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                       }))
                                     }
                                     data-testid="cer-regular-amount"
-                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                                   />
                                 </div>
                                 <div>
@@ -1068,7 +1080,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                       }))
                                     }
                                     data-testid="cer-regular-recalc"
-                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                                    className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                                   >
                                     <option value="term">
                                       {t("calculator.creditEarly.recalc.term")}
@@ -1149,13 +1161,16 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             {repayment.date} •{" "}
                             {formatCurrency(repayment.amount)}
                           </span>
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => removeOneTimeRepayment(repayment.id)}
-                            className="text-muted-foreground hover:text-destructive"
+                            className="shrink-0 h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                            aria-label={t("calculator.creditEarly.fields.remove")}
                           >
                             <Trash2 size={14} />
-                          </button>
+                          </Button>
                         </div>
                       ))}
                       {regularRepayments.map((repayment) => (
@@ -1168,13 +1183,16 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             {repayment.startDate} •{" "}
                             {formatCurrency(repayment.amount)}
                           </span>
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => removeRegularRepayment(repayment.id)}
-                            className="text-muted-foreground hover:text-destructive"
+                            className="shrink-0 h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                            aria-label={t("calculator.creditEarly.fields.remove")}
                           >
                             <Trash2 size={14} />
-                          </button>
+                          </Button>
                         </div>
                       ))}
                     </div>
@@ -1211,7 +1229,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             )
                           }
                           data-testid="cer-overall-payment-amount"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                         />
                       )}
                     </div>
@@ -1249,7 +1267,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                 setLoanHolidayStartDate(event.target.value)
                               }
                               data-testid="cer-holiday-start"
-                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                             />
                           </div>
                           <div className="flex flex-col gap-1">
@@ -1267,7 +1285,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                 )
                               }
                               data-testid="cer-holiday-duration"
-                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
                             />
                           </div>
                           <div className="flex flex-col gap-1">
@@ -1284,7 +1302,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                 )
                               }
                               data-testid="cer-holiday-payment"
-                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
                             >
                               <option value="none">
                                 {t(
@@ -1334,26 +1352,32 @@ export default function CreditEarlyRepaymentCalculatorPage({
                   </div>
                 )}
                 <div ref={resultsCardRef} className="print-area-full space-y-6 md:space-y-8">
-                <div className="bg-white border border-border rounded-xl p-4 md:p-6">
+                <div className="bg-card border border-border rounded-xl p-4 md:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <h2 className="text-base font-bold text-foreground">
                       {t("calculator.results")}
                     </h2>
                     <div className="hide-in-pdf-capture flex flex-wrap gap-2">
-                      <button
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={handlePrintFull}
-                        className="px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                        disabled={isCapturingPdf}
+                        className="text-xs"
                       >
                         {t("calculator.refinancing.printFull")}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={handleDownloadPdfFull}
-                        className="px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                        disabled={isCapturingPdf}
+                        className="text-xs"
                       >
                         {t("calculator.refinancing.downloadPdfFull")}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                   <CalculatorStats
@@ -1370,13 +1394,13 @@ export default function CreditEarlyRepaymentCalculatorPage({
                   />
                   {result.totalEarlyRepayments > 0 && (
                     <div className="mt-4 space-y-3">
-                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                      <div className="bg-success/10 border border-success/20 rounded-lg p-4">
                         <p className="text-xs text-muted-foreground mb-1">
                           {t(
                             "calculator.creditEarly.summary.totalEarlyRepayments",
                           )}
                         </p>
-                        <p className="font-bold text-lg md:text-xl text-green-700">
+                        <p className="font-bold text-lg md:text-xl text-success">
                           <span data-testid="cer-results-total-early">
                             {formatCurrency(result.totalEarlyRepayments)}
                           </span>
@@ -1434,7 +1458,7 @@ export default function CreditEarlyRepaymentCalculatorPage({
                   )}
                 </div>
 
-                <div className="bg-white border border-border rounded-xl p-4 md:p-6">
+                <div className="bg-card border border-border rounded-xl p-4 md:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <h3 className="font-semibold text-sm text-foreground">
                       {t("calculator.paymentBreakdown")}
@@ -1442,53 +1466,65 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     {scheduleExportRows.length > 0 && !isCapturingPdf && (
                       <div className="flex flex-wrap items-center gap-2">
                         <div className="flex rounded-md border border-border overflow-hidden">
-                          <button
+                          <Button
                             type="button"
+                            variant={schedulePeriod === "year" ? "default" : "ghost"}
+                            size="sm"
                             onClick={() => setSchedulePeriod("year")}
                             className={cn(
-                              "px-3 py-1.5 text-xs font-medium transition-colors",
+                              "rounded-none text-xs font-medium",
                               schedulePeriod === "year"
-                                ? "bg-accent text-accent-foreground"
+                                ? "bg-accent text-accent-foreground hover:bg-accent/90"
                                 : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50",
                             )}
                           >
                             {t("calculator.refinancing.byYear")}
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
+                            variant={schedulePeriod === "month" ? "default" : "ghost"}
+                            size="sm"
                             onClick={() => setSchedulePeriod("month")}
                             className={cn(
-                              "px-3 py-1.5 text-xs font-medium transition-colors",
+                              "rounded-none text-xs font-medium",
                               schedulePeriod === "month"
-                                ? "bg-accent text-accent-foreground"
+                                ? "bg-accent text-accent-foreground hover:bg-accent/90"
                                 : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50",
                             )}
                           >
                             {t("calculator.refinancing.byMonth")}
-                          </button>
+                          </Button>
                         </div>
                         <div className="flex gap-1.5">
-                          <button
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={handleExportExcel}
-                            className="px-2.5 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                            className="text-xs"
                           >
                             {t("calculator.refinancing.exportExcel")}
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={handleExportPdfTable}
-                            className="px-2.5 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                            disabled={isCapturingPdf}
+                            className="text-xs"
                           >
                             {t("calculator.refinancing.exportPdfTable")}
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={handlePrintTable}
-                            className="px-2.5 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                            disabled={isCapturingPdf}
+                            className="text-xs"
                           >
                             {t("calculator.refinancing.printTable")}
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     )}
