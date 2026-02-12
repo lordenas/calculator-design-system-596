@@ -21,7 +21,7 @@ import {
   InflationCumulativeChart,
   InflationProgressiveChart,
 } from "@/components/CalculatorCharts";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 import * as XLSX from "xlsx";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
@@ -418,14 +418,11 @@ export default function InflationCalculatorPage({
                           {t("calculator.inflation.amount")}
                         </label>
                         <input
-                          type="number"
-                          min={0}
-                          step={1}
-                          value={priceChangeAmount}
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumberInput(priceChangeAmount)}
                           onChange={(e) =>
-                            setPriceChangeAmount(
-                              Math.max(0, Number(e.target.value) || 0),
-                            )
+                            setPriceChangeAmount(Math.max(0, parseNumberInput(e.target.value)))
                           }
                           className={inputClass}
                         />
@@ -448,14 +445,11 @@ export default function InflationCalculatorPage({
                           {t("calculator.inflation.amount")}
                         </label>
                         <input
-                          type="number"
-                          min={0}
-                          step={1}
-                          value={savingsDepreciationAmount}
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumberInput(savingsDepreciationAmount)}
                           onChange={(e) =>
-                            setSavingsDepreciationAmount(
-                              Math.max(0, Number(e.target.value) || 0),
-                            )
+                            setSavingsDepreciationAmount(Math.max(0, parseNumberInput(e.target.value)))
                           }
                           className={inputClass}
                         />

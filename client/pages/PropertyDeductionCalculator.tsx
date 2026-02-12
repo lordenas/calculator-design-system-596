@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { calculatorMetadata } from "@shared/calculator-data";
 import type { PreviousUsePeriod } from "@shared/property-deduction";
+import { formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { calcPropertyDeduction } from "@/lib/property-deduction";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import * as XLSX from "xlsx";
@@ -222,14 +223,11 @@ export default function PropertyDeductionCalculatorPage({
                       </label>
                       <input
                         id="pd-price"
-                        type="number"
-                        min={0}
-                        step={100000}
-                        value={propertyPrice || ""}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(propertyPrice ?? 0)}
                         onChange={(e) =>
-                          setPropertyPrice(
-                            Math.max(0, Number(e.target.value) || 0),
-                          )
+                          setPropertyPrice(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                       />
@@ -312,14 +310,11 @@ export default function PropertyDeductionCalculatorPage({
                             </label>
                             <input
                               id="pd-returned"
-                              type="number"
-                              min={0}
-                              step={1000}
-                              value={returnedAmount || ""}
+                              type="text"
+                              inputMode="numeric"
+                              value={formatNumberInput(returnedAmount ?? 0)}
                               onChange={(e) =>
-                                setReturnedAmount(
-                                  Math.max(0, Number(e.target.value) || 0),
-                                )
+                                setReturnedAmount(Math.max(0, parseNumberInput(e.target.value)))
                               }
                               className={inputClass}
                             />
@@ -345,15 +340,14 @@ export default function PropertyDeductionCalculatorPage({
                               {row.year}
                             </div>
                             <input
-                              type="number"
-                              min={0}
-                              step={10000}
+                              type="text"
+                              inputMode="numeric"
                               placeholder="руб."
-                              value={row.income || ""}
+                              value={formatNumberInput(row.income ?? 0)}
                               onChange={(e) =>
                                 updateIncomeRow(
                                   index,
-                                  Math.max(0, Number(e.target.value) || 0),
+                                  Math.max(0, parseNumberInput(e.target.value)),
                                 )
                               }
                               className={inputClass + " flex-1 min-w-0 text-sm"}

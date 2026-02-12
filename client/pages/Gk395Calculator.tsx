@@ -25,7 +25,7 @@ import type {
   Gk395Input,
 } from "@shared/gk395";
 import { calcGk395 } from "@shared/gk395";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import { format, subDays } from "date-fns";
 import * as XLSX from "xlsx";
@@ -47,18 +47,6 @@ function formatRubles(value: number): string {
       maximumFractionDigits: 2,
     }).format(value) + " ₽"
   );
-}
-
-/** Форматирование числа для отображения в инпуте (пробелы между разрядами). */
-function formatNumberInput(value: number): string {
-  if (value === 0) return "";
-  return new Intl.NumberFormat("ru-RU", { useGrouping: true }).format(value);
-}
-
-/** Парсинг строки инпута в число (игнорируем пробелы и нецифры). */
-function parseNumberInput(s: string): number {
-  const digits = s.replace(/\D/g, "");
-  return digits === "" ? 0 : parseInt(digits, 10) || 0;
 }
 
 const emptyExcluded: ExcludedPeriod = { from: "", to: "" };

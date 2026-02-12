@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ChevronLeft, Download, Printer } from "lucide-react";
 import { Header } from "@/components/Header";
+import { formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import { Footer } from "@/components/Footer";
 import { calculatorMetadata } from "@shared/calculator-data";
@@ -248,12 +249,11 @@ export default function PropertySaleTaxCalculatorPage({
                       </label>
                       <input
                         id="pst-sale-price"
-                        type="number"
-                        min={0}
-                        step={100000}
-                        value={salePrice || ""}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(salePrice ?? 0)}
                         onChange={(e) =>
-                          setSalePrice(Math.max(0, Number(e.target.value) || 0))
+                          setSalePrice(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                       />
@@ -268,14 +268,11 @@ export default function PropertySaleTaxCalculatorPage({
                       </label>
                       <input
                         id="pst-cadastral"
-                        type="number"
-                        min={0}
-                        step={100000}
-                        value={cadastralValue || ""}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(cadastralValue ?? 0)}
                         onChange={(e) =>
-                          setCadastralValue(
-                            Math.max(0, Number(e.target.value) || 0),
-                          )
+                          setCadastralValue(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                       />
@@ -341,14 +338,11 @@ export default function PropertySaleTaxCalculatorPage({
                         </label>
                         <input
                           id="pst-expenses"
-                          type="number"
-                          min={0}
-                          step={100000}
-                          value={purchaseExpenses || ""}
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumberInput(purchaseExpenses ?? 0)}
                           onChange={(e) =>
-                            setPurchaseExpenses(
-                              Math.max(0, Number(e.target.value) || 0),
-                            )
+                            setPurchaseExpenses(Math.max(0, parseNumberInput(e.target.value)))
                           }
                           className={inputClass}
                         />

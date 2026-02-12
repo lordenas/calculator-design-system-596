@@ -16,6 +16,7 @@ import {
   getVatCountry,
   US_SALES_TAX_DEFAULT_PERCENT,
 } from "@shared/vat";
+import { formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { addVat, excludeVat } from "@/lib/vat";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import * as XLSX from "xlsx";
@@ -214,12 +215,11 @@ export default function VatCalculatorPage({
                       </label>
                       <input
                         id="vat-amount"
-                        type="number"
-                        min={0}
-                        step={1}
-                        value={amount}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(amount)}
                         onChange={(e) =>
-                          setAmount(Math.max(0, Number(e.target.value) || 0))
+                          setAmount(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                         aria-describedby="vat-amount-desc"

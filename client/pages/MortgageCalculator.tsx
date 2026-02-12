@@ -49,7 +49,7 @@ import {
   type TableExportColumns,
   type TableTotals,
 } from "../lib/refinancing-export";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
 import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 
@@ -357,10 +357,11 @@ export default function MortgageCalculatorPage({
                       </label>
                       <input
                         id={propertyPriceId}
-                        type="number"
-                        value={propertyPrice}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(propertyPrice)}
                         onChange={(e) =>
-                          setPropertyPrice(Number(e.target.value))
+                          setPropertyPrice(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       />
@@ -383,11 +384,12 @@ export default function MortgageCalculatorPage({
                       <div className="flex gap-2">
                         <input
                           id={downPaymentId}
-                          type="number"
-                          value={downPayment}
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumberInput(downPayment)}
                           aria-describedby={downPaymentPercentId}
                           onChange={(e) =>
-                            setDownPayment(Number(e.target.value))
+                            setDownPayment(Math.max(0, parseNumberInput(e.target.value)))
                           }
                           className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         />

@@ -11,6 +11,7 @@ import {
   getDefaultRateForIncomeType,
   type IncomeType,
 } from "@shared/ndfl";
+import { formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { calcNdfl, type NdflResult } from "@/lib/ndfl";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import * as XLSX from "xlsx";
@@ -222,14 +223,11 @@ export default function NdflCalculatorPage({
                       </label>
                       <input
                         id="ndfl-income-amount"
-                        type="number"
-                        min={0}
-                        step={1000}
-                        value={incomeAmount}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(incomeAmount)}
                         onChange={(e) =>
-                          setIncomeAmount(
-                            Math.max(0, Number(e.target.value) || 0)
-                          )
+                          setIncomeAmount(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                         aria-label="Сумма дохода в рублях"
@@ -273,12 +271,11 @@ export default function NdflCalculatorPage({
                       </label>
                       <input
                         id="ndfl-deduction"
-                        type="number"
-                        min={0}
-                        step={1000}
-                        value={deduction}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(deduction)}
                         onChange={(e) =>
-                          setDeduction(Math.max(0, Number(e.target.value) || 0))
+                          setDeduction(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                       />

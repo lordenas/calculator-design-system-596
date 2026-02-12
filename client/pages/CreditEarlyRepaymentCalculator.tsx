@@ -79,7 +79,7 @@ import {
   type TableExportColumns,
   type TableTotals,
 } from "../lib/refinancing-export";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 
 type CreditEarlyRepaymentCalculatorProps = {
   calculatorId?: string;
@@ -662,10 +662,11 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             {t("calculator.creditEarly.fields.loanAmount")}
                           </label>
                           <input
-                            type="number"
-                            value={principal}
+                            type="text"
+                            inputMode="numeric"
+                            value={formatNumberInput(principal)}
                             onChange={(event) =>
-                              setPrincipal(Number(event.target.value))
+                              setPrincipal(Math.max(0, parseNumberInput(event.target.value)))
                             }
                             data-testid="cer-loan-amount"
                             className="w-full h-11 px-3 py-2 text-base border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -1208,12 +1209,13 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                       )}
                                     </label>
                                     <input
-                                      type="number"
-                                      value={oneTimeDraft.amount}
+                                      type="text"
+                                      inputMode="numeric"
+                                      value={formatNumberInput(oneTimeDraft.amount)}
                                       onChange={(event) =>
                                         setOneTimeDraft((prev) => ({
                                           ...prev,
-                                          amount: Number(event.target.value),
+                                          amount: Math.max(0, parseNumberInput(event.target.value)),
                                         }))
                                       }
                                       data-testid="cer-one-time-amount"
@@ -1392,12 +1394,13 @@ export default function CreditEarlyRepaymentCalculatorPage({
                                     {t("calculator.creditEarly.fields.amount")}
                                   </label>
                                   <input
-                                    type="number"
-                                    value={regularDraft.amount}
+                                    type="text"
+                                    inputMode="numeric"
+                                    value={formatNumberInput(regularDraft.amount)}
                                     onChange={(event) =>
                                       setRegularDraft((prev) => ({
                                         ...prev,
-                                        amount: Number(event.target.value),
+                                        amount: Math.max(0, parseNumberInput(event.target.value)),
                                       }))
                                     }
                                     data-testid="cer-regular-amount"
@@ -1588,11 +1591,12 @@ export default function CreditEarlyRepaymentCalculatorPage({
                         </Tooltip>
                         {overallMonthlyPaymentEnabled && (
                           <input
-                            type="number"
-                            value={overallMonthlyPaymentAmount}
+                            type="text"
+                            inputMode="numeric"
+                            value={formatNumberInput(overallMonthlyPaymentAmount)}
                             onChange={(event) =>
                               setOverallMonthlyPaymentAmount(
-                                Number(event.target.value),
+                                Math.max(0, parseNumberInput(event.target.value)),
                               )
                             }
                             data-testid="cer-overall-payment-amount"

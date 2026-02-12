@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { calculatorMetadata } from "@shared/calculator-data";
 import type { KeyRateEntry, PeniCalculationType, TaxPayerType } from "@shared/peni";
+import { formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { calcPeni } from "@/lib/peni";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import { format, subDays } from "date-fns";
@@ -248,12 +249,11 @@ export default function PeniCalculatorPage({
                       </label>
                       <input
                         id="peni-amount"
-                        type="number"
-                        min={0}
-                        step={100}
-                        value={amount}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(amount)}
                         onChange={(e) =>
-                          setAmount(Math.max(0, Number(e.target.value) || 0))
+                          setAmount(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         className={inputClass}
                       />

@@ -40,7 +40,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PrincipalInterestChart } from "@/components/CalculatorCharts";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 
 type LoanInterestCalculatorProps = {
   calculatorId?: string;
@@ -285,12 +285,11 @@ export default function LoanInterestCalculatorPage({
                       </Label>
                       <Input
                         id="li-principal"
-                        type="number"
-                        min={0}
-                        step={10000}
-                        value={principal || ""}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(principal)}
                         onChange={(e) =>
-                          setPrincipal(Math.max(0, Number(e.target.value) || 0))
+                          setPrincipal(Math.max(0, parseNumberInput(e.target.value)))
                         }
                         onBlur={() =>
                           setTouched((t) => ({ ...t, principal: true }))
@@ -655,14 +654,14 @@ className={cn(
                                   )}
                                 />
                                 <Input
-                                  type="number"
-                                  min={0}
-                                  value={p.amount || ""}
+                                  type="text"
+                                  inputMode="numeric"
+                                  value={formatNumberInput(p.amount)}
                                   onChange={(e) =>
                                     updatePayout(i, {
                                       amount: Math.max(
                                         0,
-                                        Number(e.target.value) || 0,
+                                        parseNumberInput(e.target.value),
                                       ),
                                     })
                                   }
@@ -750,14 +749,14 @@ className={cn(
                                 )}
                               />
                               <Input
-                                type="number"
-                                min={0}
-                                value={a.amount || ""}
+                                type="text"
+                                inputMode="numeric"
+                                value={formatNumberInput(a.amount)}
                                 onChange={(e) =>
                                   updateDebtIncrease(i, {
                                     amount: Math.max(
                                       0,
-                                      Number(e.target.value) || 0,
+                                      parseNumberInput(e.target.value),
                                     ),
                                   })
                                 }

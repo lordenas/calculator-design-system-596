@@ -19,7 +19,7 @@ import {
   PrincipalInterestChart,
   InterestBreakdownChart,
 } from "../components/CalculatorCharts";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 import {
   exportTableToExcel,
   exportTableToPdf,
@@ -329,11 +329,11 @@ export default function RefinancingCalculatorPage({
                           {t("calculator.refinancing.remainingDebt")}
                         </label>
                         <input
-                          type="number"
-                          min={0}
-                          value={remainingDebt}
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumberInput(remainingDebt)}
                           onChange={(e) =>
-                            setRemainingDebt(Number(e.target.value) || 0)
+                            setRemainingDebt(Math.max(0, parseNumberInput(e.target.value)))
                           }
                           data-testid="ref-remaining-debt"
                           className={inputClass}
@@ -413,11 +413,11 @@ export default function RefinancingCalculatorPage({
                             {t("calculator.refinancing.newAmount")}
                           </label>
                           <input
-                            type="number"
-                            min={0}
-                            value={newAmount}
+                            type="text"
+                            inputMode="numeric"
+                            value={formatNumberInput(newAmount)}
                             onChange={(e) =>
-                              setNewAmount(Number(e.target.value) || 0)
+                              setNewAmount(Math.max(0, parseNumberInput(e.target.value)))
                             }
                             data-testid="ref-new-amount"
                             className={inputClass}

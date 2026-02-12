@@ -15,7 +15,7 @@ import {
   type OverduePeriodUnit,
 } from "../lib/microloan";
 import { BalanceChart } from "../components/CalculatorCharts";
-import { cn } from "@/lib/utils";
+import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
 import * as XLSX from "xlsx";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
@@ -251,10 +251,10 @@ export default function MicroloanCalculatorPage({
                         {t("calculator.microloan.amount")}
                       </label>
                       <input
-                        type="number"
-                        min={0}
-                        value={amount}
-                        onChange={(e) => setAmount(Number(e.target.value) || 0)}
+                        type="text"
+                        inputMode="numeric"
+                        value={formatNumberInput(amount)}
+                        onChange={(e) => setAmount(Math.max(0, parseNumberInput(e.target.value)))}
                         className={inputClass}
                       />
                     </div>
@@ -395,13 +395,11 @@ export default function MicroloanCalculatorPage({
                             {t("calculator.microloan.penaltyAmount")}
                           </label>
                           <input
-                            type="number"
-                            min={0}
-                            value={penaltyAmount}
+                            type="text"
+                            inputMode="numeric"
+                            value={formatNumberInput(penaltyAmount)}
                             onChange={(e) =>
-                              setPenaltyAmount(
-                                Math.max(0, Number(e.target.value) || 0),
-                              )
+                              setPenaltyAmount(Math.max(0, parseNumberInput(e.target.value)))
                             }
                             className={inputClass}
                           />
