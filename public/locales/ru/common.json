@@ -152,6 +152,8 @@
       "differentiatedDesc": "Платежи больше в начале и уменьшаются со временем"
     },
     "calculate": "Рассчитать",
+    "showResult": "Показать результат",
+    "recalculating": "Пересчёт…",
     "tip": "💡 Совет: измените значения, чтобы увидеть результат.",
     "results": "Результаты",
     "download": "Скачать",
@@ -235,6 +237,29 @@
         "principal": "Тело долга",
         "extraPayment": "Досрочное погашение"
       },
+      "microHints": {
+        "loanAmount": "Можно досрочно погашать",
+        "term": "Влияет на переплату",
+        "rate": "Банк может изменить ставку"
+      },
+      "preview": {
+        "monthlyPayment": "Ежемесячный платёж",
+        "overpayment": "Общая переплата"
+      },
+      "mainParamsLabel": "Основные параметры",
+      "rateChangeExplainer": "Если ставка меняется в течение срока (например, после льготного периода), добавьте изменение здесь.",
+      "rateChangeFrom": "С {{date}}",
+      "rateChangeRate": "Ставка: {{rate}}%",
+      "paymentTypeBlock": "Тип платежа",
+      "additionalBlock": "Дополнительно",
+      "earlyBlockActive": "Активно",
+      "resultWithoutEarly": "Без досрочного",
+      "resultWithEarly": "С досрочным",
+      "youSave": "Вы экономите",
+      "termLessBy": "Срок меньше на",
+      "monthsShort": "мес.",
+      "loanClosesSooner": "Кредит закроется на {{count}} мес. раньше",
+      "disclaimerCalculation": "Расчёт носит информационный характер и не является офертой.",
       "recalc": {
         "payment": "Платеж",
         "term": "Срок"
@@ -251,6 +276,13 @@
         "3M": "Раз в квартал",
         "6M": "Раз в полгода",
         "1Y": "Раз в год"
+      },
+      "kpi": {
+        "overpaymentWithoutEarly": "Переплата без досрочного",
+        "totalPayment": "Общая сумма выплат",
+        "savings": "Экономия",
+        "termReductionMonths": "Сокращение срока",
+        "termMonths": "Срок (мес)"
       },
       "summary": {
         "totalEarlyRepayments": "Сумма досрочных погашений",

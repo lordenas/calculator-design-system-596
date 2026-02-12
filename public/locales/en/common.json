@@ -152,6 +152,8 @@
       "differentiatedDesc": "Higher payments at start, decreasing over time. More interest savings."
     },
     "calculate": "Calculate",
+    "showResult": "Show result",
+    "recalculating": "Recalculating…",
     "tip": "💡 Tip: Adjust the values above to see real-time results.",
     "results": "Results",
     "download": "Download",
@@ -235,6 +237,29 @@
         "principal": "Principal",
         "extraPayment": "Extra payment"
       },
+      "microHints": {
+        "loanAmount": "You can repay early",
+        "term": "Affects total overpayment",
+        "rate": "Bank may change the rate"
+      },
+      "preview": {
+        "monthlyPayment": "Monthly payment",
+        "overpayment": "Total overpayment"
+      },
+      "mainParamsLabel": "Main parameters",
+      "rateChangeExplainer": "If the rate changes during the term (e.g. after a teaser period), add the change here.",
+      "rateChangeFrom": "From {{date}}",
+      "rateChangeRate": "Rate: {{rate}}%",
+      "paymentTypeBlock": "Payment type",
+      "additionalBlock": "Additional options",
+      "earlyBlockActive": "Active",
+      "resultWithoutEarly": "Without early",
+      "resultWithEarly": "With early",
+      "youSave": "You save",
+      "termLessBy": "Term shorter by",
+      "monthsShort": "mo.",
+      "loanClosesSooner": "Loan closes {{count}} months earlier",
+      "disclaimerCalculation": "This calculation is for information only and is not an offer.",
       "recalc": {
         "payment": "Payment",
         "term": "Term"
@@ -251,6 +276,13 @@
         "3M": "Quarterly",
         "6M": "Every 6 months",
         "1Y": "Yearly"
+      },
+      "kpi": {
+        "overpaymentWithoutEarly": "Overpayment without early repayment",
+        "totalPayment": "Total payment",
+        "savings": "Savings",
+        "termReductionMonths": "Term reduction",
+        "termMonths": "Term (months)"
       },
       "summary": {
         "totalEarlyRepayments": "Total early repayments",

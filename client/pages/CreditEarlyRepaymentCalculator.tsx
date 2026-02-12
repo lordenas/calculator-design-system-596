@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -10,6 +10,13 @@ import {
   Plus,
   Trash2,
   CalendarDays,
+  Wallet,
+  Percent,
+  Calendar,
+  TrendingUp,
+  FileText,
+  Clock,
+  Target,
 } from "lucide-react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
@@ -20,6 +27,12 @@ import {
   PrincipalInterestChart,
   CalculatorStats,
 } from "../components/CalculatorCharts";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import {
   Dialog,
@@ -52,7 +65,10 @@ import {
   type RecalcMode,
 } from "../lib/credit-early-repayment";
 import { calculatorMetadata } from "@shared/calculator-data";
-import type { RefinancingScheduleRow, SchedulePeriod } from "../lib/refinancing";
+import type {
+  RefinancingScheduleRow,
+  SchedulePeriod,
+} from "../lib/refinancing";
 import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
 import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
 import {
@@ -207,52 +223,134 @@ export default function CreditEarlyRepaymentCalculatorPage({
       maximumFractionDigits: 1,
     }).format(value);
 
-  const [calcVersion, setCalcVersion] = useState(1);
+  const [recalcTrigger, setRecalcTrigger] = useState(0);
+  const [isRecalculating, setIsRecalculating] = useState(false);
   const [schedulePeriod, setSchedulePeriod] = useState<SchedulePeriod>("year");
   const [isCapturingPdf, setIsCapturingPdf] = useState(false);
   const resultsCardRef = useRef<HTMLDivElement>(null);
 
-  const handleCalculate = useCallback(() => {
-    setCalcVersion((v) => v + 1);
-  }, []);
+  const baseInput = useMemo(
+    () => ({
+      principal,
+      term,
+      termUnit,
+      issueDate,
+      annualRate,
+      rateChanges,
+      paymentType,
+      paymentDay,
+      firstPaymentInterestOnly,
+      skipFirstMonth,
+      increasePaymentToInterest,
+      roundPayment,
+      shiftWeekend,
+      paymentDayChange: {
+        enabled: paymentDayChanged,
+        date: paymentDayChangeDate,
+        chargeIntermediateInterest: paymentDayChargeInterest,
+      },
+      overallMonthlyPaymentEnabled,
+      overallMonthlyPaymentAmount,
+      loanHoliday: {
+        enabled: loanHolidayEnabled,
+        startDate: loanHolidayStartDate,
+        durationMonths: loanHolidayDuration,
+        paymentType: loanHolidayPaymentType,
+      },
+    }),
+    [
+      principal,
+      term,
+      termUnit,
+      issueDate,
+      annualRate,
+      rateChanges,
+      paymentType,
+      paymentDay,
+      firstPaymentInterestOnly,
+      skipFirstMonth,
+      increasePaymentToInterest,
+      roundPayment,
+      shiftWeekend,
+      paymentDayChanged,
+      paymentDayChangeDate,
+      paymentDayChargeInterest,
+      overallMonthlyPaymentEnabled,
+      overallMonthlyPaymentAmount,
+      loanHolidayEnabled,
+      loanHolidayStartDate,
+      loanHolidayDuration,
+      loanHolidayPaymentType,
+    ],
+  );
+
+  const isFirstMount = useRef(true);
+  useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    setIsRecalculating(true);
+    const t = setTimeout(() => {
+      setRecalcTrigger((v) => v + 1);
+      setIsRecalculating(false);
+    }, 400);
+    return () => clearTimeout(t);
+  }, [baseInput]);
 
   const result = useMemo(
     () =>
       calculateCreditEarlyRepayment({
-        principal,
-        term,
-        termUnit,
-        issueDate,
-        annualRate,
-        rateChanges,
-        paymentType,
-        paymentDay,
-        firstPaymentInterestOnly,
-        skipFirstMonth,
-        increasePaymentToInterest,
-        roundPayment,
-        shiftWeekend,
-        paymentDayChange: {
-          enabled: paymentDayChanged,
-          date: paymentDayChangeDate,
-          chargeIntermediateInterest: paymentDayChargeInterest,
-        },
+        ...baseInput,
         earlyRepayments: {
           oneTime: oneTimeRepayments,
           regular: regularRepayments,
         },
-        overallMonthlyPaymentEnabled,
-        overallMonthlyPaymentAmount,
-        loanHoliday: {
-          enabled: loanHolidayEnabled,
-          startDate: loanHolidayStartDate,
-          durationMonths: loanHolidayDuration,
-          paymentType: loanHolidayPaymentType,
-        },
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- recompute only on explicit calculate click
-    [calcVersion],
+    [recalcTrigger, baseInput, oneTimeRepayments, regularRepayments],
   );
+
+  const hasEarlyRepayments =
+    oneTimeRepayments.length > 0 || regularRepayments.length > 0;
+
+  const baselineResult = useMemo(
+    () =>
+      hasEarlyRepayments
+        ? calculateCreditEarlyRepayment({
+            ...baseInput,
+            earlyRepayments: { oneTime: [], regular: [] },
+          })
+        : null,
+    [hasEarlyRepayments, baseInput],
+  );
+
+  const scrollToResults = useCallback(() => {
+    setRecalcTrigger((v) => v + 1);
+    setTimeout(
+      () =>
+        resultsCardRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        }),
+      80,
+    );
+  }, []);
+
+  const [showStickySummary, setShowStickySummary] = useState(false);
+  useEffect(() => {
+    const el = resultsCardRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowStickySummary(
+          !entry.isIntersecting && entry.boundingClientRect.top < 0,
+        );
+      },
+      { threshold: 0, rootMargin: "-1px 0px 0px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const paymentDayOptions = [
     { value: "issue", label: t("calculator.creditEarly.paymentDay.issue") },
@@ -353,17 +451,16 @@ export default function CreditEarlyRepaymentCalculatorPage({
         }));
     }
     return [];
-  }, [
-    schedulePeriod,
-    result.yearlyBreakdown,
-    result.schedule,
-  ]);
+  }, [schedulePeriod, result.yearlyBreakdown, result.schedule]);
 
-  const scheduleTableTotals: TableTotals = useMemo(() => ({
-    payment: scheduleExportRows.reduce((s, r) => s + r.payment, 0),
-    principal: scheduleExportRows.reduce((s, r) => s + r.principal, 0),
-    interest: scheduleExportRows.reduce((s, r) => s + r.interest, 0),
-  }), [scheduleExportRows]);
+  const scheduleTableTotals: TableTotals = useMemo(
+    () => ({
+      payment: scheduleExportRows.reduce((s, r) => s + r.payment, 0),
+      principal: scheduleExportRows.reduce((s, r) => s + r.principal, 0),
+      interest: scheduleExportRows.reduce((s, r) => s + r.interest, 0),
+    }),
+    [scheduleExportRows],
+  );
 
   const exportColumns: TableExportColumns = useMemo(
     () => ({
@@ -388,7 +485,13 @@ export default function CreditEarlyRepaymentCalculatorPage({
       (v, d) => formatCurrency(v, d ?? 2),
       "credit-early-repayment-schedule.xlsx",
     );
-  }, [scheduleExportRows, scheduleTableTotals, schedulePeriod, exportColumns, formatCurrency]);
+  }, [
+    scheduleExportRows,
+    scheduleTableTotals,
+    schedulePeriod,
+    exportColumns,
+    formatCurrency,
+  ]);
 
   const handleExportPdfTable = useCallback(async () => {
     if (scheduleExportRows.length === 0) return;
@@ -400,7 +503,13 @@ export default function CreditEarlyRepaymentCalculatorPage({
       (v, d) => formatCurrency(v, d ?? 2),
       "credit-early-repayment-schedule.pdf",
     );
-  }, [scheduleExportRows, scheduleTableTotals, schedulePeriod, exportColumns, formatCurrency]);
+  }, [
+    scheduleExportRows,
+    scheduleTableTotals,
+    schedulePeriod,
+    exportColumns,
+    formatCurrency,
+  ]);
 
   const handlePrintTable = useCallback(() => {
     if (scheduleExportRows.length === 0) return;
@@ -412,7 +521,14 @@ export default function CreditEarlyRepaymentCalculatorPage({
       (v, d) => formatCurrency(v, d ?? 2),
       t("calculator.paymentBreakdown"),
     );
-  }, [scheduleExportRows, scheduleTableTotals, schedulePeriod, exportColumns, formatCurrency, t]);
+  }, [
+    scheduleExportRows,
+    scheduleTableTotals,
+    schedulePeriod,
+    exportColumns,
+    formatCurrency,
+    t,
+  ]);
   const handlePrintFull = useCallback(() => {
     document.body.classList.add("print-refinancing-full");
     window.print();
@@ -435,9 +551,38 @@ export default function CreditEarlyRepaymentCalculatorPage({
     }
   }, []);
 
+  const monthlyPaymentDisplay =
+    result.monthlyPayment > 0
+      ? result.monthlyPayment
+      : (result.schedule[0]?.payment ?? 0);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+
+      {showStickySummary && (
+        <div className="fixed top-14 left-0 right-0 z-20 px-4 py-2 bg-background/95 border-b border-border shadow-sm backdrop-blur-sm text-sm">
+          <div className="container max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-4 md:gap-6 tabular-nums">
+            <span className="font-medium text-foreground">
+              {t("calculator.refinancing.monthlyPayment", {
+                defaultValue: "Платёж",
+              })}
+              : {formatCurrency(monthlyPaymentDisplay, 0)}
+            </span>
+            {hasEarlyRepayments && result.savingsFromEarlyRepayments > 0 && (
+              <span className="font-semibold text-success">
+                {t("calculator.creditEarly.kpi.savings")}:{" "}
+                {formatCurrency(result.savingsFromEarlyRepayments, 0)}
+              </span>
+            )}
+            {hasEarlyRepayments && result.termReductionMonths > 0 && (
+              <span className="font-semibold text-success">
+                −{result.termReductionMonths} {t("calculator.months")}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
 
       {(breadcrumbItems?.length ?? 0) > 0 && (
         <div className="px-4 md:px-6 py-3 border-b border-border">
@@ -472,78 +617,106 @@ export default function CreditEarlyRepaymentCalculatorPage({
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:gap-8">
-              <div>
-                <div className="bg-card border border-border rounded-xl p-3 md:p-4 space-y-3">
-                  <div>
-                    <h2 className="text-base font-bold text-foreground mb-2">
+              <div className="space-y-6">
+                <Card className="rounded-xl border border-border bg-card shadow-sm border-l-2 border-l-accent">
+                  <CardHeader className="pb-3 border-b border-border">
+                    <CardTitle className="text-lg font-semibold text-foreground flex items-center gap-2">
+                      <Wallet className="h-5 w-5 text-accent shrink-0" />
                       {t("calculator.inputTitle")}
-                    </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
-                      <div>
-                        <label className="block text-xs font-medium text-foreground mb-1">
-                          {t("calculator.creditEarly.fields.loanAmount")}
-                        </label>
-                        <input
-                          type="number"
-                          value={principal}
-                          onChange={(event) =>
-                            setPrincipal(Number(event.target.value))
-                          }
-                          data-testid="cer-loan-amount"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                        />
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground font-normal mt-1">
+                      {t("calculator.creditEarly.inputHint", {
+                        defaultValue:
+                          "Укажите сумму кредита, ставку, срок и дату выдачи — расчёт обновится автоматически.",
+                      })}
+                    </p>
+                  </CardHeader>
+                  <CardContent className="pt-4 space-y-5">
+                    <div className="rounded-xl border border-border bg-muted/20 p-4 md:p-5 space-y-4">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        {t("calculator.creditEarly.mainParamsLabel", {
+                          defaultValue: "Основные параметры",
+                        })}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-4">
+                        <div className="space-y-1.5">
+                          <label className="block text-sm font-medium text-foreground flex items-center gap-1.5">
+                            <Wallet className="h-4 w-4 text-accent shrink-0" />
+                            {t("calculator.creditEarly.fields.loanAmount")}
+                          </label>
+                          <input
+                            type="number"
+                            value={principal}
+                            onChange={(event) =>
+                              setPrincipal(Number(event.target.value))
+                            }
+                            data-testid="cer-loan-amount"
+                            className="w-full h-11 px-3 py-2 text-base border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          />
+                          <p className="text-xs text-muted-foreground leading-tight">
+                            {t("calculator.creditEarly.microHints.loanAmount")}
+                          </p>
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="block text-sm font-medium text-foreground flex items-center gap-1.5">
+                            <Calendar className="h-4 w-4 text-accent shrink-0" />
+                            {t("calculator.creditEarly.fields.term")}
+                          </label>
+                          <div className="flex gap-2 min-w-0">
+                            <input
+                              type="number"
+                              value={term}
+                              onChange={(event) =>
+                                setTerm(Number(event.target.value))
+                              }
+                              data-testid="cer-term"
+                              className="flex-1 min-w-0 h-11 px-3 py-2 text-base border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                            />
+                            <select
+                              value={termUnit}
+                              onChange={(event) =>
+                                setTermUnit(
+                                  event.target.value as "years" | "months",
+                                )
+                              }
+                              data-testid="cer-term-unit"
+                              className="w-full min-w-0 sm:w-[100px] h-11 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                            >
+                              <option value="years">
+                                {t("calculator.years")}
+                              </option>
+                              <option value="months">
+                                {t("calculator.months")}
+                              </option>
+                            </select>
+                          </div>
+                          <p className="text-xs text-muted-foreground leading-tight">
+                            {t("calculator.creditEarly.microHints.term")}
+                          </p>
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="block text-sm font-medium text-foreground flex items-center gap-1.5">
+                            <Percent className="h-4 w-4 text-accent shrink-0" />
+                            {t("calculator.creditEarly.fields.rate")}
+                          </label>
+                          <input
+                            type="number"
+                            value={annualRate}
+                            step={0.01}
+                            onChange={(event) =>
+                              setAnnualRate(Number(event.target.value))
+                            }
+                            data-testid="cer-annual-rate"
+                            className="w-full h-11 px-3 py-2 text-base border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          />
+                          <p className="text-xs text-muted-foreground leading-tight">
+                            {t("calculator.creditEarly.microHints.rate")}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <label className="block text-xs font-medium text-foreground mb-1">
-                          {t("calculator.creditEarly.fields.rate")}
-                        </label>
-                        <input
-                          type="number"
-                          value={annualRate}
-                          step={0.01}
-                          onChange={(event) =>
-                            setAnnualRate(Number(event.target.value))
-                          }
-                          data-testid="cer-annual-rate"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-medium text-foreground mb-1">
-                          {t("calculator.creditEarly.fields.term")}
-                        </label>
-                        <input
-                          type="number"
-                          value={term}
-                          onChange={(event) =>
-                            setTerm(Number(event.target.value))
-                          }
-                          data-testid="cer-term"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-medium text-foreground mb-1">
-                          {t("calculator.creditEarly.fields.termUnit")}
-                        </label>
-                        <select
-                          value={termUnit}
-                          onChange={(event) =>
-                            setTermUnit(
-                              event.target.value as "years" | "months",
-                            )
-                          }
-                          data-testid="cer-term-unit"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
-                        >
-                          <option value="years">{t("calculator.years")}</option>
-                          <option value="months">
-                            {t("calculator.months")}
-                          </option>
-                        </select>
-                      </div>
-                      <div className="sm:col-span-2">
-                        <label className="block text-xs font-medium text-foreground mb-1">
+                      <div className="space-y-1.5">
+                        <label className="block text-sm font-medium text-foreground flex items-center gap-1.5">
+                          <Calendar className="h-4 w-4 text-muted-foreground" />
                           {t("calculator.creditEarly.fields.issueDate")}
                         </label>
                         <input
@@ -551,25 +724,77 @@ export default function CreditEarlyRepaymentCalculatorPage({
                           value={issueDate}
                           onChange={(event) => setIssueDate(event.target.value)}
                           data-testid="cer-issue-date"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                          className="w-full max-w-[200px] h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         />
+                        <p className="text-xs text-muted-foreground leading-tight">
+                          {t("calculator.creditEarly.issueDateHint", {
+                            defaultValue: "Дата выдачи кредита.",
+                          })}
+                        </p>
                       </div>
                     </div>
+                    {(result.monthlyPayment > 0 ||
+                      result.totalInterest > 0) && (
+                      <div className="flex flex-wrap gap-4 md:gap-6 py-3 px-4 rounded-lg bg-muted/30 border border-border text-sm">
+                        <div>
+                          <span className="text-muted-foreground">
+                            {t("calculator.creditEarly.preview.monthlyPayment")}
+                            :{" "}
+                          </span>
+                          <span className="font-semibold text-foreground tabular-nums">
+                            {formatCurrency(
+                              result.monthlyPayment > 0
+                                ? result.monthlyPayment
+                                : (result.schedule[0]?.payment ?? 0),
+                              0,
+                            )}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">
+                            {t("calculator.creditEarly.preview.overpayment")}
+                            :{" "}
+                          </span>
+                          <span className="font-semibold text-foreground tabular-nums">
+                            ~
+                            {formatCurrency(
+                              baselineResult?.totalInterest ??
+                                result.totalInterest,
+                              0,
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                     <Button
                       type="button"
-                      onClick={handleCalculate}
+                      onClick={scrollToResults}
                       data-testid="cer-calculate"
-                      className="w-full mt-3"
+                      className="w-full"
                     >
-                      {t("calculator.calculate")}
+                      {t("calculator.showResult", {
+                        defaultValue: t("calculator.calculate"),
+                      })}
                     </Button>
-                  </div>
+                    <p className="text-xs text-muted-foreground text-center mt-3 leading-snug">
+                      {t("calculator.creditEarly.disclaimerCalculation")}
+                    </p>
+                  </CardContent>
+                </Card>
 
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {t("calculator.creditEarly.fields.rateChanges")}
-                      </h3>
+                <Card className="rounded-xl border border-border bg-muted/20 shadow-sm">
+                  <CardHeader className="py-3 border-b border-border">
+                    <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-muted-foreground shrink-0" />
+                      {t("calculator.creditEarly.fields.rateChanges")}
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground font-normal mt-1.5 leading-relaxed">
+                      {t("calculator.creditEarly.rateChangeExplainer")}
+                    </p>
+                  </CardHeader>
+                  <CardContent className="pt-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-sm text-muted-foreground" />
                       <Button
                         type="button"
                         variant="outline"
@@ -581,67 +806,86 @@ export default function CreditEarlyRepaymentCalculatorPage({
                         {t("calculator.creditEarly.fields.addRate")}
                       </Button>
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="space-y-3">
                       {rateChanges.map((change, index) => (
                         <div
                           key={change.id}
-                          className="flex flex-wrap gap-2 items-center min-w-0"
+                          className="flex flex-wrap gap-3 items-end min-w-0 p-4 rounded-xl border border-border bg-background shadow-sm"
                         >
-                          <input
-                            type="date"
-                            value={change.startDate}
-                            onChange={(event) =>
-                              updateRateChange(
-                                change.id,
-                                "startDate",
-                                event.target.value,
-                              )
-                            }
-                            data-testid={`cer-rate-date-${index}`}
-                            aria-label={t("calculator.creditEarly.fields.date")}
-                            className="w-full min-w-0 sm:w-[140px] px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                          />
-                          <input
-                            type="number"
-                            value={change.rate}
-                            step={0.01}
-                            onChange={(event) =>
-                              updateRateChange(
-                                change.id,
-                                "rate",
-                                Number(event.target.value),
-                              )
-                            }
-                            data-testid={`cer-rate-value-${index}`}
-                            aria-label={t("calculator.creditEarly.fields.rate")}
-                            className="w-full min-w-0 sm:w-[72px] px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                          />
-                          <select
-                            value={change.recalcMode}
-                            onChange={(event) =>
-                              updateRateChange(
-                                change.id,
-                                "recalcMode",
-                                event.target.value as RecalcMode,
-                              )
-                            }
-                            data-testid={`cer-rate-recalc-${index}`}
-                            aria-label={t("calculator.creditEarly.recalc.label", { defaultValue: "Recalc mode" })}
-                            className="w-full min-w-0 sm:w-[100px] px-2.5 py-1.5 text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
-                          >
-                            <option value="payment">
-                              {t("calculator.creditEarly.recalc.payment")}
-                            </option>
-                            <option value="term">
-                              {t("calculator.creditEarly.recalc.term")}
-                            </option>
-                          </select>
-<Button
+                          <div className="flex flex-col gap-1 min-w-0 w-full sm:w-auto sm:min-w-[160px]">
+                            <label className="text-xs font-medium text-muted-foreground">
+                              {t("calculator.creditEarly.fields.date")}
+                            </label>
+                            <input
+                              type="date"
+                              value={change.startDate}
+                              onChange={(event) =>
+                                updateRateChange(
+                                  change.id,
+                                  "startDate",
+                                  event.target.value,
+                                )
+                              }
+                              data-testid={`cer-rate-date-${index}`}
+                              aria-label={t(
+                                "calculator.creditEarly.fields.date",
+                              )}
+                              className="h-10 w-full min-w-0 sm:w-[160px] px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1 min-w-0 w-full sm:w-auto sm:min-w-[100px]">
+                            <label className="text-xs font-medium text-muted-foreground">
+                              {t("calculator.creditEarly.fields.rate")}
+                            </label>
+                            <input
+                              type="number"
+                              value={change.rate}
+                              step={0.01}
+                              onChange={(event) =>
+                                updateRateChange(
+                                  change.id,
+                                  "rate",
+                                  Number(event.target.value),
+                                )
+                              }
+                              data-testid={`cer-rate-value-${index}`}
+                              aria-label={t(
+                                "calculator.creditEarly.fields.rate",
+                              )}
+                              className="h-10 w-full min-w-0 sm:w-[100px] px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1 min-w-0 w-full sm:w-auto sm:min-w-[140px]">
+                            <select
+                              value={change.recalcMode}
+                              onChange={(event) =>
+                                updateRateChange(
+                                  change.id,
+                                  "recalcMode",
+                                  event.target.value as RecalcMode,
+                                )
+                              }
+                              data-testid={`cer-rate-recalc-${index}`}
+                              aria-label={t(
+                                "calculator.creditEarly.recalc.label",
+                                { defaultValue: "Recalc mode" },
+                              )}
+                              className="h-10 w-full min-w-0 sm:w-[140px] pl-3 pr-8 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                            >
+                              <option value="payment">
+                                {t("calculator.creditEarly.recalc.payment")}
+                              </option>
+                              <option value="term">
+                                {t("calculator.creditEarly.recalc.term")}
+                              </option>
+                            </select>
+                          </div>
+                          <Button
                             type="button"
                             variant="ghost"
                             size="icon"
                             onClick={() => removeRateChange(change.id)}
-                            className="shrink-0 h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                            className="shrink-0 h-10 w-10 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
                             aria-label={t(
                               "calculator.creditEarly.fields.remove",
                             )}
@@ -656,162 +900,221 @@ export default function CreditEarlyRepaymentCalculatorPage({
                         </p>
                       )}
                     </div>
-                  </div>
+                  </CardContent>
+                </Card>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
+                <Card className="rounded-xl border border-border bg-muted/20 shadow-sm">
+                  <CardHeader className="py-3 border-b border-border">
+                    <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                      <Wallet className="h-5 w-5 text-muted-foreground shrink-0" />
+                      {t("calculator.creditEarly.paymentParamsTitle", {
+                        defaultValue: "Параметры платежа",
+                      })}
+                    </CardTitle>
+                    <p className="text-xs text-muted-foreground font-normal mt-1">
+                      {t("calculator.creditEarly.paymentParamsHint", {
+                        defaultValue:
+                          "Тип платежа, день оплаты и опции начисления.",
+                      })}
+                    </p>
+                  </CardHeader>
+                  <CardContent className="pt-4 space-y-6">
                     <div>
-                      <label className="block text-xs font-medium text-foreground mb-1">
-                        {t("calculator.fields.paymentType")}
-                      </label>
-                      <div className="flex gap-1.5">
-                        {(["annuity", "differentiated"] as PaymentType[]).map(
-                          (type) => (
-                            <button
-                              key={type}
-                              type="button"
-                              onClick={() => setPaymentType(type)}
-                              aria-pressed={paymentType === type}
-                              data-testid={`cer-payment-type-${type}`}
-                              className={cn(
-                                "flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                                paymentType === type
-                                  ? "bg-accent text-accent-foreground"
-                                  : "border border-input-border text-foreground hover:border-accent hover:bg-accent/10",
-                              )}
-                            >
-                              {t(`calculator.paymentType.${type}`)}
-                            </button>
-                          ),
-                        )}
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                        {t("calculator.creditEarly.paymentTypeBlock")}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-foreground mb-2">
+                            {t("calculator.fields.paymentType")}
+                          </label>
+                          <div className="flex gap-1.5">
+                            {(
+                              ["annuity", "differentiated"] as PaymentType[]
+                            ).map((type) => (
+                              <button
+                                key={type}
+                                type="button"
+                                onClick={() => setPaymentType(type)}
+                                aria-pressed={paymentType === type}
+                                data-testid={`cer-payment-type-${type}`}
+                                className={cn(
+                                  "flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                                  paymentType === type
+                                    ? "bg-accent text-accent-foreground"
+                                    : "border border-input-border text-foreground hover:border-accent hover:bg-accent/10",
+                                )}
+                              >
+                                {t(`calculator.paymentType.${type}`)}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-foreground mb-1">
+                            {t("calculator.creditEarly.fields.paymentDay")}
+                          </label>
+                          <select
+                            value={paymentDay}
+                            onChange={(event) =>
+                              setPaymentDay(
+                                event.target.value as PaymentDayOption,
+                              )
+                            }
+                            data-testid="cer-payment-day"
+                            className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
+                          >
+                            {paymentDayOptions.map((option) => (
+                              <option key={option.value} value={option.value}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                          <p className="text-xs text-muted-foreground leading-tight mt-1.5">
+                            {t("calculator.creditEarly.paymentDayHint", {
+                              defaultValue:
+                                "День месяца или привязка к дате выдачи.",
+                            })}
+                          </p>
+                        </div>
                       </div>
                     </div>
+
                     <div>
-                      <label className="block text-xs font-medium text-foreground mb-1">
-                        {t("calculator.creditEarly.fields.paymentDay")}
-                      </label>
-                      <select
-                        value={paymentDay}
-                        onChange={(event) =>
-                          setPaymentDay(event.target.value as PaymentDayOption)
-                        }
-                        data-testid="cer-payment-day"
-                        className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
-                      >
-                        {paymentDayOptions.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
-                    <label className="flex items-center gap-2 text-xs text-foreground">
-                      <input
-                        type="checkbox"
-                        checked={firstPaymentInterestOnly}
-                        onChange={(event) =>
-                          setFirstPaymentInterestOnly(event.target.checked)
-                        }
-                        data-testid="cer-first-payment-interest-only"
-                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      />
-                      {t(
-                        "calculator.creditEarly.fields.firstPaymentInterestOnly",
-                      )}
-                    </label>
-                    <label className="flex items-center gap-2 text-xs text-foreground">
-                      <input
-                        type="checkbox"
-                        checked={skipFirstMonth}
-                        onChange={(event) =>
-                          setSkipFirstMonth(event.target.checked)
-                        }
-                        data-testid="cer-skip-first-month"
-                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      />
-                      {t("calculator.creditEarly.fields.skipFirstMonth")}
-                    </label>
-                    <label className="flex items-center gap-2 text-xs text-foreground">
-                      <input
-                        type="checkbox"
-                        checked={increasePaymentToInterest}
-                        onChange={(event) =>
-                          setIncreasePaymentToInterest(event.target.checked)
-                        }
-                        data-testid="cer-increase-to-interest"
-                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      />
-                      {t("calculator.creditEarly.fields.increaseToInterest")}
-                    </label>
-                    <label className="flex items-center gap-2 text-xs text-foreground">
-                      <input
-                        type="checkbox"
-                        checked={roundPayment}
-                        onChange={(event) =>
-                          setRoundPayment(event.target.checked)
-                        }
-                        data-testid="cer-round-payment"
-                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      />
-                      {t("calculator.creditEarly.fields.roundPayment")}
-                    </label>
-                    <label className="flex items-center gap-2 text-xs text-foreground">
-                      <input
-                        type="checkbox"
-                        checked={shiftWeekend}
-                        onChange={(event) =>
-                          setShiftWeekend(event.target.checked)
-                        }
-                        data-testid="cer-shift-weekend"
-                        className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      />
-                      {t("calculator.creditEarly.fields.shiftWeekend")}
-                    </label>
-                  </div>
-
-                  <div className="border-t border-border pt-3 space-y-2">
-                    <button
-                      type="button"
-                      className="text-xs font-medium text-primary hover:text-primary-navy-light inline-flex items-center gap-2"
-                      onClick={() => setPaymentDayChanged((prev) => !prev)}
-                    >
-                      <CalendarDays size={14} />
-                      {t("calculator.creditEarly.fields.paymentDayChanged")}
-                    </button>
-                    {paymentDayChanged && (
-                      <div className="space-y-1.5">
-                        <input
-                          type="date"
-                          value={paymentDayChangeDate}
-                          onChange={(event) =>
-                            setPaymentDayChangeDate(event.target.value)
-                          }
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                        />
-                        <label className="flex items-start gap-2 text-xs text-foreground">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                        {t("calculator.creditEarly.additionalBlock")}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                        <label className="flex items-center gap-2 text-xs text-foreground">
                           <input
                             type="checkbox"
-                            checked={paymentDayChargeInterest}
+                            checked={firstPaymentInterestOnly}
                             onChange={(event) =>
-                              setPaymentDayChargeInterest(event.target.checked)
+                              setFirstPaymentInterestOnly(event.target.checked)
                             }
+                            data-testid="cer-first-payment-interest-only"
                             className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                           {t(
-                            "calculator.creditEarly.fields.paymentDayChangeInterest",
+                            "calculator.creditEarly.fields.firstPaymentInterestOnly",
                           )}
                         </label>
+                        <label className="flex items-center gap-2 text-xs text-foreground">
+                          <input
+                            type="checkbox"
+                            checked={skipFirstMonth}
+                            onChange={(event) =>
+                              setSkipFirstMonth(event.target.checked)
+                            }
+                            data-testid="cer-skip-first-month"
+                            className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          />
+                          {t("calculator.creditEarly.fields.skipFirstMonth")}
+                        </label>
+                        <label className="flex items-center gap-2 text-xs text-foreground">
+                          <input
+                            type="checkbox"
+                            checked={increasePaymentToInterest}
+                            onChange={(event) =>
+                              setIncreasePaymentToInterest(event.target.checked)
+                            }
+                            data-testid="cer-increase-to-interest"
+                            className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          />
+                          {t(
+                            "calculator.creditEarly.fields.increaseToInterest",
+                          )}
+                        </label>
+                        <label className="flex items-center gap-2 text-xs text-foreground">
+                          <input
+                            type="checkbox"
+                            checked={roundPayment}
+                            onChange={(event) =>
+                              setRoundPayment(event.target.checked)
+                            }
+                            data-testid="cer-round-payment"
+                            className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          />
+                          {t("calculator.creditEarly.fields.roundPayment")}
+                        </label>
+                        <label className="flex items-center gap-2 text-xs text-foreground">
+                          <input
+                            type="checkbox"
+                            checked={shiftWeekend}
+                            onChange={(event) =>
+                              setShiftWeekend(event.target.checked)
+                            }
+                            data-testid="cer-shift-weekend"
+                            className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          />
+                          {t("calculator.creditEarly.fields.shiftWeekend")}
+                        </label>
                       </div>
-                    )}
-                  </div>
+                    </div>
 
-                  <div className="border-t border-border pt-3 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {t("calculator.creditEarly.fields.earlyRepayments")}
-                      </h3>
+                    <div className="border-t border-border pt-4 mt-4 space-y-2">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="text-xs font-medium text-primary hover:text-primary/90 hover:bg-primary/10 justify-start gap-2"
+                        onClick={() => setPaymentDayChanged((prev) => !prev)}
+                      >
+                        <CalendarDays size={14} />
+                        {t("calculator.creditEarly.fields.paymentDayChanged")}
+                      </Button>
+                      {paymentDayChanged && (
+                        <div className="space-y-1.5">
+                          <input
+                            type="date"
+                            value={paymentDayChangeDate}
+                            onChange={(event) =>
+                              setPaymentDayChangeDate(event.target.value)
+                            }
+                            className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                          />
+                          <label className="flex items-start gap-2 text-xs text-foreground">
+                            <input
+                              type="checkbox"
+                              checked={paymentDayChargeInterest}
+                              onChange={(event) =>
+                                setPaymentDayChargeInterest(
+                                  event.target.checked,
+                                )
+                              }
+                              className="rounded border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            />
+                            {t(
+                              "calculator.creditEarly.fields.paymentDayChangeInterest",
+                            )}
+                          </label>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card
+                  className={cn(
+                    "rounded-xl shadow-sm transition-colors",
+                    hasEarlyRepayments
+                      ? "border-2 border-success/40 bg-success/5"
+                      : "border border-border bg-muted/20",
+                  )}
+                >
+                  <CardHeader className="py-3 border-b border-border">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                          <TrendingUp className="h-5 w-5 text-success shrink-0" />
+                          {t("calculator.creditEarly.fields.earlyRepayments")}
+                        </CardTitle>
+                        {hasEarlyRepayments && (
+                          <span className="inline-flex items-center rounded-full bg-success/20 px-2.5 py-0.5 text-xs font-medium text-success border border-success/30">
+                            {t("calculator.creditEarly.earlyBlockActive")}
+                          </span>
+                        )}
+                      </div>
                       <Dialog
                         open={addRepaymentOpen}
                         onOpenChange={setAddRepaymentOpen}
@@ -1142,6 +1445,8 @@ export default function CreditEarlyRepaymentCalculatorPage({
                         </DialogContent>
                       </Dialog>
                     </div>
+                  </CardHeader>
+                  <CardContent className="pt-4 space-y-4">
                     <div className="space-y-1.5">
                       {oneTimeRepayments.length === 0 &&
                         regularRepayments.length === 0 && (
@@ -1167,7 +1472,9 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             size="icon"
                             onClick={() => removeOneTimeRepayment(repayment.id)}
                             className="shrink-0 h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
-                            aria-label={t("calculator.creditEarly.fields.remove")}
+                            aria-label={t(
+                              "calculator.creditEarly.fields.remove",
+                            )}
                           >
                             <Trash2 size={14} />
                           </Button>
@@ -1189,138 +1496,168 @@ export default function CreditEarlyRepaymentCalculatorPage({
                             size="icon"
                             onClick={() => removeRegularRepayment(repayment.id)}
                             className="shrink-0 h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-neutral-200 dark:hover:bg-neutral-700"
-                            aria-label={t("calculator.creditEarly.fields.remove")}
+                            aria-label={t(
+                              "calculator.creditEarly.fields.remove",
+                            )}
                           >
                             <Trash2 size={14} />
                           </Button>
                         </div>
                       ))}
                     </div>
-                  </div>
 
-                  <TooltipProvider>
-                    <div className="border-t border-border pt-3 space-y-2">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <button
-                            type="button"
-                            className="text-xs font-medium text-primary hover:text-primary-navy-light inline-flex items-center gap-2"
-                            onClick={() =>
-                              setOverallMonthlyPaymentEnabled((prev) => !prev)
-                            }
-                          >
-                            <HelpCircle size={14} />
-                            {t("calculator.creditEarly.fields.overallPayment")}
-                          </button>
-                        </TooltipTrigger>
-                        <TooltipContent className="max-w-xs text-xs">
-                          {t(
-                            "calculator.creditEarly.fields.overallPaymentHelp",
+                    {hasEarlyRepayments &&
+                      result.savingsFromEarlyRepayments > 0 && (
+                        <div className="rounded-xl bg-success/10 border border-success/20 p-4 space-y-2">
+                          <p className="text-xs font-medium text-success">
+                            {t("calculator.creditEarly.youSave")}:{" "}
+                            {formatCurrency(
+                              result.savingsFromEarlyRepayments,
+                              0,
+                            )}
+                          </p>
+                          {result.termReductionMonths > 0 && (
+                            <p className="text-xs text-muted-foreground">
+                              {t("calculator.creditEarly.termLessBy")}:{" "}
+                              {result.termReductionMonths}{" "}
+                              {t("calculator.creditEarly.monthsShort")}
+                            </p>
                           )}
-                        </TooltipContent>
-                      </Tooltip>
-                      {overallMonthlyPaymentEnabled && (
-                        <input
-                          type="number"
-                          value={overallMonthlyPaymentAmount}
-                          onChange={(event) =>
-                            setOverallMonthlyPaymentAmount(
-                              Number(event.target.value),
-                            )
-                          }
-                          data-testid="cer-overall-payment-amount"
-                          className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                        />
-                      )}
-                    </div>
-                  </TooltipProvider>
-
-                  <TooltipProvider>
-                    <div className="border-t border-border pt-3 space-y-2">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <button
-                            type="button"
-                            className="text-xs font-medium text-primary hover:text-primary-navy-light inline-flex items-center gap-2"
-                            onClick={() =>
-                              setLoanHolidayEnabled((prev) => !prev)
-                            }
-                          >
-                            <HelpCircle size={14} />
-                            {t("calculator.creditEarly.fields.loanHoliday")}
-                          </button>
-                        </TooltipTrigger>
-                        <TooltipContent className="max-w-xs text-xs">
-                          {t("calculator.creditEarly.fields.loanHolidayHelp")}
-                        </TooltipContent>
-                      </Tooltip>
-                      {loanHolidayEnabled && (
-                        <div className="grid grid-cols-3 gap-1.5">
-                          <div className="flex flex-col gap-1">
-                            <label className="text-xs text-muted-foreground">
-                              {t("calculator.creditEarly.fields.holidayStart")}
-                            </label>
-                            <input
-                              type="date"
-                              value={loanHolidayStartDate}
-                              onChange={(event) =>
-                                setLoanHolidayStartDate(event.target.value)
-                              }
-                              data-testid="cer-holiday-start"
-                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                            />
-                          </div>
-                          <div className="flex flex-col gap-1">
-                            <label className="text-xs text-muted-foreground">
-                              {t(
-                                "calculator.creditEarly.fields.holidayDuration",
-                              )}
-                            </label>
-                            <input
-                              type="number"
-                              value={loanHolidayDuration}
-                              onChange={(event) =>
-                                setLoanHolidayDuration(
-                                  Number(event.target.value),
-                                )
-                              }
-                              data-testid="cer-holiday-duration"
-                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
-                            />
-                          </div>
-                          <div className="flex flex-col gap-1">
-                            <label className="text-xs text-muted-foreground">
-                              {t(
-                                "calculator.creditEarly.fields.holidayPayment",
-                              )}
-                            </label>
-                            <select
-                              value={loanHolidayPaymentType}
-                              onChange={(event) =>
-                                setLoanHolidayPaymentType(
-                                  event.target.value as "none" | "interest",
-                                )
-                              }
-                              data-testid="cer-holiday-payment"
-                              className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
-                            >
-                              <option value="none">
-                                {t(
-                                  "calculator.creditEarly.fields.holidayPaymentNone",
-                                )}
-                              </option>
-                              <option value="interest">
-                                {t(
-                                  "calculator.creditEarly.fields.holidayPaymentInterest",
-                                )}
-                              </option>
-                            </select>
-                          </div>
                         </div>
                       )}
-                    </div>
-                  </TooltipProvider>
-                </div>
+
+                    <TooltipProvider>
+                      <div className="border-t border-border pt-4 space-y-2">
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="text-xs font-medium text-primary hover:text-primary/90 hover:bg-primary/10 justify-start gap-2"
+                              onClick={() =>
+                                setOverallMonthlyPaymentEnabled((prev) => !prev)
+                              }
+                            >
+                              <HelpCircle size={14} />
+                              {t(
+                                "calculator.creditEarly.fields.overallPayment",
+                              )}
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent className="max-w-xs text-xs">
+                            {t(
+                              "calculator.creditEarly.fields.overallPaymentHelp",
+                            )}
+                          </TooltipContent>
+                        </Tooltip>
+                        {overallMonthlyPaymentEnabled && (
+                          <input
+                            type="number"
+                            value={overallMonthlyPaymentAmount}
+                            onChange={(event) =>
+                              setOverallMonthlyPaymentAmount(
+                                Number(event.target.value),
+                              )
+                            }
+                            data-testid="cer-overall-payment-amount"
+                            className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          />
+                        )}
+                      </div>
+                    </TooltipProvider>
+
+                    <TooltipProvider>
+                      <div className="border-t border-border pt-4 space-y-2">
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="text-xs font-medium text-primary hover:text-primary/90 hover:bg-primary/10 justify-start gap-2"
+                              onClick={() =>
+                                setLoanHolidayEnabled((prev) => !prev)
+                              }
+                            >
+                              <HelpCircle size={14} />
+                              {t("calculator.creditEarly.fields.loanHoliday")}
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent className="max-w-xs text-xs">
+                            {t("calculator.creditEarly.fields.loanHolidayHelp")}
+                          </TooltipContent>
+                        </Tooltip>
+                        {loanHolidayEnabled && (
+                          <div className="grid grid-cols-3 gap-1.5">
+                            <div className="flex flex-col gap-1">
+                              <label className="text-xs text-muted-foreground">
+                                {t(
+                                  "calculator.creditEarly.fields.holidayStart",
+                                )}
+                              </label>
+                              <input
+                                type="date"
+                                value={loanHolidayStartDate}
+                                onChange={(event) =>
+                                  setLoanHolidayStartDate(event.target.value)
+                                }
+                                data-testid="cer-holiday-start"
+                                className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                              />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <label className="text-xs text-muted-foreground">
+                                {t(
+                                  "calculator.creditEarly.fields.holidayDuration",
+                                )}
+                              </label>
+                              <input
+                                type="number"
+                                value={loanHolidayDuration}
+                                onChange={(event) =>
+                                  setLoanHolidayDuration(
+                                    Number(event.target.value),
+                                  )
+                                }
+                                data-testid="cer-holiday-duration"
+                                className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent"
+                              />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <label className="text-xs text-muted-foreground">
+                                {t(
+                                  "calculator.creditEarly.fields.holidayPayment",
+                                )}
+                              </label>
+                              <select
+                                value={loanHolidayPaymentType}
+                                onChange={(event) =>
+                                  setLoanHolidayPaymentType(
+                                    event.target.value as "none" | "interest",
+                                  )
+                                }
+                                data-testid="cer-holiday-payment"
+                                className="px-2.5 py-[9px] text-xs border border-input-border rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-transparent bg-background"
+                              >
+                                <option value="none">
+                                  {t(
+                                    "calculator.creditEarly.fields.holidayPaymentNone",
+                                  )}
+                                </option>
+                                <option value="interest">
+                                  {t(
+                                    "calculator.creditEarly.fields.holidayPaymentInterest",
+                                  )}
+                                </option>
+                              </select>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </TooltipProvider>
+                  </CardContent>
+                </Card>
               </div>
 
               <div className="space-y-6 md:space-y-8">
@@ -1331,351 +1668,618 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     </h3>
                     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
                       <div>
-                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.loanAmount")}: </dt>
-                        <dd className="inline font-medium">{formatCurrency(principal, 0)}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.rate")}: </dt>
-                        <dd className="inline font-medium">{annualRate}%</dd>
-                      </div>
-                      <div>
-                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.term")}: </dt>
+                        <dt className="text-muted-foreground inline">
+                          {t("calculator.creditEarly.fields.loanAmount")}:{" "}
+                        </dt>
                         <dd className="inline font-medium">
-                          {term} {termUnit === "years" ? t("calculator.years") : t("calculator.months")}
+                          {formatCurrency(principal, 0)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-muted-foreground inline">{t("calculator.creditEarly.fields.date")}: </dt>
+                        <dt className="text-muted-foreground inline">
+                          {t("calculator.creditEarly.fields.rate")}:{" "}
+                        </dt>
+                        <dd className="inline font-medium">{annualRate}%</dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground inline">
+                          {t("calculator.creditEarly.fields.term")}:{" "}
+                        </dt>
+                        <dd className="inline font-medium">
+                          {term}{" "}
+                          {termUnit === "years"
+                            ? t("calculator.years")
+                            : t("calculator.months")}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground inline">
+                          {t("calculator.creditEarly.fields.date")}:{" "}
+                        </dt>
                         <dd className="inline font-medium">{issueDate}</dd>
                       </div>
                     </dl>
                   </div>
                 )}
-                <div ref={resultsCardRef} className="print-area-full space-y-6 md:space-y-8">
-                <div className="bg-card border border-border rounded-xl p-4 md:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 className="text-base font-bold text-foreground">
-                      {t("calculator.results")}
-                    </h2>
-                    <div className="hide-in-pdf-capture flex flex-wrap gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={handlePrintFull}
-                        disabled={isCapturingPdf}
-                        className="text-xs"
-                      >
-                        {t("calculator.refinancing.printFull")}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={handleDownloadPdfFull}
-                        disabled={isCapturingPdf}
-                        className="text-xs"
-                      >
-                        {t("calculator.refinancing.downloadPdfFull")}
-                      </Button>
-                    </div>
-                  </div>
-                  <CalculatorStats
-                    monthlyPayment={
-                      result.monthlyPayment > 0
-                        ? result.monthlyPayment
-                        : (result.schedule[0]?.payment ?? 0)
-                    }
-                    totalInterest={result.totalInterest}
-                    totalDebt={result.totalPayment}
-                    overpaymentPercent={result.overpaymentPercent}
-                    formatCurrency={formatCurrency}
-                    testIdPrefix="cer-results"
-                  />
-                  {result.totalEarlyRepayments > 0 && (
-                    <div className="mt-4 space-y-3">
-                      <div className="bg-success/10 border border-success/20 rounded-lg p-4">
-                        <p className="text-xs text-muted-foreground mb-1">
-                          {t(
-                            "calculator.creditEarly.summary.totalEarlyRepayments",
-                          )}
-                        </p>
-                        <p className="font-bold text-lg md:text-xl text-success">
-                          <span data-testid="cer-results-total-early">
-                            {formatCurrency(result.totalEarlyRepayments)}
-                          </span>
-                        </p>
+                <div
+                  ref={resultsCardRef}
+                  className="print-area-full space-y-6 md:space-y-8"
+                >
+                  <Card className="rounded-xl border border-border bg-card shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between gap-2 pb-4 border-b border-border">
+                      <CardTitle className="text-lg font-semibold text-foreground flex items-center gap-2">
+                        <FileText className="h-5 w-5 text-accent shrink-0" />
+                        {t("calculator.results")}
+                      </CardTitle>
+                      <div className="hide-in-pdf-capture flex flex-wrap gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={handlePrintFull}
+                          disabled={isCapturingPdf}
+                          className="text-xs"
+                        >
+                          {t("calculator.refinancing.printFull")}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={handleDownloadPdfFull}
+                          disabled={isCapturingPdf}
+                          className="text-xs"
+                        >
+                          {t("calculator.refinancing.downloadPdfFull")}
+                        </Button>
                       </div>
-                      {result.savingsFromEarlyRepayments > 0 && (
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {(() => {
-                            const years = Math.floor(
-                              result.termReductionMonths / 12,
-                            );
-                            const months = result.termReductionMonths % 12;
-                            const parts: string[] = [];
-                            if (years > 0) {
-                              parts.push(
-                                t("calculator.creditEarly.summary.yearsCount", {
-                                  count: years,
-                                }),
-                              );
-                            }
-                            if (months > 0) {
-                              parts.push(
-                                t(
-                                  "calculator.creditEarly.summary.monthsCount",
-                                  { count: months },
-                                ),
-                              );
-                            }
-                            const duration = parts.join(
-                              ` ${t("calculator.creditEarly.summary.and")} `,
-                            );
-                            if (duration) {
-                              return t(
-                                "calculator.creditEarly.summary.savingsText",
-                                {
-                                  savings: formatCurrency(
-                                    result.savingsFromEarlyRepayments,
-                                  ),
-                                  duration,
-                                },
-                              );
-                            }
-                            return t(
-                              "calculator.creditEarly.summary.savingsOnly",
-                              {
-                                savings: formatCurrency(
-                                  result.savingsFromEarlyRepayments,
-                                ),
-                              },
-                            );
-                          })()}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                <div className="bg-card border border-border rounded-xl p-4 md:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <h3 className="font-semibold text-sm text-foreground">
-                      {t("calculator.paymentBreakdown")}
-                    </h3>
-                    {scheduleExportRows.length > 0 && !isCapturingPdf && (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="flex rounded-md border border-border overflow-hidden">
-                          <Button
-                            type="button"
-                            variant={schedulePeriod === "year" ? "default" : "ghost"}
-                            size="sm"
-                            onClick={() => setSchedulePeriod("year")}
-                            className={cn(
-                              "rounded-none text-xs font-medium",
-                              schedulePeriod === "year"
-                                ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                                : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50",
-                            )}
-                          >
-                            {t("calculator.refinancing.byYear")}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant={schedulePeriod === "month" ? "default" : "ghost"}
-                            size="sm"
-                            onClick={() => setSchedulePeriod("month")}
-                            className={cn(
-                              "rounded-none text-xs font-medium",
-                              schedulePeriod === "month"
-                                ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                                : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50",
-                            )}
-                          >
-                            {t("calculator.refinancing.byMonth")}
-                          </Button>
-                        </div>
-                        <div className="flex gap-1.5">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={handleExportExcel}
-                            className="text-xs"
-                          >
-                            {t("calculator.refinancing.exportExcel")}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={handleExportPdfTable}
-                            disabled={isCapturingPdf}
-                            className="text-xs"
-                          >
-                            {t("calculator.refinancing.exportPdfTable")}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={handlePrintTable}
-                            disabled={isCapturingPdf}
-                            className="text-xs"
-                          >
-                            {t("calculator.refinancing.printTable")}
-                          </Button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  {scheduleExportRows.length > 0 && (
-                    <div className={cn("overflow-x-auto", isCapturingPdf ? "" : "max-h-[420px] overflow-y-auto")}>
-                      <table className="w-full text-xs">
-                        <caption className="sr-only">
-                          {t("calculator.paymentBreakdown")}
-                        </caption>
-                        <thead className="sticky top-0 bg-muted z-10">
-                          <tr className="border-b border-border">
-                            {schedulePeriod === "year" ? (
-                              <>
-                                <th scope="col" className="text-left py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.year")}
-                                </th>
-                                <th scope="col" className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.payment")}
-                                </th>
-                                <th scope="col" className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.charts.labels.principal")}
-                                </th>
-                                <th scope="col" className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.interest")}
-                                </th>
-                                <th scope="col" className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.balance")}
-                                </th>
-                              </>
-                            ) : (
-                              <>
-                                <th className="text-left py-2 px-2 font-medium text-muted-foreground">#</th>
-                                <th className="text-left py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.creditEarly.fields.date")}
-                                </th>
-                                <th className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.payment")}
-                                </th>
-                                <th className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.interest")}
-                                </th>
-                                <th className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.creditEarly.fields.principal")}
-                                </th>
-                                <th className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.creditEarly.fields.extraPayment")}
-                                </th>
-                                <th className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.table.balance")}
-                                </th>
-                                <th className="text-right py-2 px-2 font-medium text-muted-foreground">
-                                  {t("calculator.creditEarly.fields.rate")}
-                                </th>
-                              </>
-                            )}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {schedulePeriod === "year"
-                            ? result.yearlyBreakdown.map((row) => (
-                                <tr
-                                  key={row.year}
-                                  className="border-b border-border hover:bg-secondary/20 transition-colors"
-                                >
-                                  <td className="py-2 px-2">{row.year}</td>
-                                  <td className="text-right py-2 px-2">
-                                    {formatCurrency(row.paid + row.interest, 2)}
-                                  </td>
-                                  <td className="text-right py-2 px-2">
-                                    {formatCurrency(row.paid, 2)}
-                                  </td>
-                                  <td className="text-right py-2 px-2 text-accent">
-                                    {formatCurrency(row.interest, 2)}
-                                  </td>
-                                  <td className="text-right py-2 px-2 font-medium">
-                                    {formatCurrency(row.balance, 2)}
-                                  </td>
+                    </CardHeader>
+                    <CardContent className="p-4 md:p-6 pt-6">
+                      {hasEarlyRepayments ? (
+                        <>
+                          <div className="overflow-x-auto mb-6">
+                            <table className="w-full min-w-[280px] text-sm border border-border rounded-xl overflow-hidden">
+                              <thead>
+                                <tr className="border-b border-border bg-muted/40">
+                                  <th
+                                    className="text-left py-3 px-4 font-medium text-muted-foreground"
+                                    scope="col"
+                                  />
+                                  <th
+                                    className="text-right py-3 px-4 font-medium text-muted-foreground"
+                                    scope="col"
+                                  >
+                                    {t(
+                                      "calculator.creditEarly.resultWithoutEarly",
+                                    )}
+                                  </th>
+                                  <th
+                                    className="text-right py-3 px-4 font-medium text-muted-foreground"
+                                    scope="col"
+                                  >
+                                    {t(
+                                      "calculator.creditEarly.resultWithEarly",
+                                    )}
+                                  </th>
                                 </tr>
-                              ))
-                            : result.schedule.map((row) => (
-                                <tr
-                                  key={`${row.index}-${row.date}`}
-                                  className="border-b border-border hover:bg-secondary/20 transition-colors"
-                                >
-                                  <td className="py-2 px-2">{row.index}</td>
-                                  <td className="py-2 px-2">{row.date}</td>
-                                  <td className="text-right py-2 px-2">
-                                    {formatCurrency(row.payment + row.extraPayment)}
+                              </thead>
+                              <tbody>
+                                <tr className="border-b border-border">
+                                  <td className="py-2.5 px-4 text-muted-foreground">
+                                    {t(
+                                      "calculator.creditEarly.kpi.overpaymentWithoutEarly",
+                                    )}
                                   </td>
-                                  <td className="text-right py-2 px-2 text-accent">
-                                    {formatCurrency(row.interest)}
-                                  </td>
-                                  <td className="text-right py-2 px-2">
-                                    {formatCurrency(row.principal + row.extraPayment)}
-                                  </td>
-                                  <td className="text-right py-2 px-2">
-                                    {row.extraPayment > 0
-                                      ? formatCurrency(row.extraPayment)
+                                  <td className="py-2.5 px-4 text-right font-medium tabular-nums">
+                                    {baselineResult
+                                      ? formatCurrency(
+                                          baselineResult.totalInterest,
+                                          0,
+                                        )
                                       : "—"}
                                   </td>
-                                  <td className="text-right py-2 px-2 font-medium">
-                                    {formatCurrency(row.balance)}
-                                  </td>
-                                  <td className="text-right py-2 px-2">
-                                    {row.rate.toFixed(2)}%
+                                  <td className="py-2.5 px-4 text-right font-medium tabular-nums">
+                                    {formatCurrency(result.totalInterest, 0)}
                                   </td>
                                 </tr>
-                              ))}
-                        </tbody>
-                        <tfoot>
-                          <tr className="sticky bottom-0 border-t-2 border-border bg-muted font-medium z-10">
-                            {schedulePeriod === "year" ? (
-                              <>
-                                <td className="py-2 px-2">{t("calculator.refinancing.total")}</td>
-                                <td className="text-right py-2 px-2">
-                                  {formatCurrency(scheduleTableTotals.payment, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2">
-                                  {formatCurrency(scheduleTableTotals.principal, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2 text-accent">
-                                  {formatCurrency(scheduleTableTotals.interest, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2">{formatCurrency(0, 2)}</td>
-                              </>
-                            ) : (
-                              <>
-                                <td className="py-2 px-2" colSpan={2}>
-                                  {t("calculator.refinancing.total")}
-                                </td>
-                                <td className="text-right py-2 px-2">
-                                  {formatCurrency(scheduleTableTotals.payment, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2 text-accent">
-                                  {formatCurrency(scheduleTableTotals.interest, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2">
-                                  {formatCurrency(scheduleTableTotals.principal, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2">—</td>
-                                <td className="text-right py-2 px-2">{formatCurrency(0, 2)}</td>
-                                <td className="text-right py-2 px-2">—</td>
-                              </>
-                            )}
-                          </tr>
-                        </tfoot>
-                      </table>
-                    </div>
-                  )}
-                </div>
+                                <tr className="border-b border-border">
+                                  <td className="py-2.5 px-4 text-muted-foreground">
+                                    {t(
+                                      "calculator.creditEarly.kpi.totalPayment",
+                                    )}
+                                  </td>
+                                  <td className="py-2.5 px-4 text-right font-medium tabular-nums">
+                                    {baselineResult
+                                      ? formatCurrency(
+                                          baselineResult.totalPayment,
+                                          0,
+                                        )
+                                      : "—"}
+                                  </td>
+                                  <td className="py-2.5 px-4 text-right font-medium tabular-nums">
+                                    {formatCurrency(result.totalPayment, 0)}
+                                  </td>
+                                </tr>
+                                <tr className="border-b border-border">
+                                  <td className="py-2.5 px-4 text-muted-foreground">
+                                    {t("calculator.creditEarly.kpi.termMonths")}
+                                  </td>
+                                  <td className="py-2.5 px-4 text-right font-medium tabular-nums">
+                                    {baselineResult
+                                      ? `${baselineResult.schedule.length} ${t("calculator.months")}`
+                                      : "—"}
+                                  </td>
+                                  <td className="py-2.5 px-4 text-right font-medium tabular-nums text-success">
+                                    {result.schedule.length}{" "}
+                                    {t("calculator.months")}
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          {(result.savingsFromEarlyRepayments > 0 ||
+                            result.termReductionMonths > 0) && (
+                            <div className="rounded-2xl bg-success/15 border-2 border-success/40 p-5 md:p-6 mb-6 shadow-lg shadow-success/10 flex flex-col gap-4">
+                              {result.savingsFromEarlyRepayments > 0 && (
+                                <p className="text-base font-bold text-success tabular-nums flex items-center gap-2">
+                                  <Target className="h-6 w-6 md:h-7 md:w-7 shrink-0" />
+                                  {t("calculator.creditEarly.youSave")}:{" "}
+                                  {formatCurrency(
+                                    result.savingsFromEarlyRepayments,
+                                    0,
+                                  )}
+                                </p>
+                              )}
+                              {result.termReductionMonths > 0 && (
+                                <p className="text-base font-bold text-success tabular-nums flex items-center gap-2">
+                                  <Clock className="h-6 w-6 md:h-7 md:w-7 shrink-0" />
+                                  {t(
+                                    "calculator.creditEarly.loanClosesSooner",
+                                    { count: result.termReductionMonths },
+                                  )}
+                                </p>
+                              )}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
+                          <div className="rounded-xl border border-border bg-muted/30 p-4">
+                            <p className="text-xs text-muted-foreground mb-1">
+                              {t(
+                                "calculator.creditEarly.kpi.overpaymentWithoutEarly",
+                              )}
+                            </p>
+                            <p className="text-lg md:text-xl font-bold text-foreground tabular-nums">
+                              {formatCurrency(result.totalInterest, 0)}
+                            </p>
+                          </div>
+                          <div className="rounded-xl border border-border bg-muted/30 p-4">
+                            <p className="text-xs text-muted-foreground mb-1">
+                              {t("calculator.creditEarly.kpi.totalPayment")}
+                            </p>
+                            <p className="text-lg md:text-xl font-bold text-foreground tabular-nums">
+                              {formatCurrency(result.totalPayment, 0)}
+                            </p>
+                          </div>
+                          <div className="rounded-xl border border-border bg-muted/30 p-4">
+                            <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
+                              <Clock className="h-3.5 w-3.5 shrink-0" />
+                              {t(
+                                "calculator.creditEarly.kpi.termReductionMonths",
+                              )}
+                            </p>
+                            <p className="text-lg md:text-xl font-bold text-foreground tabular-nums">
+                              —
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                      {isRecalculating && (
+                        <p
+                          className="text-xs text-muted-foreground mb-3 animate-pulse"
+                          aria-live="polite"
+                        >
+                          {t("calculator.recalculating", {
+                            defaultValue: "Recalculating…",
+                          })}
+                        </p>
+                      )}
+                      <CalculatorStats
+                        monthlyPayment={
+                          result.monthlyPayment > 0
+                            ? result.monthlyPayment
+                            : (result.schedule[0]?.payment ?? 0)
+                        }
+                        totalInterest={result.totalInterest}
+                        totalDebt={result.totalPayment}
+                        overpaymentPercent={result.overpaymentPercent}
+                        formatCurrency={formatCurrency}
+                        testIdPrefix="cer-results"
+                      />
+                      {result.totalEarlyRepayments > 0 && (
+                        <div className="mt-4 space-y-3">
+                          <div className="bg-success/10 border border-success/20 rounded-lg p-4">
+                            <p className="text-xs text-muted-foreground mb-1">
+                              {t(
+                                "calculator.creditEarly.summary.totalEarlyRepayments",
+                              )}
+                            </p>
+                            <p className="font-bold text-lg md:text-xl text-success">
+                              <span data-testid="cer-results-total-early">
+                                {formatCurrency(result.totalEarlyRepayments)}
+                              </span>
+                            </p>
+                          </div>
+                          {result.savingsFromEarlyRepayments > 0 && (
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                              {(() => {
+                                const years = Math.floor(
+                                  result.termReductionMonths / 12,
+                                );
+                                const months = result.termReductionMonths % 12;
+                                const parts: string[] = [];
+                                if (years > 0) {
+                                  parts.push(
+                                    t(
+                                      "calculator.creditEarly.summary.yearsCount",
+                                      {
+                                        count: years,
+                                      },
+                                    ),
+                                  );
+                                }
+                                if (months > 0) {
+                                  parts.push(
+                                    t(
+                                      "calculator.creditEarly.summary.monthsCount",
+                                      { count: months },
+                                    ),
+                                  );
+                                }
+                                const duration = parts.join(
+                                  ` ${t("calculator.creditEarly.summary.and")} `,
+                                );
+                                if (duration) {
+                                  return t(
+                                    "calculator.creditEarly.summary.savingsText",
+                                    {
+                                      savings: formatCurrency(
+                                        result.savingsFromEarlyRepayments,
+                                      ),
+                                      duration,
+                                    },
+                                  );
+                                }
+                                return t(
+                                  "calculator.creditEarly.summary.savingsOnly",
+                                  {
+                                    savings: formatCurrency(
+                                      result.savingsFromEarlyRepayments,
+                                    ),
+                                  },
+                                );
+                              })()}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="rounded-xl border border-border bg-card shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3 border-b border-border">
+                      <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                        <FileText className="h-5 w-5 text-muted-foreground shrink-0" />
+                        {t("calculator.paymentBreakdown")}
+                      </CardTitle>
+                      {scheduleExportRows.length > 0 && !isCapturingPdf && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex rounded-md border border-border overflow-hidden">
+                            <Button
+                              type="button"
+                              variant={
+                                schedulePeriod === "year" ? "default" : "ghost"
+                              }
+                              size="sm"
+                              onClick={() => setSchedulePeriod("year")}
+                              className={cn(
+                                "rounded-none text-xs font-medium",
+                                schedulePeriod === "year"
+                                  ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                                  : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50 hover:text-foreground",
+                              )}
+                            >
+                              {t("calculator.refinancing.byYear")}
+                            </Button>
+                            <Button
+                              type="button"
+                              variant={
+                                schedulePeriod === "month" ? "default" : "ghost"
+                              }
+                              size="sm"
+                              onClick={() => setSchedulePeriod("month")}
+                              className={cn(
+                                "rounded-none text-xs font-medium",
+                                schedulePeriod === "month"
+                                  ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                                  : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50 hover:text-foreground",
+                              )}
+                            >
+                              {t("calculator.refinancing.byMonth")}
+                            </Button>
+                          </div>
+                          <div className="flex gap-1.5">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={handleExportExcel}
+                              className="text-xs"
+                            >
+                              {t("calculator.refinancing.exportExcel")}
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={handleExportPdfTable}
+                              disabled={isCapturingPdf}
+                              className="text-xs"
+                            >
+                              {t("calculator.refinancing.exportPdfTable")}
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={handlePrintTable}
+                              disabled={isCapturingPdf}
+                              className="text-xs"
+                            >
+                              {t("calculator.refinancing.printTable")}
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </CardHeader>
+                    <CardContent className="p-4 md:p-6 pt-4">
+                      {scheduleExportRows.length > 0 && (
+                        <div
+                          className={cn(
+                            "overflow-x-auto",
+                            isCapturingPdf
+                              ? ""
+                              : "max-h-[420px] overflow-y-auto",
+                          )}
+                        >
+                          <table className="w-full text-xs">
+                            <caption className="sr-only">
+                              {t("calculator.paymentBreakdown")}
+                            </caption>
+                            <thead className="sticky top-0 bg-muted z-10">
+                              <tr className="border-b border-border">
+                                {schedulePeriod === "year" ? (
+                                  <>
+                                    <th
+                                      scope="col"
+                                      className="text-left py-2 px-2 font-medium text-muted-foreground"
+                                    >
+                                      {t("calculator.table.year")}
+                                    </th>
+                                    <th
+                                      scope="col"
+                                      className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    >
+                                      {t("calculator.table.payment")}
+                                    </th>
+                                    <th
+                                      scope="col"
+                                      className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    >
+                                      {t("calculator.charts.labels.principal")}
+                                    </th>
+                                    <th
+                                      scope="col"
+                                      className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    >
+                                      {t("calculator.table.interest")}
+                                    </th>
+                                    <th
+                                      scope="col"
+                                      className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                    >
+                                      {t("calculator.table.balance")}
+                                    </th>
+                                  </>
+                                ) : (
+                                  <>
+                                    <th className="sticky left-0 z-10 bg-muted text-left py-2 px-2 font-medium text-muted-foreground min-w-[2.5rem]">
+                                      #
+                                    </th>
+                                    <th className="text-left py-2 px-2 font-medium text-muted-foreground">
+                                      {t("calculator.creditEarly.fields.date")}
+                                    </th>
+                                    <th className="text-right py-2 px-2 font-medium text-muted-foreground">
+                                      {t("calculator.table.payment")}
+                                    </th>
+                                    <th className="text-right py-2 px-2 font-medium text-muted-foreground">
+                                      {t("calculator.table.interest")}
+                                    </th>
+                                    <th className="text-right py-2 px-2 font-medium text-muted-foreground">
+                                      {t(
+                                        "calculator.creditEarly.fields.principal",
+                                      )}
+                                    </th>
+                                    <th className="text-right py-2 px-2 font-medium text-muted-foreground">
+                                      {t(
+                                        "calculator.creditEarly.fields.extraPayment",
+                                      )}
+                                    </th>
+                                    <th className="text-right py-2 px-2 font-medium text-muted-foreground">
+                                      {t("calculator.table.balance")}
+                                    </th>
+                                    <th className="text-right py-2 px-2 font-medium text-muted-foreground">
+                                      {t("calculator.creditEarly.fields.rate")}
+                                    </th>
+                                  </>
+                                )}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {schedulePeriod === "year"
+                                ? result.yearlyBreakdown.map((row) => (
+                                    <tr
+                                      key={row.year}
+                                      className="border-b border-border hover:bg-secondary/20 transition-colors"
+                                    >
+                                      <td className="py-2 px-2">{row.year}</td>
+                                      <td className="text-right py-2 px-2">
+                                        {formatCurrency(
+                                          row.paid + row.interest,
+                                          2,
+                                        )}
+                                      </td>
+                                      <td className="text-right py-2 px-2">
+                                        {formatCurrency(row.paid, 2)}
+                                      </td>
+                                      <td className="text-right py-2 px-2 text-accent">
+                                        {formatCurrency(row.interest, 2)}
+                                      </td>
+                                      <td className="text-right py-2 px-2 font-medium">
+                                        {formatCurrency(row.balance, 2)}
+                                      </td>
+                                    </tr>
+                                  ))
+                                : result.schedule.map((row) => {
+                                    const isLastRow =
+                                      row.index ===
+                                      result.schedule[
+                                        result.schedule.length - 1
+                                      ]?.index;
+                                    const hasExtra = row.extraPayment > 0;
+                                    return (
+                                      <tr
+                                        key={`${row.index}-${row.date}`}
+                                        className={cn(
+                                          "border-b border-border transition-colors",
+                                          hasExtra && "bg-success/10",
+                                          isLastRow &&
+                                            "border-t-2 border-success/30 bg-success/5 font-medium",
+                                          !hasExtra &&
+                                            !isLastRow &&
+                                            "hover:bg-secondary/20",
+                                        )}
+                                      >
+                                        <td
+                                          className={cn(
+                                            "sticky left-0 z-[1] py-2 px-2 min-w-[2.5rem]",
+                                            hasExtra && "bg-success/10",
+                                            isLastRow && "bg-success/5",
+                                            !hasExtra &&
+                                              !isLastRow &&
+                                              "bg-background",
+                                          )}
+                                        >
+                                          {row.index}
+                                        </td>
+                                        <td className="py-2 px-2">
+                                          {row.date}
+                                        </td>
+                                        <td className="text-right py-2 px-2">
+                                          {formatCurrency(
+                                            row.payment + row.extraPayment,
+                                          )}
+                                        </td>
+                                        <td className="text-right py-2 px-2 text-accent">
+                                          {formatCurrency(row.interest)}
+                                        </td>
+                                        <td className="text-right py-2 px-2">
+                                          {formatCurrency(
+                                            row.principal + row.extraPayment,
+                                          )}
+                                        </td>
+                                        <td className="text-right py-2 px-2">
+                                          {row.extraPayment > 0
+                                            ? formatCurrency(row.extraPayment)
+                                            : "—"}
+                                        </td>
+                                        <td className="text-right py-2 px-2 font-medium">
+                                          {formatCurrency(row.balance)}
+                                        </td>
+                                        <td className="text-right py-2 px-2">
+                                          {row.rate.toFixed(2)}%
+                                        </td>
+                                      </tr>
+                                    );
+                                  })}
+                            </tbody>
+                            <tfoot>
+                              <tr className="sticky bottom-0 border-t-2 border-border bg-muted font-medium z-10">
+                                {schedulePeriod === "year" ? (
+                                  <>
+                                    <td className="py-2 px-2">
+                                      {t("calculator.refinancing.total")}
+                                    </td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(
+                                        scheduleTableTotals.payment,
+                                        2,
+                                      )}
+                                    </td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(
+                                        scheduleTableTotals.principal,
+                                        2,
+                                      )}
+                                    </td>
+                                    <td className="text-right py-2 px-2 text-accent">
+                                      {formatCurrency(
+                                        scheduleTableTotals.interest,
+                                        2,
+                                      )}
+                                    </td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(0, 2)}
+                                    </td>
+                                  </>
+                                ) : (
+                                  <>
+                                    <td className="py-2 px-2" colSpan={2}>
+                                      {t("calculator.refinancing.total")}
+                                    </td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(
+                                        scheduleTableTotals.payment,
+                                        2,
+                                      )}
+                                    </td>
+                                    <td className="text-right py-2 px-2 text-accent">
+                                      {formatCurrency(
+                                        scheduleTableTotals.interest,
+                                        2,
+                                      )}
+                                    </td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(
+                                        scheduleTableTotals.principal,
+                                        2,
+                                      )}
+                                    </td>
+                                    <td className="text-right py-2 px-2">—</td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(0, 2)}
+                                    </td>
+                                    <td className="text-right py-2 px-2">—</td>
+                                  </>
+                                )}
+                              </tr>
+                            </tfoot>
+                          </table>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
                 </div>
 
                 <div className="space-y-6 md:space-y-8">
@@ -1691,6 +2295,21 @@ export default function CreditEarlyRepaymentCalculatorPage({
                     formatCurrency={formatCurrency}
                     formatCurrencyCompact={formatCurrencyCompact}
                     data={result.yearlyBreakdown}
+                    payoffYearWithoutEarly={
+                      hasEarlyRepayments &&
+                      baselineResult?.yearlyBreakdown?.length
+                        ? baselineResult.yearlyBreakdown[
+                            baselineResult.yearlyBreakdown.length - 1
+                          ]?.year
+                        : undefined
+                    }
+                    payoffYearWithEarly={
+                      result.yearlyBreakdown.length > 0
+                        ? result.yearlyBreakdown[
+                            result.yearlyBreakdown.length - 1
+                          ]?.year
+                        : undefined
+                    }
                   />
                   <InterestBreakdownChart
                     title={t("calculator.charts.annualBreakdown")}
@@ -1710,7 +2329,10 @@ export default function CreditEarlyRepaymentCalculatorPage({
                   className="mt-8 md:mt-10 space-y-6"
                   aria-labelledby="credit-early-seo-heading"
                 >
-                  <h2 id="credit-early-seo-heading" className="text-lg font-bold text-foreground">
+                  <h2
+                    id="credit-early-seo-heading"
+                    className="text-lg font-bold text-foreground"
+                  >
                     {t("seo.creditEarlyRepayment.title")}
                   </h2>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -1744,6 +2366,21 @@ export default function CreditEarlyRepaymentCalculatorPage({
             </div>
           </div>
         </div>
+        <div className="md:hidden fixed bottom-0 left-0 right-0 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-background/95 border-t border-border backdrop-blur-sm z-10">
+          <div className="container max-w-7xl mx-auto">
+            <Button
+              type="button"
+              onClick={scrollToResults}
+              className="w-full"
+              disabled={isRecalculating}
+            >
+              {t("calculator.showResult", {
+                defaultValue: t("calculator.calculate"),
+              })}
+            </Button>
+          </div>
+        </div>
+        <div className="md:hidden h-16" aria-hidden />
       </main>
 
       <Footer />

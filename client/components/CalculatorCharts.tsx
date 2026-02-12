@@ -15,6 +15,8 @@ import {
   Tooltip,
   ResponsiveContainer,
   Legend,
+  ReferenceLine,
+  ReferenceDot,
 } from "recharts";
 
 // Sample data generator for mortgage calculator
@@ -73,6 +75,10 @@ interface BalanceChartProps {
     paid: number;
     interest: number;
   }[];
+  /** Year when loan would be paid off without early repayments (shows vertical line + dot) */
+  payoffYearWithoutEarly?: number;
+  /** Year when loan is paid off with early repayments (shows vertical line + dot) */
+  payoffYearWithEarly?: number;
 }
 
 export function BalanceChart({
@@ -80,6 +86,8 @@ export function BalanceChart({
   formatCurrency = defaultFormatCurrency,
   formatCurrencyCompact = defaultFormatCurrencyCompact,
   data,
+  payoffYearWithoutEarly,
+  payoffYearWithEarly,
 }: BalanceChartProps) {
   const { t } = useTranslation("common");
   const chartData = data ?? generateAmortizationData();
@@ -124,6 +132,42 @@ export function BalanceChart({
             }}
             formatter={(value: any) => formatCurrency(Number(value))}
           />
+          {payoffYearWithoutEarly != null && (
+            <>
+              <ReferenceLine
+                x={payoffYearWithoutEarly}
+                stroke="hsl(var(--muted-foreground))"
+                strokeDasharray="4 4"
+                strokeOpacity={0.8}
+              />
+              <ReferenceDot
+                x={payoffYearWithoutEarly}
+                y={0}
+                r={4}
+                fill="hsl(var(--primary))"
+                stroke="hsl(var(--background))"
+                strokeWidth={1}
+              />
+            </>
+          )}
+          {payoffYearWithEarly != null &&
+            payoffYearWithEarly !== payoffYearWithoutEarly && (
+              <>
+                <ReferenceLine
+                  x={payoffYearWithEarly}
+                  stroke="hsl(var(--success))"
+                  strokeWidth={2}
+                />
+                <ReferenceDot
+                  x={payoffYearWithEarly}
+                  y={0}
+                  r={5}
+                  fill="hsl(var(--success))"
+                  stroke="hsl(var(--background))"
+                  strokeWidth={1}
+                />
+              </>
+            )}
           <Line
             type="monotone"
             dataKey="balance"
@@ -563,11 +607,7 @@ export function InflationRatesChart({
             }}
             formatter={(value: unknown) => `${Number(value).toFixed(2)}%`}
           />
-          <Bar
-            dataKey="rate"
-            fill="hsl(var(--primary))"
-            name={rateLabel}
-          />
+          <Bar dataKey="rate" fill="hsl(var(--primary))" name={rateLabel} />
         </BarChart>
       </ResponsiveContainer>
     </div>

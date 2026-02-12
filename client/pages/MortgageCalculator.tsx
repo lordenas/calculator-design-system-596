@@ -3,7 +3,15 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
-import { ChevronLeft, HelpCircle } from "lucide-react";
+import {
+  ChevronLeft,
+  HelpCircle,
+  Home,
+  Banknote,
+  Percent,
+  Calendar,
+  FileText,
+} from "lucide-react";
 import Link from "next/link";
 import {
   BalanceChart,
@@ -12,11 +20,27 @@ import {
   PrincipalInterestChart,
   CalculatorStats,
 } from "../components/CalculatorCharts";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../components/ui/tooltip";
 import { calculatorMetadata } from "@shared/calculator-data";
 import { useParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { defaultCountry, defaultLanguage } from "@shared/i18n-config";
-import { buildRefinancingSchedule, type SchedulePeriod } from "../lib/refinancing";
+import {
+  buildRefinancingSchedule,
+  type SchedulePeriod,
+} from "../lib/refinancing";
 import {
   exportTableToExcel,
   exportTableToPdf,
@@ -74,8 +98,6 @@ export default function MortgageCalculatorPage({
     "annuity",
   );
 
-  // Tooltip state
-  const [showTooltip, setShowTooltip] = useState(false);
   const [schedulePeriod, setSchedulePeriod] = useState<SchedulePeriod>("year");
   const [isCapturingPdf, setIsCapturingPdf] = useState(false);
   const resultsCardRef = useRef<HTMLDivElement>(null);
@@ -154,6 +176,15 @@ export default function MortgageCalculatorPage({
         : { rows: [], chartData: [] },
     [principal, interestRate, months, schedulePeriod],
   );
+  const cumulativeChartData = useMemo(() => {
+    let totalPaid = 0;
+    let totalInterest = 0;
+    return schedule.chartData.map((d) => {
+      totalPaid += d.paid + d.interest;
+      totalInterest += d.interest;
+      return { year: d.year, totalPaid, totalInterest };
+    });
+  }, [schedule.chartData]);
   const tableTotals: TableTotals = useMemo(
     () => ({
       payment: schedule.rows.reduce((s, r) => s + r.payment, 0),
@@ -184,7 +215,13 @@ export default function MortgageCalculatorPage({
       (v, d) => formatCurrency(v, d ?? 2),
       "mortgage-schedule.xlsx",
     );
-  }, [schedule.rows, tableTotals, schedulePeriod, exportColumns, formatCurrency]);
+  }, [
+    schedule.rows,
+    tableTotals,
+    schedulePeriod,
+    exportColumns,
+    formatCurrency,
+  ]);
   const handleExportPdfTable = useCallback(async () => {
     if (schedule.rows.length === 0) return;
     await exportTableToPdf(
@@ -195,7 +232,13 @@ export default function MortgageCalculatorPage({
       (v, d) => formatCurrency(v, d ?? 2),
       "mortgage-schedule.pdf",
     );
-  }, [schedule.rows, tableTotals, schedulePeriod, exportColumns, formatCurrency]);
+  }, [
+    schedule.rows,
+    tableTotals,
+    schedulePeriod,
+    exportColumns,
+    formatCurrency,
+  ]);
   const handlePrintTable = useCallback(() => {
     if (schedule.rows.length === 0) return;
     printTable(
@@ -206,7 +249,14 @@ export default function MortgageCalculatorPage({
       (v, d) => formatCurrency(v, d ?? 2),
       t("calculator.paymentBreakdown"),
     );
-  }, [schedule.rows, tableTotals, schedulePeriod, exportColumns, formatCurrency, t]);
+  }, [
+    schedule.rows,
+    tableTotals,
+    schedulePeriod,
+    exportColumns,
+    formatCurrency,
+    t,
+  ]);
   const handlePrintFull = useCallback(() => {
     document.body.classList.add("print-refinancing-full");
     window.print();
@@ -271,18 +321,27 @@ export default function MortgageCalculatorPage({
             {/* Two Column Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
               {/* Left Column - Input Form */}
-              <div className="lg:col-span-1">
-                <div className="bg-white border border-border rounded-xl p-4 md:p-5 sticky top-24">
-                  <h2 className="text-base font-bold text-foreground mb-4">
-                    {t("calculator.inputTitle")}
-                  </h2>
-
-                  <div className="space-y-3">
-                    <div>
+              <div className="lg:col-span-1 space-y-4">
+                <Card className="rounded-xl border border-border bg-card shadow-sm border-l-2 border-l-accent sticky top-24">
+                  <CardHeader className="pb-3 border-b border-border">
+                    <CardTitle className="text-lg font-semibold text-foreground flex items-center gap-2">
+                      <Home className="h-5 w-5 text-accent shrink-0" />
+                      {t("calculator.inputTitle")}
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground font-normal mt-1">
+                      {t("calculator.mortgage.inputHint", {
+                        defaultValue:
+                          "Укажите стоимость жилья, первоначальный взнос, ставку и срок — расчёт обновится автоматически.",
+                      })}
+                    </p>
+                  </CardHeader>
+                  <CardContent className="space-y-4 pt-4">
+                    <div className="space-y-2">
                       <label
                         htmlFor={propertyPriceId}
-                        className="block text-xs font-medium text-foreground mb-1.5"
+                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
                       >
+                        <Home className="h-4 w-4 text-muted-foreground" />
                         {t("calculator.fields.propertyPrice")}
                       </label>
                       <input
@@ -292,18 +351,25 @@ export default function MortgageCalculatorPage({
                         onChange={(e) =>
                           setPropertyPrice(Number(e.target.value))
                         }
-                        className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                        className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       />
+                      <p className="text-xs text-muted-foreground leading-tight">
+                        {t("calculator.mortgage.propertyPriceHint", {
+                          defaultValue:
+                            "Полная стоимость недвижимости по договору.",
+                        })}
+                      </p>
                     </div>
 
-                    <div>
+                    <div className="space-y-2">
                       <label
                         htmlFor={downPaymentId}
-                        className="block text-xs font-medium text-foreground mb-1.5"
+                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
                       >
+                        <Banknote className="h-4 w-4 text-muted-foreground" />
                         {t("calculator.fields.downPayment")}
                       </label>
-                      <div className="flex gap-2 mb-2">
+                      <div className="flex gap-2">
                         <input
                           id={downPaymentId}
                           type="number"
@@ -312,22 +378,29 @@ export default function MortgageCalculatorPage({
                           onChange={(e) =>
                             setDownPayment(Number(e.target.value))
                           }
-                          className="flex-1 px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         />
                         <div
                           id={downPaymentPercentId}
-                          className="px-2.5 py-[9px] bg-secondary/50 rounded-md text-xs font-medium text-foreground"
+                          className="px-3 py-2 h-10 flex items-center bg-muted/50 rounded-xl text-sm font-medium text-foreground shrink-0"
                         >
                           {downPaymentPercent}%
                         </div>
                       </div>
+                      <p className="text-xs text-muted-foreground leading-tight">
+                        {t("calculator.mortgage.downPaymentHint", {
+                          defaultValue:
+                            "Сумма первоначального взноса. Справа — доля от стоимости.",
+                        })}
+                      </p>
                     </div>
 
-                    <div>
+                    <div className="space-y-2">
                       <label
                         htmlFor={interestRateId}
-                        className="block text-xs font-medium text-foreground mb-1.5"
+                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
                       >
+                        <Percent className="h-4 w-4 text-muted-foreground" />
                         {t("calculator.fields.interestRate")}
                       </label>
                       <input
@@ -338,15 +411,21 @@ export default function MortgageCalculatorPage({
                           setInterestRate(Number(e.target.value))
                         }
                         step={0.01}
-                        className="w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                        className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       />
+                      <p className="text-xs text-muted-foreground leading-tight">
+                        {t("calculator.mortgage.interestRateHint", {
+                          defaultValue: "Годовая процентная ставка по кредиту.",
+                        })}
+                      </p>
                     </div>
 
-                    <div>
+                    <div className="space-y-2">
                       <label
                         htmlFor={loanTermId}
-                        className="block text-xs font-medium text-foreground mb-1.5"
+                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
                       >
+                        <Calendar className="h-4 w-4 text-muted-foreground" />
                         {t("calculator.fields.loanTerm")}
                       </label>
                       <div className="flex gap-2">
@@ -355,7 +434,7 @@ export default function MortgageCalculatorPage({
                           type="number"
                           value={loanTerm}
                           onChange={(e) => setLoanTerm(Number(e.target.value))}
-                          className="flex-1 px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                          className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         />
                         <select
                           id={loanTermUnitId}
@@ -366,7 +445,7 @@ export default function MortgageCalculatorPage({
                             )
                           }
                           aria-label={t("calculator.fields.loanTerm")}
-                          className="px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent bg-white"
+                          className="h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 shrink-0"
                         >
                           <option value="years">{t("calculator.years")}</option>
                           <option value="months">
@@ -374,363 +453,441 @@ export default function MortgageCalculatorPage({
                           </option>
                         </select>
                       </div>
+                      <p className="text-xs text-muted-foreground leading-tight">
+                        {t("calculator.mortgage.loanTermHint", {
+                          defaultValue: "Срок кредита в годах или месяцах.",
+                        })}
+                      </p>
                     </div>
 
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <label className="block text-xs font-medium text-foreground">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <label className="block text-sm font-medium text-foreground">
                           {t("calculator.fields.paymentType")}
                         </label>
-                        <button
-                          type="button"
-                          onMouseEnter={() => setShowTooltip(true)}
-                          onMouseLeave={() => setShowTooltip(false)}
-                          onFocus={() => setShowTooltip(true)}
-                          onBlur={() => setShowTooltip(false)}
-                          aria-describedby={paymentTypeHelpId}
-                          aria-label={t("calculator.fields.paymentType")}
-                          className="relative"
-                        >
-                          <HelpCircle
-                            size={14}
-                            className="text-muted-foreground hover:text-foreground transition-colors"
-                          />
-                          {showTooltip && (
-                            <div
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <button
+                                type="button"
+                                aria-describedby={paymentTypeHelpId}
+                                aria-label={t("calculator.fields.paymentType")}
+                                className="rounded-full p-0.5 text-muted-foreground hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                <HelpCircle size={14} />
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent
                               id={paymentTypeHelpId}
-                              role="tooltip"
-                              className="absolute left-0 bottom-full mb-2 bg-foreground text-primary-foreground text-xs rounded-md p-2 w-48 z-10 shadow-lg"
+                              className="max-w-xs text-xs"
+                              side="top"
                             >
-                              <p className="font-semibold mb-1">Annuity:</p>
+                              <p className="font-semibold mb-1">
+                                {t("calculator.paymentType.annuity")}:
+                              </p>
                               <p className="mb-2">
                                 {t("calculator.paymentType.annuityDesc")}
                               </p>
                               <p className="font-semibold mb-1">
-                                {t("calculator.paymentType.differentiated")}
+                                {t("calculator.paymentType.differentiated")}:
                               </p>
                               <p>
                                 {t("calculator.paymentType.differentiatedDesc")}
                               </p>
-                            </div>
-                          )}
-                        </button>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       </div>
                       <div className="flex gap-2">
-                        <button
+                        <Button
                           type="button"
+                          variant={
+                            paymentType === "annuity" ? "default" : "outline"
+                          }
+                          size="sm"
                           onClick={() => setPaymentType("annuity")}
                           aria-pressed={paymentType === "annuity"}
-                          className={`flex-1 px-2.5 py-1.5 text-xs font-medium rounded-md transition-all ${
+                          className={cn(
+                            "flex-1 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                             paymentType === "annuity"
-                              ? "bg-accent text-accent-foreground"
-                              : "border border-input-border text-foreground hover:border-accent"
-                          }`}
+                              ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                              : "hover:bg-accent/10",
+                          )}
                         >
                           {t("calculator.paymentType.annuity")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           type="button"
+                          variant={
+                            paymentType === "differentiated"
+                              ? "default"
+                              : "outline"
+                          }
+                          size="sm"
                           onClick={() => setPaymentType("differentiated")}
                           aria-pressed={paymentType === "differentiated"}
-                          className={`flex-1 px-2.5 py-1.5 text-xs font-medium rounded-md transition-all ${
+                          className={cn(
+                            "flex-1 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                             paymentType === "differentiated"
-                              ? "bg-accent text-accent-foreground"
-                              : "border border-input-border text-foreground hover:border-accent"
-                          }`}
+                              ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                              : "hover:bg-accent/10",
+                          )}
                         >
                           {t("calculator.paymentType.differentiated")}
-                        </button>
+                        </Button>
                       </div>
+                      <p className="text-xs text-muted-foreground leading-tight">
+                        {t("calculator.mortgage.paymentTypeHint", {
+                          defaultValue:
+                            "Аннуитет — равные платежи; дифференцированный — уменьшающиеся.",
+                        })}
+                      </p>
                     </div>
 
-                    <button
-                      type="button"
-                      className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-medium py-2 text-sm rounded-md transition-colors mt-4"
-                    >
+                    <Button type="button" className="w-full mt-2">
                       {t("calculator.calculate")}
-                    </button>
-                  </div>
+                    </Button>
+                  </CardContent>
+                </Card>
 
-                  <div className="mt-3 p-2.5 bg-secondary/50 rounded-md border border-border">
-                    <p className="text-xs text-muted-foreground">
+                <Card className="rounded-xl border border-border bg-muted/20 shadow-sm">
+                  <CardContent className="p-4">
+                    <p className="text-xs text-muted-foreground leading-relaxed flex items-start gap-2">
+                      <FileText className="h-4 w-4 shrink-0 mt-0.5 text-muted-foreground" />
                       {t("calculator.tip")}
                     </p>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               </div>
 
               {/* Right Column - Results */}
               <div className="lg:col-span-2 space-y-6 md:space-y-8">
                 {/* Results Card */}
-                <div className="bg-white border border-border rounded-xl p-4 md:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 className="text-base font-bold text-foreground">
+                <Card className="rounded-xl border border-border bg-card shadow-sm">
+                  <CardHeader className="flex flex-row items-center justify-between gap-2 pb-4 border-b border-border">
+                    <CardTitle className="text-lg font-semibold text-foreground flex items-center gap-2">
+                      <FileText className="h-5 w-5 text-accent shrink-0" />
                       {t("calculator.results")}
-                    </h2>
+                    </CardTitle>
                     <div className="hide-in-pdf-capture flex flex-wrap gap-2">
-                      <button
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={handlePrintFull}
-                        className="px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                        disabled={isCapturingPdf}
+                        className="text-xs"
                       >
                         {t("calculator.refinancing.printFull")}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={handleDownloadPdfFull}
-                        className="px-3 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
+                        disabled={isCapturingPdf}
+                        className="text-xs"
                       >
                         {t("calculator.refinancing.downloadPdfFull")}
-                      </button>
+                      </Button>
                     </div>
-                  </div>
-                  {isCapturingPdf && (
-                    <div className="hide-in-pdf-capture mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
-                      <h3 className="text-sm font-semibold text-foreground mb-2">
-                        {t("calculator.refinancing.inputParameters")}
-                      </h3>
-                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.fields.propertyPrice")}: </dt>
-                          <dd className="inline font-medium">{formatCurrency(propertyPrice, 0)}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.fields.downPayment")}: </dt>
-                          <dd className="inline font-medium">{formatCurrency(downPayment, 0)}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.fields.interestRate")}: </dt>
-                          <dd className="inline font-medium">{interestRate}%</dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.fields.loanTerm")}: </dt>
-                          <dd className="inline font-medium">
-                            {loanTerm} {loanTermUnit === "years" ? t("calculator.years") : t("calculator.months")}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="text-muted-foreground inline">{t("calculator.fields.paymentType")}: </dt>
-                          <dd className="inline font-medium">
-                            {paymentType === "annuity" ? t("calculator.paymentType.annuity") : t("calculator.paymentType.differentiated")}
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
-                  )}
-                  <div ref={resultsCardRef} className="print-area-full">
-                  <div
-                    className="sr-only"
-                    aria-live="polite"
-                    aria-atomic="true"
-                  >
-                    {`${t("calculator.monthlyPayment")}: ${formatCurrency(
-                      monthlyPayment,
-                      2,
-                    )}. ${t("calculator.totalInterest")}: ${formatCurrency(
-                      totalInterest,
-                      0,
-                    )}.`}
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="bg-primary/5 rounded-md p-3">
-                      <p className="text-xs text-muted-foreground mb-0.5">
-                        {t("calculator.monthlyPayment")}
-                      </p>
-                      <p className="text-xl md:text-2xl font-bold text-primary">
-                        {formatCurrency(monthlyPayment, 2)}
-                      </p>
-                    </div>
-                    <div className="bg-accent/5 rounded-md p-3">
-                      <p className="text-xs text-muted-foreground mb-0.5">
-                        {t("calculator.totalInterest")}
-                      </p>
-                      <p className="text-xl md:text-2xl font-bold text-accent">
-                        {formatCurrency(totalInterest, 0)}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Statistics */}
-                  <div className="mt-5">
-                    <CalculatorStats
-                      monthlyPayment={monthlyPayment}
-                      totalInterest={totalInterest}
-                      totalDebt={principal + totalInterest}
-                      overpaymentPercent={Number(overpaymentPercent)}
-                      formatCurrency={formatCurrency}
-                    />
-                  </div>
-
-                  {/* Breakdown Table */}
-                  <div className="mt-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                      <h3 className="font-semibold text-sm text-foreground">
-                        {t("calculator.paymentBreakdown")}
-                      </h3>
-                      {schedule.rows.length > 0 && !isCapturingPdf && (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <div className="flex rounded-md border border-border overflow-hidden">
-                            <button
-                              type="button"
-                              onClick={() => setSchedulePeriod("year")}
-                              className={cn(
-                                "px-3 py-1.5 text-xs font-medium transition-colors",
-                                schedulePeriod === "year"
-                                  ? "bg-accent text-accent-foreground"
-                                  : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50",
-                              )}
-                            >
-                              {t("calculator.refinancing.byYear")}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setSchedulePeriod("month")}
-                              className={cn(
-                                "px-3 py-1.5 text-xs font-medium transition-colors",
-                                schedulePeriod === "month"
-                                  ? "bg-accent text-accent-foreground"
-                                  : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50",
-                              )}
-                            >
-                              {t("calculator.refinancing.byMonth")}
-                            </button>
+                  </CardHeader>
+                  <CardContent className="p-4 md:p-6 pt-6">
+                    {isCapturingPdf && (
+                      <div className="hide-in-pdf-capture mb-4 p-3 bg-muted/50 rounded-md border border-border print:hidden">
+                        <h3 className="text-sm font-semibold text-foreground mb-2">
+                          {t("calculator.refinancing.inputParameters")}
+                        </h3>
+                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                          <div>
+                            <dt className="text-muted-foreground inline">
+                              {t("calculator.fields.propertyPrice")}:{" "}
+                            </dt>
+                            <dd className="inline font-medium">
+                              {formatCurrency(propertyPrice, 0)}
+                            </dd>
                           </div>
-                          <div className="flex gap-1.5">
-                            <button
-                              type="button"
-                              onClick={handleExportExcel}
-                              className="px-2.5 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
-                            >
-                              {t("calculator.refinancing.exportExcel")}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={handleExportPdfTable}
-                              className="px-2.5 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
-                            >
-                              {t("calculator.refinancing.exportPdfTable")}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={handlePrintTable}
-                              className="px-2.5 py-1.5 text-xs font-medium border border-border rounded-md hover:bg-secondary/50 transition-colors"
-                            >
-                              {t("calculator.refinancing.printTable")}
-                            </button>
+                          <div>
+                            <dt className="text-muted-foreground inline">
+                              {t("calculator.fields.downPayment")}:{" "}
+                            </dt>
+                            <dd className="inline font-medium">
+                              {formatCurrency(downPayment, 0)}
+                            </dd>
                           </div>
-                        </div>
-                      )}
-                    </div>
-                    {schedule.rows.length > 0 && (
-                      <div className={cn("overflow-x-auto", isCapturingPdf ? "" : "max-h-[420px] overflow-y-auto")}>
-                        <table className="w-full text-xs">
-                          <caption className="sr-only">
-                            {t("calculator.paymentBreakdown")}
-                          </caption>
-                          <thead className="sticky top-0 bg-muted z-10">
-                            <tr className="border-b border-border">
-                              <th
-                                scope="col"
-                                className="text-left py-2 px-2 font-medium text-muted-foreground"
-                              >
-                                {t("calculator.table.year")}
-                              </th>
-                              {schedulePeriod === "month" && (
-                                <th
-                                  scope="col"
-                                  className="text-left py-2 px-2 font-medium text-muted-foreground"
-                                >
-                                  {t("calculator.refinancing.month")}
-                                </th>
-                              )}
-                              <th
-                                scope="col"
-                                className="text-right py-2 px-2 font-medium text-muted-foreground"
-                              >
-                                {t("calculator.table.payment")}
-                              </th>
-                              <th
-                                scope="col"
-                                className="text-right py-2 px-2 font-medium text-muted-foreground"
-                              >
-                                {t("calculator.charts.labels.principal")}
-                              </th>
-                              <th
-                                scope="col"
-                                className="text-right py-2 px-2 font-medium text-muted-foreground"
-                              >
-                                {t("calculator.table.interest")}
-                              </th>
-                              <th
-                                scope="col"
-                                className="text-right py-2 px-2 font-medium text-muted-foreground"
-                              >
-                                {t("calculator.table.balance")}
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {schedule.rows.map((row, idx) => (
-                              <tr
-                                key={
-                                  schedulePeriod === "month" && row.month != null
-                                    ? `${row.year}-${row.month}`
-                                    : row.year
-                                }
-                                className="border-b border-border hover:bg-secondary/20 transition-colors"
-                              >
-                                <td className="py-2 px-2">{row.year}</td>
-                                {schedulePeriod === "month" && (
-                                  <td className="py-2 px-2">
-                                    {row.month ?? idx + 1}
-                                  </td>
-                                )}
-                                <td className="text-right py-2 px-2">
-                                  {formatCurrency(row.payment, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2">
-                                  {formatCurrency(row.principal, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2 text-accent">
-                                  {formatCurrency(row.interest, 2)}
-                                </td>
-                                <td className="text-right py-2 px-2 font-medium">
-                                  {formatCurrency(row.balance, 2)}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                          <tfoot>
-                            <tr className="sticky bottom-0 border-t-2 border-border bg-muted font-medium z-10">
-                              <td
-                                className="py-2 px-2"
-                                colSpan={
-                                  schedulePeriod === "month" ? 2 : 1
-                                }
-                              >
-                                {t("calculator.refinancing.total")}
-                              </td>
-                              <td className="text-right py-2 px-2">
-                                {formatCurrency(tableTotals.payment, 2)}
-                              </td>
-                              <td className="text-right py-2 px-2">
-                                {formatCurrency(tableTotals.principal, 2)}
-                              </td>
-                              <td className="text-right py-2 px-2 text-accent">
-                                {formatCurrency(tableTotals.interest, 2)}
-                              </td>
-                              <td className="text-right py-2 px-2">
-                                {formatCurrency(0, 2)}
-                              </td>
-                            </tr>
-                          </tfoot>
-                        </table>
+                          <div>
+                            <dt className="text-muted-foreground inline">
+                              {t("calculator.fields.interestRate")}:{" "}
+                            </dt>
+                            <dd className="inline font-medium">
+                              {interestRate}%
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-muted-foreground inline">
+                              {t("calculator.fields.loanTerm")}:{" "}
+                            </dt>
+                            <dd className="inline font-medium">
+                              {loanTerm}{" "}
+                              {loanTermUnit === "years"
+                                ? t("calculator.years")
+                                : t("calculator.months")}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-muted-foreground inline">
+                              {t("calculator.fields.paymentType")}:{" "}
+                            </dt>
+                            <dd className="inline font-medium">
+                              {paymentType === "annuity"
+                                ? t("calculator.paymentType.annuity")
+                                : t("calculator.paymentType.differentiated")}
+                            </dd>
+                          </div>
+                        </dl>
                       </div>
                     )}
-                  </div>
-                </div>
-                </div>
+                    <div ref={resultsCardRef} className="print-area-full">
+                      <div
+                        className="sr-only"
+                        aria-live="polite"
+                        aria-atomic="true"
+                      >
+                        {`${t("calculator.monthlyPayment")}: ${formatCurrency(
+                          monthlyPayment,
+                          2,
+                        )}. ${t("calculator.totalInterest")}: ${formatCurrency(
+                          totalInterest,
+                          0,
+                        )}.`}
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="rounded-xl bg-primary/10 border border-primary/20 p-4">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            {t("calculator.monthlyPayment")}
+                          </p>
+                          <p className="text-xl md:text-2xl font-bold text-primary tabular-nums">
+                            {formatCurrency(monthlyPayment, 2)}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-success/10 border border-success/20 p-4">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            {t("calculator.totalInterest")}
+                          </p>
+                          <p className="text-xl md:text-2xl font-bold text-success tabular-nums">
+                            {formatCurrency(totalInterest, 0)}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Statistics */}
+                      <div className="mt-5">
+                        <CalculatorStats
+                          monthlyPayment={monthlyPayment}
+                          totalInterest={totalInterest}
+                          totalDebt={principal + totalInterest}
+                          overpaymentPercent={Number(overpaymentPercent)}
+                          formatCurrency={formatCurrency}
+                        />
+                      </div>
+
+                      {/* Breakdown Table */}
+                      <div className="mt-6 pt-5 border-t border-border">
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                          <h3 className="font-semibold text-sm text-foreground">
+                            {t("calculator.paymentBreakdown")}
+                          </h3>
+                          {schedule.rows.length > 0 && !isCapturingPdf && (
+                            <div className="flex flex-wrap items-center gap-2">
+                              <div className="flex rounded-lg border border-border overflow-hidden">
+                                <Button
+                                  type="button"
+                                  variant={
+                                    schedulePeriod === "year"
+                                      ? "default"
+                                      : "ghost"
+                                  }
+                                  size="sm"
+                                  onClick={() => setSchedulePeriod("year")}
+                                  className={cn(
+                                    "rounded-none text-xs font-medium",
+                                    schedulePeriod === "year"
+                                      ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                                      : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50 hover:text-foreground",
+                                  )}
+                                >
+                                  {t("calculator.refinancing.byYear")}
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant={
+                                    schedulePeriod === "month"
+                                      ? "default"
+                                      : "ghost"
+                                  }
+                                  size="sm"
+                                  onClick={() => setSchedulePeriod("month")}
+                                  className={cn(
+                                    "rounded-none text-xs font-medium",
+                                    schedulePeriod === "month"
+                                      ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                                      : "bg-secondary/30 text-muted-foreground hover:bg-secondary/50 hover:text-foreground",
+                                  )}
+                                >
+                                  {t("calculator.refinancing.byMonth")}
+                                </Button>
+                              </div>
+                              <div className="flex gap-1.5">
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={handleExportExcel}
+                                  className="text-xs"
+                                >
+                                  {t("calculator.refinancing.exportExcel")}
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={handleExportPdfTable}
+                                  disabled={isCapturingPdf}
+                                  className="text-xs"
+                                >
+                                  {t("calculator.refinancing.exportPdfTable")}
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={handlePrintTable}
+                                  disabled={isCapturingPdf}
+                                  className="text-xs"
+                                >
+                                  {t("calculator.refinancing.printTable")}
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                        {schedule.rows.length > 0 && (
+                          <div
+                            className={cn(
+                              "overflow-x-auto",
+                              isCapturingPdf
+                                ? ""
+                                : "max-h-[420px] overflow-y-auto",
+                            )}
+                          >
+                            <table className="w-full text-xs">
+                              <caption className="sr-only">
+                                {t("calculator.paymentBreakdown")}
+                              </caption>
+                              <thead className="sticky top-0 bg-muted z-10">
+                                <tr className="border-b border-border">
+                                  <th
+                                    scope="col"
+                                    className="text-left py-2 px-2 font-medium text-muted-foreground"
+                                  >
+                                    {t("calculator.table.year")}
+                                  </th>
+                                  {schedulePeriod === "month" && (
+                                    <th
+                                      scope="col"
+                                      className="text-left py-2 px-2 font-medium text-muted-foreground"
+                                    >
+                                      {t("calculator.refinancing.month")}
+                                    </th>
+                                  )}
+                                  <th
+                                    scope="col"
+                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                  >
+                                    {t("calculator.table.payment")}
+                                  </th>
+                                  <th
+                                    scope="col"
+                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                  >
+                                    {t("calculator.charts.labels.principal")}
+                                  </th>
+                                  <th
+                                    scope="col"
+                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                  >
+                                    {t("calculator.table.interest")}
+                                  </th>
+                                  <th
+                                    scope="col"
+                                    className="text-right py-2 px-2 font-medium text-muted-foreground"
+                                  >
+                                    {t("calculator.table.balance")}
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {schedule.rows.map((row, idx) => (
+                                  <tr
+                                    key={
+                                      schedulePeriod === "month" &&
+                                      row.month != null
+                                        ? `${row.year}-${row.month}`
+                                        : row.year
+                                    }
+                                    className="border-b border-border hover:bg-secondary/20 transition-colors"
+                                  >
+                                    <td className="py-2 px-2">{row.year}</td>
+                                    {schedulePeriod === "month" && (
+                                      <td className="py-2 px-2">
+                                        {row.month ?? idx + 1}
+                                      </td>
+                                    )}
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(row.payment, 2)}
+                                    </td>
+                                    <td className="text-right py-2 px-2">
+                                      {formatCurrency(row.principal, 2)}
+                                    </td>
+                                    <td className="text-right py-2 px-2 text-accent">
+                                      {formatCurrency(row.interest, 2)}
+                                    </td>
+                                    <td className="text-right py-2 px-2 font-medium">
+                                      {formatCurrency(row.balance, 2)}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                              <tfoot>
+                                <tr className="sticky bottom-0 border-t-2 border-border bg-muted font-medium z-10">
+                                  <td
+                                    className="py-2 px-2"
+                                    colSpan={schedulePeriod === "month" ? 2 : 1}
+                                  >
+                                    {t("calculator.refinancing.total")}
+                                  </td>
+                                  <td className="text-right py-2 px-2">
+                                    {formatCurrency(tableTotals.payment, 2)}
+                                  </td>
+                                  <td className="text-right py-2 px-2">
+                                    {formatCurrency(tableTotals.principal, 2)}
+                                  </td>
+                                  <td className="text-right py-2 px-2 text-accent">
+                                    {formatCurrency(tableTotals.interest, 2)}
+                                  </td>
+                                  <td className="text-right py-2 px-2">
+                                    {formatCurrency(0, 2)}
+                                  </td>
+                                </tr>
+                              </tfoot>
+                            </table>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
 
                 {/* Charts Section */}
                 <div className="space-y-6 md:space-y-8">
@@ -745,37 +902,43 @@ export default function MortgageCalculatorPage({
                     title={t("calculator.charts.balanceOverTime")}
                     formatCurrency={formatCurrency}
                     formatCurrencyCompact={formatCurrencyCompact}
+                    data={schedule.chartData}
                   />
                   <InterestBreakdownChart
                     title={t("calculator.charts.annualBreakdown")}
                     formatCurrency={formatCurrency}
                     formatCurrencyCompact={formatCurrencyCompact}
+                    data={schedule.chartData}
                   />
                   <CumulativeChart
                     title={t("calculator.charts.cumulative")}
                     formatCurrency={formatCurrency}
                     formatCurrencyCompact={formatCurrencyCompact}
+                    data={cumulativeChartData}
                   />
                 </div>
 
                 {/* About Section */}
-                <div className="bg-white border border-border rounded-xl p-4 md:p-6">
-                  <h2 className="text-sm font-bold text-foreground mb-3">
-                    {t("calculator.about.title")}
-                  </h2>
-                  <p className="text-muted-foreground text-xs leading-relaxed mb-3">
-                    {t("calculator.about.description")}
-                  </p>
-                  <h3 className="font-semibold text-xs text-foreground mb-1.5">
-                    {t("calculator.about.formula")}
-                  </h3>
-                  <p className="text-muted-foreground text-xs font-mono bg-secondary/30 p-2 rounded mb-2">
-                    A = P(1 + r)^t
-                  </p>
-                  <p className="text-xs text-muted-foreground italic">
-                    {t("calculator.about.formulaNote")}
-                  </p>
-                </div>
+                <Card className="rounded-xl border border-border bg-card shadow-sm">
+                  <CardContent className="p-4 md:p-6">
+                    <h2 className="text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-muted-foreground" />
+                      {t("calculator.about.title")}
+                    </h2>
+                    <p className="text-muted-foreground text-xs leading-relaxed mb-3">
+                      {t("calculator.about.description")}
+                    </p>
+                    <h3 className="font-semibold text-xs text-foreground mb-1.5">
+                      {t("calculator.about.formula")}
+                    </h3>
+                    <p className="text-muted-foreground text-xs font-mono bg-secondary/30 p-2 rounded mb-2">
+                      A = P(1 + r)^t
+                    </p>
+                    <p className="text-xs text-muted-foreground italic">
+                      {t("calculator.about.formulaNote")}
+                    </p>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
