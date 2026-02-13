@@ -396,6 +396,19 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "проценты по статье 395 ГК РФ",
     ],
   },
+  "penalty-contract": {
+    name: "Калькулятор неустойки по договору",
+    description:
+      "Расчёт неустойки по договору: календарные или рабочие дни, ставка в % годовых, % в день или твёрдая сумма, лимит, исключаемые периоды, частичные оплаты и доп. задолженности.",
+    searches: [
+      "калькулятор неустойки",
+      "расчёт неустойки по договору",
+      "неустойка по договору калькулятор",
+      "калькулятор неустойки по договору онлайн",
+      "рабочие дни неустойка",
+      "неустойка процент годовых",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -527,6 +540,14 @@ export const calculatorsByCategory: Record<
       path: "/gk395",
     },
     {
+      id: "penalty-contract",
+      name: "Калькулятор неустойки по договору",
+      description:
+        "Расчёт неустойки по договору: календарные/рабочие дни, ставка, лимит, исключения, выплаты",
+      uses: 180000,
+      path: "/penalty-contract",
+    },
+    {
       id: "property-deduction",
       name: "Калькулятор имущественного вычета",
       description:
@@ -615,6 +636,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   ndfl: ["ru"],
   peni: ["ru"],
   gk395: ["ru"],
+  "penalty-contract": ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
   "loan-interest": ["ru"],
