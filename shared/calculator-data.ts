@@ -409,6 +409,17 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "неустойка процент годовых",
     ],
   },
+  "penalty-ddu": {
+    name: "Калькулятор неустойки по ДДУ",
+    description:
+      "Расчёт неустойки по договору участия в долевом строительстве (214-ФЗ): физлицо 1/150, юрлицо 1/300 ключевой ставки, моратории, ст. 193 ГК.",
+    searches: [
+      "калькулятор неустойки по ДДУ",
+      "неустойка по ДДУ 214-ФЗ",
+      "расчёт неустойки ДДУ",
+      "неустойка по долевому строительству калькулятор",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -548,6 +559,14 @@ export const calculatorsByCategory: Record<
       path: "/penalty-contract",
     },
     {
+      id: "penalty-ddu",
+      name: "Калькулятор неустойки по ДДУ",
+      description:
+        "Расчёт неустойки по ДДУ (214-ФЗ): 1/150 и 1/300 ключевой ставки, моратории, ст. 193 ГК",
+      uses: 120000,
+      path: "/penalty-ddu",
+    },
+    {
       id: "property-deduction",
       name: "Калькулятор имущественного вычета",
       description:
@@ -637,6 +656,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   peni: ["ru"],
   gk395: ["ru"],
   "penalty-contract": ["ru"],
+  "penalty-ddu": ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
   "loan-interest": ["ru"],

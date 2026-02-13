@@ -271,6 +271,11 @@ body.pdf-capturing .hide-in-pdf-capture {
   display: none !important;
 }
 
+/* Show "Исходные данные" block only in PDF export (on screen it's hidden) */
+body.pdf-capturing .show-in-print-pdf {
+  display: block !important;
+}
+
 /* Print: show only refinancing calculation area when printing full calculation */
 @media print {
   body.print-refinancing-full * {
