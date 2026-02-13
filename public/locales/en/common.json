@@ -247,8 +247,17 @@
         "monthlyPayment": "Monthly payment",
         "overpayment": "Total overpayment"
       },
+      "goToResults": "Go to results",
       "mainParamsLabel": "Main parameters",
       "inputHint": "Result updates automatically when you change the inputs.",
+      "quickSummary": "Key metrics",
+      "analysisTitle": "Calculation details",
+      "eventsTimeline": "Loan events",
+      "tabs": {
+        "table": "Table",
+        "charts": "Charts",
+        "analytics": "Analytics"
+      },
       "issueDateHint": "Date the loan was disbursed. Used to compute the first interest period.",
       "paymentParamsTitle": "Payment type and schedule",
       "paymentParamsHint": "Enter loan amount, rate, term and issue date — the calculation will update automatically.",
@@ -285,10 +294,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Overpayment without early repayment",
+        "totalInterest": "Overpayment",
         "totalPayment": "Total payment",
         "savings": "Savings",
         "termReductionMonths": "Term reduction",
-        "termMonths": "Term (months)"
+        "termMonths": "Term (months)",
+        "effectiveRate": "Effective load",
+        "overpaymentPercent": "Overpayment, %"
       },
       "summary": {
         "totalEarlyRepayments": "Total early repayments",

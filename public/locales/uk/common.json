@@ -245,6 +245,15 @@
         "monthlyPayment": "Щомісячний платіж",
         "overpayment": "Загальна переплата"
       },
+      "goToResults": "До результатів",
+      "quickSummary": "Ключові підсумки",
+      "analysisTitle": "Деталізація розрахунку",
+      "eventsTimeline": "Події договору",
+      "tabs": {
+        "table": "Таблиця",
+        "charts": "Графіки",
+        "analytics": "Аналітика"
+      },
       "mainParamsLabel": "Основні параметри",
       "inputHint": "Результат оновлюється автоматично при зміні даних.",
       "issueDateHint": "Дата видачі кредиту. Потрібна для розрахунку першого періоду відсотків.",
@@ -283,10 +292,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Переплата без дострокового",
+        "totalInterest": "Переплата",
         "totalPayment": "Загальна сума виплат",
         "savings": "Економія",
         "termReductionMonths": "Скорочення строку",
-        "termMonths": "Строк (міс.)"
+        "termMonths": "Строк (міс.)",
+        "effectiveRate": "Ефективне навантаження",
+        "overpaymentPercent": "Переплата, %"
       },
       "summary": {
         "totalEarlyRepayments": "Сума дострокових погашень",

@@ -336,6 +336,15 @@
         "monthlyPayment": "الدفع الشهري",
         "overpayment": "إجمالي الفوائد"
       },
+      "goToResults": "الانتقال إلى النتائج",
+      "quickSummary": "المؤشرات الرئيسية",
+      "analysisTitle": "تفاصيل الحساب",
+      "eventsTimeline": "أحداث القرض",
+      "tabs": {
+        "table": "جدول",
+        "charts": "رسوم بيانية",
+        "analytics": "تحليلات"
+      },
       "mainParamsLabel": "المعاملات الرئيسية",
       "inputHint": "يتحدث النتيجة تلقائياً عند تغيير المدخلات.",
       "issueDateHint": "تاريخ صرف القرض. يُستخدم لفترة الفائدة الأولى.",
@@ -374,10 +383,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "الفوائد بدون سداد مبكر",
+        "totalInterest": "الفوائد الزائدة",
         "totalPayment": "إجمالي الدفع",
         "savings": "التوفير",
         "termReductionMonths": "تقليل المدة",
-        "termMonths": "المدة (أشهر)"
+        "termMonths": "المدة (أشهر)",
+        "effectiveRate": "الحمل الفعّال",
+        "overpaymentPercent": "الفوائد الزائدة، %"
       },
       "summary": {
         "totalEarlyRepayments": "إجمالي السدادات المبكرة",

@@ -245,8 +245,17 @@
         "monthlyPayment": "Pago mensual",
         "overpayment": "Intereses totales"
       },
+      "goToResults": "Go to results",
       "mainParamsLabel": "Parámetros principales",
       "inputHint": "El resultado se actualiza automáticamente al cambiar los datos.",
+      "quickSummary": "Key metrics",
+      "analysisTitle": "Calculation details",
+      "eventsTimeline": "Loan events",
+      "tabs": {
+        "table": "Table",
+        "charts": "Charts",
+        "analytics": "Analytics"
+      },
       "issueDateHint": "Fecha de disposición del préstamo. Se usa para el primer período de intereses.",
       "paymentParamsTitle": "Tipo de pago y cuadro",
       "paymentParamsHint": "Introduzca importe, tipo, plazo y fecha de disposición — el cálculo se actualizará automáticamente.",
@@ -283,10 +292,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Intereses sin amortización anticipada",
+        "totalInterest": "Overpayment",
         "totalPayment": "Total a pagar",
         "savings": "Ahorro",
         "termReductionMonths": "Reducción de plazo",
-        "termMonths": "Plazo (meses)"
+        "termMonths": "Plazo (meses)",
+        "effectiveRate": "Effective load",
+        "overpaymentPercent": "Surpago, %"
       },
       "summary": {
         "totalEarlyRepayments": "Total amortizaciones anticipadas",

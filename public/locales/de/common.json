@@ -336,8 +336,17 @@
         "monthlyPayment": "Monatliche Rate",
         "overpayment": "Gesamtzinsen"
       },
+      "goToResults": "Go to results",
       "mainParamsLabel": "Hauptparameter",
       "inputHint": "Das Ergebnis aktualisiert sich automatisch bei Änderung der Eingaben.",
+      "quickSummary": "Key metrics",
+      "analysisTitle": "Calculation details",
+      "eventsTimeline": "Loan events",
+      "tabs": {
+        "table": "Table",
+        "charts": "Charts",
+        "analytics": "Analytics"
+      },
       "issueDateHint": "Datum der Kreditauszahlung. Wird für die erste Zinsperiode verwendet.",
       "paymentParamsTitle": "Zahlungsart und -plan",
       "paymentParamsHint": "Geben Sie Kreditsumme, Zinssatz, Laufzeit und Auszahlungsdatum ein — die Berechnung aktualisiert sich automatisch.",
@@ -374,10 +383,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Zinsen ohne Sondertilgung",
+        "totalInterest": "Overpayment",
         "totalPayment": "Gesamtzahlung",
         "savings": "Ersparnis",
         "termReductionMonths": "Laufzeitverkürzung",
-        "termMonths": "Laufzeit (Mon.)"
+        "termMonths": "Laufzeit (Mon.)",
+        "effectiveRate": "Effective load",
+        "overpaymentPercent": "Überzahlung, %"
       },
       "summary": {
         "totalEarlyRepayments": "Summe der Sondertilgungen",

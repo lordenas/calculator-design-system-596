@@ -245,8 +245,17 @@
         "monthlyPayment": "Pagamento mensal",
         "overpayment": "Juros totais"
       },
+      "goToResults": "Go to results",
       "mainParamsLabel": "Parâmetros principais",
       "inputHint": "O resultado atualiza automaticamente ao alterar os dados.",
+      "quickSummary": "Key metrics",
+      "analysisTitle": "Calculation details",
+      "eventsTimeline": "Loan events",
+      "tabs": {
+        "table": "Table",
+        "charts": "Charts",
+        "analytics": "Analytics"
+      },
       "issueDateHint": "Data de liberação do empréstimo. Usada para o primeiro período de juros.",
       "paymentParamsTitle": "Tipo de pagamento e cronograma",
       "paymentParamsHint": "Informe valor, taxa, prazo e data de liberação — o cálculo será atualizado automaticamente.",
@@ -283,10 +292,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Juros sem amortização antecipada",
+        "totalInterest": "Overpayment",
         "totalPayment": "Pagamento total",
         "savings": "Economia",
         "termReductionMonths": "Redução do prazo",
-        "termMonths": "Prazo (meses)"
+        "termMonths": "Prazo (meses)",
+        "effectiveRate": "Effective load",
+        "overpaymentPercent": "Juros adicionais, %"
       },
       "summary": {
         "totalEarlyRepayments": "Total de amortizações antecipadas",

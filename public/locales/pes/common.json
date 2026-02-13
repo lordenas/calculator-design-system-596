@@ -336,6 +336,15 @@
         "monthlyPayment": "پرداخت ماهانه",
         "overpayment": "کل بهره"
       },
+      "goToResults": "رفتن به نتایج",
+      "quickSummary": "خلاصه شاخص‌ها",
+      "analysisTitle": "جزئیات محاسبه",
+      "eventsTimeline": "رویدادهای وام",
+      "tabs": {
+        "table": "جدول",
+        "charts": "نمودارها",
+        "analytics": "تحلیل"
+      },
       "mainParamsLabel": "پارامترهای اصلی",
       "inputHint": "نتیجه با تغییر ورودی‌ها خودکار به‌روز می‌شود.",
       "issueDateHint": "تاریخ اعطای وام. برای اولین دوره بهره استفاده می‌شود.",
@@ -374,10 +383,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "بهره بدون پرداخت زودهنگام",
+        "totalInterest": "بهره اضافی",
         "totalPayment": "کل پرداخت",
         "savings": "صرفه‌جویی",
         "termReductionMonths": "کاهش مدت",
-        "termMonths": "مدت (ماه)"
+        "termMonths": "مدت (ماه)",
+        "effectiveRate": "بار مؤثر",
+        "overpaymentPercent": "بهره اضافی، %"
       },
       "summary": {
         "totalEarlyRepayments": "مجموع پرداخت‌های زودهنگام",

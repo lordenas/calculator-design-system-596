@@ -245,6 +245,15 @@
         "monthlyPayment": "Maandelijkse betaling",
         "overpayment": "Totale rente"
       },
+      "goToResults": "Naar resultaten",
+      "quickSummary": "Kerncijfers",
+      "analysisTitle": "Berekeningsdetails",
+      "eventsTimeline": "Leninggebeurtenissen",
+      "tabs": {
+        "table": "Tabel",
+        "charts": "Grafieken",
+        "analytics": "Analyse"
+      },
       "mainParamsLabel": "Hoofdparameters",
       "inputHint": "Het resultaat werkt automatisch bij bij wijziging van de gegevens.",
       "issueDateHint": "Datum van uitbetaling van de lening. Gebruikt voor de eerste renteperiode.",
@@ -283,10 +292,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Rente zonder vervroegde aflossing",
+        "totalInterest": "Overrente",
         "totalPayment": "Totale betaling",
         "savings": "Besparing",
         "termReductionMonths": "Korting looptijd",
-        "termMonths": "Looptijd (mnd)"
+        "termMonths": "Looptijd (mnd)",
+        "effectiveRate": "Effectieve last",
+        "overpaymentPercent": "Overrente, %"
       },
       "summary": {
         "totalEarlyRepayments": "Totaal vervroegde aflossingen",

@@ -336,8 +336,17 @@
         "monthlyPayment": "Paiement mensuel",
         "overpayment": "Intérêts totaux"
       },
+      "goToResults": "Go to results",
       "mainParamsLabel": "Paramètres principaux",
       "inputHint": "Le résultat se met à jour automatiquement lorsque vous modifiez les données.",
+      "quickSummary": "Key metrics",
+      "analysisTitle": "Calculation details",
+      "eventsTimeline": "Loan events",
+      "tabs": {
+        "table": "Table",
+        "charts": "Charts",
+        "analytics": "Analytics"
+      },
       "issueDateHint": "Date de déblocage du prêt. Utilisée pour la première période d'intérêts.",
       "paymentParamsTitle": "Type de paiement et échéancier",
       "paymentParamsHint": "Saisissez le montant, le taux, la durée et la date de déblocage — le calcul se met à jour automatiquement.",
@@ -374,10 +383,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Intérêts sans anticipé",
+        "totalInterest": "Overpayment",
         "totalPayment": "Total des paiements",
         "savings": "Économie",
         "termReductionMonths": "Réduction de durée",
-        "termMonths": "Durée (mois)"
+        "termMonths": "Durée (mois)",
+        "effectiveRate": "Effective load",
+        "overpaymentPercent": "Surcoût, %"
       },
       "summary": {
         "totalEarlyRepayments": "Total des remboursements anticipés",

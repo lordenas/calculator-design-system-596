@@ -245,6 +245,15 @@
         "monthlyPayment": "Månadsbetalning",
         "overpayment": "Total ränta"
       },
+      "goToResults": "Till resultat",
+      "quickSummary": "Nyckeltal",
+      "analysisTitle": "Beräkningsdetaljer",
+      "eventsTimeline": "Lånehändelser",
+      "tabs": {
+        "table": "Tabell",
+        "charts": "Diagram",
+        "analytics": "Analys"
+      },
       "mainParamsLabel": "Huvudparametrar",
       "inputHint": "Resultatet uppdateras automatiskt när du ändrar indata.",
       "issueDateHint": "Datum då lånet utbetaldes. Används för första ränteperioden.",
@@ -283,10 +292,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Ränta utan tidig amortering",
+        "totalInterest": "Overränta",
         "totalPayment": "Total betalning",
         "savings": "Besparing",
         "termReductionMonths": "Löptidsförkortning",
-        "termMonths": "Löptid (mån)"
+        "termMonths": "Löptid (mån)",
+        "effectiveRate": "Effektiv belastning",
+        "overpaymentPercent": "Overränta, %"
       },
       "summary": {
         "totalEarlyRepayments": "Summa tidiga amorteringar",

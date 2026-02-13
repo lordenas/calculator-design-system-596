@@ -247,8 +247,17 @@
         "monthlyPayment": "Ежемесячный платёж",
         "overpayment": "Общая переплата"
       },
+      "goToResults": "К результатам",
       "mainParamsLabel": "Основные параметры",
       "inputHint": "Результат обновляется автоматически при изменении данных.",
+      "quickSummary": "Ключевые итоги",
+      "analysisTitle": "Детализация расчёта",
+      "eventsTimeline": "События договора",
+      "tabs": {
+        "table": "Таблица",
+        "charts": "Графики",
+        "analytics": "Аналитика"
+      },
       "issueDateHint": "Дата выдачи кредита. Нужна для расчёта первого периода начисления процентов.",
       "paymentParamsTitle": "Тип платежа и график",
       "paymentParamsHint": "Укажите сумму кредита, ставку, срок и дату выдачи — расчёт обновится автоматически.",
@@ -285,10 +294,13 @@
       },
       "kpi": {
         "overpaymentWithoutEarly": "Переплата без досрочного",
+        "totalInterest": "Переплата",
         "totalPayment": "Общая сумма выплат",
         "savings": "Экономия",
         "termReductionMonths": "Сокращение срока",
-        "termMonths": "Срок (мес)"
+        "termMonths": "Срок (мес)",
+        "effectiveRate": "Эффективная нагрузка",
+        "overpaymentPercent": "Переплата, %"
       },
       "summary": {
         "totalEarlyRepayments": "Сумма досрочных погашений",
