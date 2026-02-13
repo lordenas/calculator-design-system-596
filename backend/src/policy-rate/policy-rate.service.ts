@@ -16,6 +16,22 @@ export class PolicyRateService {
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
+  private compressToRateChangePoints(rates: PolicyRatePoint[]): PolicyRatePoint[] {
+    if (rates.length <= 1) return rates;
+
+    const compact: PolicyRatePoint[] = [];
+    let prevValue: number | null = null;
+
+    for (const point of rates) {
+      if (prevValue === null || point.value !== prevValue) {
+        compact.push(point);
+        prevValue = point.value;
+      }
+    }
+
+    return compact;
+  }
+
   async getRates(
     country: string,
     from: string,
@@ -47,10 +63,13 @@ export class PolicyRateService {
       relations: ["source"],
       take: 5000,
     });
-    const rates: PolicyRatePoint[] = rows.map((r) => ({
+    const rawRates: PolicyRatePoint[] = rows.map((r) => ({
       date: r.date,
       value: Number(r.rate),
     }));
+    // В БД может храниться ежедневный ряд с повторяющимся значением ставки.
+    // Для калькуляторов отдаем только точки изменения ключевой ставки.
+    const rates = this.compressToRateChangePoints(rawRates);
     const sourceName = rows[0]?.source?.name;
     const timezone = rows[0]?.timezone ?? "Europe/Moscow";
     const revision = rows[0]?.revision ?? undefined;

@@ -18,12 +18,12 @@
 
 Нужны отдельные адаптеры и джобы по источникам:
 
-| Страна/регион | Источник        | API/формат | Что сделать |
-|---------------|-----------------|------------|-------------|
-| EU (ЕЦБ)      | ECB SDW         | [SDW API](https://sdw.ecb.europa.eu/) | Новый адаптер `PolicyRateEcbAdapter`, джоб `policy-rate-eu` (или по коду страны). |
-| США           | FRED            | [FRED API](https://fred.stlouisfed.org/docs/api/fred/) | Адаптер `PolicyRateFredAdapter`, джоб `policy-rate-us`. |
-| UK            | BoE             | Bank of England API | Адаптер + джоб `policy-rate-uk`. |
-| Польша        | NBP             | NBP API    | Адаптер + джоб `policy-rate-pl`. |
+| Страна/регион | Источник | API/формат                                             | Что сделать                                                                       |
+| ------------- | -------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| EU (ЕЦБ)      | ECB SDW  | [SDW API](https://sdw.ecb.europa.eu/)                  | Новый адаптер `PolicyRateEcbAdapter`, джоб `policy-rate-eu` (или по коду страны). |
+| США           | FRED     | [FRED API](https://fred.stlouisfed.org/docs/api/fred/) | Адаптер `PolicyRateFredAdapter`, джоб `policy-rate-us`.                           |
+| UK            | BoE      | Bank of England API                                    | Адаптер + джоб `policy-rate-uk`.                                                  |
+| Польша        | NBP      | NBP API                                                | Адаптер + джоб `policy-rate-pl`.                                                  |
 
 Шаги:
 
@@ -37,10 +37,10 @@
 
 ### Производственный календарь / праздники
 
-| Источник | Назначение | Что сделать |
-|----------|------------|-------------|
-| [calendar.kuzyak.in](https://calendar.kuzyak.in/swagger) | РФ           | Адаптер календаря RU, заполнение `holiday_calendar_day` и при необходимости `business_calendar_rule`. |
-| [date.nager.at](https://date.nager.at) | Много стран | Адаптер по country code, заполнение `holiday_calendar_day` для выбранных стран. |
+| Источник                                                 | Назначение  | Что сделать                                                                                           |
+| -------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| [calendar.kuzyak.in](https://calendar.kuzyak.in/swagger) | РФ          | Адаптер календаря RU, заполнение `holiday_calendar_day` и при необходимости `business_calendar_rule`. |
+| [date.nager.at](https://date.nager.at)                   | Много стран | Адаптер по country code, заполнение `holiday_calendar_day` для выбранных стран.                       |
 
 После реализации адаптеров — добавить джоб(ы) (например `calendar-ru`, `calendar-all`) и вызывать их по крону или вручную так же через `POST /v1/admin/ingestion/run?job=...`.
 
