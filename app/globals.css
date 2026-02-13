@@ -282,6 +282,12 @@ body.pdf-capturing .ddu-table-scroll-wrap {
   overflow: visible !important;
 }
 
+/* PDF capture: ensure result block is not clipped at bottom (e.g. compensation formula) */
+body.pdf-capturing .print-area-full {
+  overflow: visible !important;
+  padding-bottom: 1rem;
+}
+
 /* Named page for DDU table: landscape, only this block uses it */
 @page ddu-landscape {
   size: landscape;

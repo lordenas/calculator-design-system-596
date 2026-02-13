@@ -420,6 +420,17 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "неустойка по долевому строительству калькулятор",
     ],
   },
+  "unused-vacation": {
+    name: "Калькулятор неиспользуемого отпуска",
+    description:
+      "Расчёт дней неиспользованного отпуска и компенсации при увольнении по ТК РФ: 28 дней в год, исключаемые периоды, средний дневной заработок.",
+    searches: [
+      "калькулятор неиспользуемого отпуска",
+      "компенсация за неиспользованный отпуск при увольнении",
+      "расчёт отпуска при увольнении",
+      "дни отпуска калькулятор",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -589,6 +600,14 @@ export const calculatorsByCategory: Record<
       description: "Calculate take-home pay and deductions",
       uses: 1500000,
     },
+    {
+      id: "unused-vacation",
+      name: "Калькулятор неиспользуемого отпуска",
+      description:
+        "Расчёт неиспользованных дней отпуска и компенсации при увольнении (ТК РФ)",
+      uses: 250000,
+      path: "/unused-vacation",
+    },
   ],
   investments: [
     {
@@ -657,6 +676,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   gk395: ["ru"],
   "penalty-contract": ["ru"],
   "penalty-ddu": ["ru"],
+  "unused-vacation": ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
   "loan-interest": ["ru"],
