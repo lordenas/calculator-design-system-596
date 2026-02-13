@@ -276,6 +276,17 @@ body.pdf-capturing .show-in-print-pdf {
   display: block !important;
 }
 
+/* PDF capture: show full table (no max-height/overflow) so entire table is captured */
+body.pdf-capturing .ddu-table-scroll-wrap {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Named page for DDU table: landscape, only this block uses it */
+@page ddu-landscape {
+  size: landscape;
+}
+
 /* Print: show only refinancing calculation area when printing full calculation */
 @media print {
   body.print-refinancing-full * {
@@ -296,5 +307,12 @@ body.pdf-capturing .show-in-print-pdf {
   body.print-refinancing-full .print-area-full .overflow-x-auto {
     max-height: none;
     overflow: visible;
+  }
+
+  /* DDU calculator: table on a new page, landscape */
+  body.print-refinancing-full .print-area-full .ddu-table-print-landscape {
+    page-break-before: always;
+    page: ddu-landscape;
+    width: 100%;
   }
 }

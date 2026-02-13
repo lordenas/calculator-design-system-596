@@ -460,11 +460,11 @@ export default function PenaltyDduCalculatorPage({
                         </div>
 
                         {result.breakdown.length > 0 && (
-                          <div>
+                          <div className="ddu-table-print-landscape">
                             <h3 className="text-sm font-semibold text-foreground mb-2">
                               Расчёт по периодам
                             </h3>
-                            <div className="overflow-auto max-h-[65vh] sm:max-h-[520px]">
+                            <div className="ddu-table-scroll-wrap overflow-auto max-h-[65vh] sm:max-h-[520px] print:max-h-none print:overflow-visible">
                               <div className="min-w-[28rem]">
                                 <table className="w-full text-sm border border-border rounded-lg whitespace-nowrap tabular-nums">
                                   <thead className="sticky top-0 bg-card border-b border-border z-10 shadow-[0_1px_0_0_hsl(var(--border))]">
