@@ -28,6 +28,7 @@ import type {
 } from "@shared/ddu-penalty";
 import { calcDduPenalty } from "@shared/ddu-penalty";
 import { cn, formatNumberInput, parseNumberInput } from "@/lib/utils";
+import { fetchKeyRate } from "@/lib/backend-api";
 import { exportFullToPdf } from "@/lib/refinancing-export";
 import { format } from "date-fns";
 import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
@@ -94,12 +95,8 @@ export default function PenaltyDduCalculatorPage({
     let cancelled = false;
     setKeyRateLoading(true);
     setKeyRateError(null);
-    fetch("/api/key-rate")
-      .then((res) => {
-        if (!res.ok) throw new Error("Не удалось загрузить ключевую ставку");
-        return res.json();
-      })
-      .then((data: { rates?: KeyRateEntry[] }) => {
+    fetchKeyRate()
+      .then((data) => {
         if (cancelled) return;
         const rates = Array.isArray(data.rates) ? data.rates : [];
         setKeyRates(rates);

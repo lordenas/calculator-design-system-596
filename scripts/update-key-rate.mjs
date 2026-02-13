@@ -74,7 +74,8 @@ const FALLBACK_RATES = [
 
 function parseCbrXml(xml) {
   const rates = [];
-  const re = /<Record\s+Date="(\d{2})\.(\d{2})\.(\d{4})"[^>]*>[\s\S]*?<Value>([\d,]+)<\/Value>/gi;
+  const re =
+    /<Record\s+Date="(\d{2})\.(\d{2})\.(\d{4})"[^>]*>[\s\S]*?<Value>([\d,]+)<\/Value>/gi;
   let m;
   while ((m = re.exec(xml)) !== null) {
     const [, day, month, year, valStr] = m;
@@ -89,7 +90,11 @@ function parseCbrXml(xml) {
 function fetchUrl(url) {
   return new Promise((resolve, reject) => {
     const urlObj = new URL(url);
-    const opts = { hostname: urlObj.hostname, path: urlObj.pathname + urlObj.search, method: "GET" };
+    const opts = {
+      hostname: urlObj.hostname,
+      path: urlObj.pathname + urlObj.search,
+      method: "GET",
+    };
     https
       .get(url, (res) => {
         if (res.statusCode === 301 || res.statusCode === 302) {

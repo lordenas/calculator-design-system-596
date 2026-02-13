@@ -15,6 +15,7 @@ import { format, subDays } from "date-fns";
 import * as XLSX from "xlsx";
 import type { BreadcrumbItemProp } from "@/components/VisibleBreadcrumbs";
 import { VisibleBreadcrumbs } from "@/components/VisibleBreadcrumbs";
+import { fetchKeyRate } from "@/lib/backend-api";
 
 type PeniCalculatorProps = {
   calculatorId?: string;
@@ -62,12 +63,8 @@ export default function PeniCalculatorPage({
     let cancelled = false;
     setKeyRateLoading(true);
     setKeyRateError(null);
-    fetch("/api/key-rate")
-      .then((res) => {
-        if (!res.ok) throw new Error("Не удалось загрузить ключевую ставку");
-        return res.json();
-      })
-      .then((data: { rates?: KeyRateEntry[] }) => {
+    fetchKeyRate()
+      .then((data) => {
         if (cancelled) return;
         const rates = Array.isArray(data.rates) ? data.rates : [];
         setKeyRates(rates);

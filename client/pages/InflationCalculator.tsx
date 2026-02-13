@@ -16,6 +16,7 @@ import {
   savingsDepreciation as savingsDepreciationFn,
 } from "@/lib/inflation";
 import type { InflationApiResponse } from "@shared/inflation";
+import { fetchInflation } from "@/lib/backend-api";
 import {
   InflationRatesChart,
   InflationCumulativeChart,
@@ -107,8 +108,7 @@ export default function InflationCalculatorPage({
     let cancelled = false;
     setLoading(true);
     setFetchError(null);
-    fetch(`/api/inflation?country=${currentCountry}`)
-      .then((res) => res.json() as Promise<InflationApiResponse>)
+    fetchInflation(currentCountry)
       .then((json) => {
         if (cancelled) return;
         if (json.error) {
