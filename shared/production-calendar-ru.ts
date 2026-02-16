@@ -34,6 +34,30 @@ export function isWorkday(dateStr: string): boolean {
 }
 
 /**
+ * Возвращает список нерабочих праздничных дней (из календаря), попадающих в отрезок [from, to] включительно.
+ * Используется для расчёта отпускных: праздничные дни в отпуске не оплачиваются.
+ */
+export function getHolidayDatesInRange(from: string, to: string): string[] {
+  const fromDate = parseISO(from);
+  const toDate = parseISO(to);
+  const result: string[] = [];
+  const years = new Set<string>();
+  let current = fromDate;
+  while (isBefore(current, toDate) || current.getTime() === toDate.getTime()) {
+    years.add(format(current, "yyyy"));
+    current = addDays(current, 1);
+  }
+  for (const year of years) {
+    const list = nonWorkdaysByYear[year];
+    if (!list) continue;
+    for (const d of list) {
+      if (d >= from && d <= to) result.push(d);
+    }
+  }
+  return result.sort();
+}
+
+/**
  * Подсчёт рабочих дней на отрезке [d1, d2): d1 включительно, d2 не включительно.
  * Не учитывает периоды до 2022 года (по данным календаря).
  */

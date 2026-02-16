@@ -277,7 +277,8 @@ body.pdf-capturing .show-in-print-pdf {
 }
 
 /* PDF capture: show full table (no max-height/overflow) so entire table is captured */
-body.pdf-capturing .ddu-table-scroll-wrap {
+body.pdf-capturing .ddu-table-scroll-wrap,
+body.pdf-capturing .pdf-capture-expand {
   max-height: none !important;
   overflow: visible !important;
 }

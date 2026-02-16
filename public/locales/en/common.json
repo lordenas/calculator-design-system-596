@@ -421,7 +421,8 @@
     "microloan_uk": "Short-term Loan Calculator",
     "microloan_global": "Microloan Calculator",
     "inflation": "Inflation Calculator",
-    "vat": "VAT Calculator"
+    "vat": "VAT Calculator",
+    "otpusknye": "Vacation Pay Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -436,7 +437,8 @@
     "refinancing": "Compare current loan with refinancing terms and see savings",
     "microloan": "Calculate microloan interest, overdue penalties, and total repayment",
     "inflation": "Calculate inflation and price change over time",
-    "vat": "Calculate VAT or sales tax: add or exclude tax by country"
+    "vat": "Calculate VAT or sales tax: add or exclude tax by country",
+    "otpusknye": "Calculate vacation pay: 12-month period, excluded periods, salary increases (Russia)"
   },
   "vat": {
     "amount": "Amount",

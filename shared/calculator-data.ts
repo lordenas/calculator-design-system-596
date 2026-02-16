@@ -431,6 +431,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "дни отпуска калькулятор",
     ],
   },
+  otpusknye: {
+    name: "Калькулятор отпускных",
+    description:
+      "Расчёт отпускных по ТК РФ и ПП 922: расчётный период 12 месяцев, исключаемые периоды, средняя или помесячная зарплата, повышения, праздничные дни не оплачиваются.",
+    searches: [
+      "калькулятор отпускных",
+      "расчёт отпускных",
+      "отпускные онлайн",
+      "средний дневной заработок",
+      "отпускные 2026",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -601,6 +613,14 @@ export const calculatorsByCategory: Record<
       uses: 1500000,
     },
     {
+      id: "otpusknye",
+      name: "Калькулятор отпускных",
+      description:
+        "Расчёт отпускных по ТК РФ и ПП 922: расчётный период, исключаемые периоды, повышения зарплаты",
+      uses: 300000,
+      path: "/otpusknye",
+    },
+    {
       id: "unused-vacation",
       name: "Калькулятор неиспользуемого отпуска",
       description:
@@ -677,6 +697,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "penalty-contract": ["ru"],
   "penalty-ddu": ["ru"],
   "unused-vacation": ["ru"],
+  otpusknye: ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
   "loan-interest": ["ru"],
