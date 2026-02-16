@@ -208,15 +208,18 @@ export default function OtpusknyeCalculatorPage({
   }, []);
 
   const monthKeysForPeriod = useMemo(() => {
+    if (!vacationStart) return [];
     const keys: string[] = [];
-    let d = startOfMonth(new Date(workStart));
-    const end = lastDayOfMonth(new Date(workEnd));
-    while (d <= end) {
+    const vacationStartDate = new Date(vacationStart);
+    const periodEnd = lastDayOfMonth(subMonths(vacationStartDate, 1));
+    const periodStart = startOfMonth(subMonths(vacationStartDate, 12));
+    let d = new Date(periodStart);
+    while (d <= periodEnd) {
       keys.push(format(d, "yyyy-MM"));
       d = new Date(d.getFullYear(), d.getMonth() + 1, 1);
     }
     return keys;
-  }, [workStart, workEnd]);
+  }, [vacationStart]);
 
   const lang = typeof params?.lang === "string" ? params.lang : "ru";
   const country = typeof params?.country === "string" ? params.country : "ru";
@@ -707,7 +710,7 @@ export default function OtpusknyeCalculatorPage({
                     Как рассчитать отпускные (ТК РФ, ПП 922)
                   </h2>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Отпускные — это выплата работнику перед отпуском. Размер считают по фактическим начислениям и отработанным дням за последние 12 месяцев. Ниже — пошаговый расчёт с примером: сотрудник с окладом 100 000 ₽ уходит в отпуск с 16 по 29 июня 2025 года.
+                    Отпускные выплачиваются до начала отдыха. Для расчёта берут начисления и фактически отработанные дни за 12 календарных месяцев перед отпуском. Ниже — пошаговый пример: оклад 80 000 ₽ в месяц, отпуск с 15 по 28 июля 2025 года (14 дней).
                   </p>
 
                   <div>
@@ -715,18 +718,17 @@ export default function OtpusknyeCalculatorPage({
                       1. Определить расчётный период
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      Расчётный период — 12 календарных месяцев до месяца начала отпуска. В примере: отпуск в июне 2025 → период с 1 июня 2024 по 31 мая 2025. Если сотрудник отработал меньше года, период начинается с даты приёма на работу.
+                      Расчётный период — 12 календарных месяцев, предшествующих месяцу начала отпуска. В нашем случае отпуск в июле 2025 года, значит период: с 1 июля 2024 по 30 июня 2025. Для сотрудников, работающих менее года, период берётся с даты приёма.
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      Из расчётного периода исключают периоды, когда зарплата не начислялась:
+                      Не включают в расчёт периоды, когда заработок не начислялся:
                     </p>
                     <ul className="text-sm text-muted-foreground leading-relaxed list-disc pl-5 space-y-1 mb-0">
-                      <li>больничные;</li>
+                      <li>временная нетрудоспособность (больничный);</li>
                       <li>командировки;</li>
-                      <li>отпуска (оплачиваемые и за свой счёт);</li>
-                      <li>пособия по беременности и родам;</li>
-                      <li>отпуска по уходу за ребёнком;</li>
-                      <li>отсутствия и прогулы.</li>
+                      <li>все виды отпусков;</li>
+                      <li>пособия по беременности и родам, по уходу за ребёнком;</li>
+                      <li>прогулы и прочие неоплачиваемые отсутствия.</li>
                     </ul>
                   </div>
 
@@ -735,26 +737,25 @@ export default function OtpusknyeCalculatorPage({
                       2. Определить выплаты за расчётный период
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      Складывают все выплаты работнику за расчётный период.
+                      В сумму включают все выплаты, входящие в систему оплаты труда.
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-1">
-                      <strong className="text-foreground">Учитываются:</strong>
+                      <strong className="text-foreground">Включают в расчёт:</strong>
                     </p>
                     <ul className="text-sm text-muted-foreground leading-relaxed list-disc pl-5 space-y-1 mb-2">
-                      <li>заработная плата;</li>
-                      <li>переработки;</li>
-                      <li>премии (с особенностями учёта);</li>
-                      <li>надбавки и районный коэффициент.</li>
+                      <li>оклад (тариф), переработки;</li>
+                      <li>премии (с учётом правил ПП 922);</li>
+                      <li>надбавки, районный коэффициент.</li>
                     </ul>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-1">
-                      <strong className="text-foreground">Не учитываются:</strong>
+                      <strong className="text-foreground">Не включают:</strong>
                     </p>
                     <ul className="text-sm text-muted-foreground leading-relaxed list-disc pl-5 space-y-1 mb-2">
-                      <li>отпускные, больничные, командировочные;</li>
-                      <li>материальная помощь.</li>
+                      <li>предыдущие отпускные, больничные, командировочные;</li>
+                      <li>материальная помощь и иные социальные выплаты.</li>
                     </ul>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      В примере: 100 000 ₽ × 12 месяцев = 1 200 000 ₽ за расчётный период.
+                      В примере: 80 000 ₽ × 12 = 960 000 ₽ сумма начислений за расчётный период.
                     </p>
                   </div>
 
@@ -763,14 +764,14 @@ export default function OtpusknyeCalculatorPage({
                       3. Определить количество дней, отработанных в расчётном периоде
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      Используется коэффициент <strong className="text-foreground">29,3</strong> — среднее число календарных дней в месяце для расчёта отпускных.
+                      Применяется коэффициент <strong className="text-foreground">29,3</strong> — среднемесячное число календарных дней (п. 10 ПП 922).
                     </p>
                     <ul className="text-sm text-muted-foreground leading-relaxed list-disc pl-5 space-y-1 mb-2">
-                      <li>Месяц отработан полностью → 29,3 дня.</li>
-                      <li>Были пропуски (отпуск, больничный, командировка, неоплачиваемый отпуск свыше 14 дней) → считают по формуле: (календарные дни в месяце − неотработанные дни) / календарные дни в месяце × 29,3.</li>
+                      <li>Полностью отработанный месяц — 29,3 дня.</li>
+                      <li>При наличии исключаемых дней (отпуск, больничный, командировка и т.п.): (календарные дни месяца − неотработанные) / календарные дни месяца × 29,3.</li>
                     </ul>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      В примере сотрудник был на больничном со 2 по 10 февраля 2025 года. За все месяцы, кроме февраля, — по 29,3 дня; за февраль: (28 − 9) / 28 × 29,3 = 19,9. Всего: 29,3 × 11 + 19,9 = 342,2 дня.
+                      В примере: больничный с 5 по 15 марта 2025 года (11 дней). Март: (31 − 11) / 31 × 29,3 ≈ 18,9 дня. Остальные 11 месяцев — по 29,3. Итого: 29,3 × 11 + 18,9 = 341,2 дня.
                     </p>
                   </div>
 
@@ -779,7 +780,7 @@ export default function OtpusknyeCalculatorPage({
                       4. Рассчитать средний дневной заработок
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      Сумма выплат за расчётный период делится на количество отработанных дней: 1 200 000 ₽ ÷ 342,2 = 3 506,72 ₽. Праздничные дни, попадающие в отпуск, в расчёт отпускных не входят — оплачиваются только календарные дни отпуска за вычетом праздников (например, отпуск 1–7 ноября: 6 дней к оплате, т.к. 4 ноября — нерабочий день).
+                      Начисления делят на отработанные дни: 960 000 ₽ ÷ 341,2 ≈ 2 813,57 ₽. Нерабочие праздничные дни, приходящиеся на отпуск, не оплачиваются — в оплату идут только календарные дни отпуска за вычетом праздников.
                     </p>
                   </div>
 
@@ -788,7 +789,7 @@ export default function OtpusknyeCalculatorPage({
                       5. Рассчитать сумму отпускных
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      Средний дневной заработок умножают на количество дней отпуска к оплате. В примере: 3 506,72 ₽ × 14 дней = 49 094,08 ₽.
+                      Средний дневной заработок умножают на число оплачиваемых дней отпуска. В примере: 2 813,57 ₽ × 14 = 39 390 ₽.
                     </p>
                   </div>
 
@@ -803,6 +804,63 @@ export default function OtpusknyeCalculatorPage({
                       <div className="pt-1 border-t border-border">Отпускные = Средний дневной заработок × Дни отпуска к оплате</div>
                     </div>
                   </div>
+
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground mb-3">
+                      Вопрос — ответ
+                    </h3>
+                    <dl className="space-y-4">
+                      <div>
+                        <dt className="text-sm font-medium text-foreground mb-1">Когда нужно выплатить отпускные?</dt>
+                        <dd className="text-sm text-muted-foreground leading-relaxed pl-0">Не позднее чем за три календарных дня до начала отпуска (ст. 136 ТК РФ).</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-medium text-foreground mb-1">Входят ли праздники в отпуск?</dt>
+                        <dd className="text-sm text-muted-foreground leading-relaxed pl-0">Да, в календарные дни отпуска они входят, но не оплачиваются. Оплачиваются только рабочие дни отпуска (ст. 120 ТК РФ).</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-medium text-foreground mb-1">Какой коэффициент 29,3?</dt>
+                        <dd className="text-sm text-muted-foreground leading-relaxed pl-0">Среднемесячное число календарных дней для расчёта среднего заработка, установлено п. 10 Постановления Правительства РФ № 922.</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-medium text-foreground mb-1">Что делать при повышении зарплаты в расчётном периоде?</dt>
+                        <dd className="text-sm text-muted-foreground leading-relaxed pl-0">Выплаты до повышения индексируют на коэффициент повышения (п. 16 ПП 922). В калькуляторе можно указать дату и суммы до/после — индексация учтётся автоматически.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground mb-2">
+                      Выдержки из законов
+                    </h3>
+                    <div className="space-y-4 rounded-lg border border-border bg-muted/30 p-4 text-sm">
+                      <div>
+                        <p className="font-medium text-foreground mb-1">Трудовой кодекс РФ, ст. 114</p>
+                        <p className="text-muted-foreground leading-relaxed italic">
+                          Работникам предоставляются ежегодные отпуска с сохранением места работы (должности) и среднего заработка.
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-medium text-foreground mb-1">Трудовой кодекс РФ, ст. 136</p>
+                        <p className="text-muted-foreground leading-relaxed italic">
+                          Оплата отпуска производится не позднее чем за три дня до его начала.
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-medium text-foreground mb-1">Постановление Правительства РФ от 24.12.2007 № 922, п. 4</p>
+                        <p className="text-muted-foreground leading-relaxed italic">
+                          Расчётным периодом для исчисления среднего заработка являются 12 полных календарных месяцев, предшествующих месяцу начала отпуска (за исключением случаев, когда работник отработал менее 12 месяцев).
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-medium text-foreground mb-1">Постановление Правительства РФ от 24.12.2007 № 922, п. 10</p>
+                        <p className="text-muted-foreground leading-relaxed italic">
+                          Средний дневной заработок для оплаты отпусков исчисляется путём деления суммы начисленной заработной платы на 12 и на 29,3 (среднемесячное число календарных дней). При неполном месяце — пропорционально отработанным дням.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
                   <div>
                     <h3 className="text-base font-semibold text-foreground mb-2">
                       Как пользоваться калькулятором
