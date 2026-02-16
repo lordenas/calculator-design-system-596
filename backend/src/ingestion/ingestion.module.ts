@@ -5,6 +5,7 @@ import { IngestionController } from "./ingestion.controller";
 import { PolicyRateCbrAdapter } from "./adapters/policy-rate-cbr.adapter";
 import { PolicyRateEcbAdapter } from "./adapters/policy-rate-ecb.adapter";
 import { PolicyRateFredAdapter } from "./adapters/policy-rate-fred.adapter";
+import { PolicyRateWorldBankAdapter } from "./adapters/policy-rate-worldbank.adapter";
 import { CalendarNagerAdapter } from "./adapters/calendar-nager.adapter";
 import { PolicyRateSeries } from "../entities/policy-rate-series.entity";
 import { FxRateSeries } from "../entities/fx-rate-series.entity";
@@ -32,6 +33,7 @@ import { DataSourceRef } from "../entities/data-source.entity";
     PolicyRateCbrAdapter,
     PolicyRateEcbAdapter,
     PolicyRateFredAdapter,
+    PolicyRateWorldBankAdapter,
     CalendarNagerAdapter,
   ],
   exports: [IngestionService],

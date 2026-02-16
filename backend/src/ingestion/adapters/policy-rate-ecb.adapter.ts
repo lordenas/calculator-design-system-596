@@ -85,7 +85,8 @@ export class PolicyRateEcbAdapter {
       return p;
     };
     for (const [period, arr] of Object.entries(obs)) {
-      const value = parseFloat(arr?.[0] ?? "");
+      const raw = arr?.[0];
+      const value = parseFloat(Array.isArray(raw) ? raw[0] ?? "" : String(raw ?? ""));
       if (!Number.isNaN(value)) rates.push({ date: periodToDate(period), value });
     }
     return rates.sort((a, b) => a.date.localeCompare(b.date));

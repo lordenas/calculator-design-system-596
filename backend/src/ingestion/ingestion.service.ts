@@ -8,6 +8,7 @@ import { IngestionError } from "../entities/ingestion-error.entity";
 import { PolicyRateCbrAdapter } from "./adapters/policy-rate-cbr.adapter";
 import { PolicyRateEcbAdapter } from "./adapters/policy-rate-ecb.adapter";
 import { PolicyRateFredAdapter } from "./adapters/policy-rate-fred.adapter";
+import { PolicyRateWorldBankAdapter } from "./adapters/policy-rate-worldbank.adapter";
 import { CalendarNagerAdapter } from "./adapters/calendar-nager.adapter";
 import { ALL_JOBS, isCalendarJob } from "./ingestion.jobs";
 
@@ -30,6 +31,7 @@ export class IngestionService {
     private readonly policyRateCbr: PolicyRateCbrAdapter,
     private readonly policyRateEcb: PolicyRateEcbAdapter,
     private readonly policyRateFred: PolicyRateFredAdapter,
+    private readonly policyRateWorldBank: PolicyRateWorldBankAdapter,
     private readonly calendarNager: CalendarNagerAdapter,
   ) {}
 
@@ -76,6 +78,18 @@ export class IngestionService {
         await this.invalidateCacheForJob(jobName);
         return { ok: true, ingested };
       }
+      if (jobName === "policy-rate-worldbank") {
+        const { WORLD_BANK_POLICY_COUNTRIES } = await import(
+          "./ingestion.jobs"
+        );
+        let total = 0;
+        for (const country of WORLD_BANK_POLICY_COUNTRIES) {
+          const { ingested } = await this.policyRateWorldBank.ingest(country);
+          total += ingested;
+          if (country) await this.cache.del(`policy-rate:${country}`);
+        }
+        return { ok: true, ingested: total };
+      }
       const calendar = isCalendarJob(jobName);
       if (calendar) {
         const { ingested } = await this.calendarNager.ingest(calendar.country);
@@ -108,6 +122,7 @@ export class IngestionService {
     if (jobName === "policy-rate-ru") await this.cache.del("policy-rate:ru");
     if (jobName === "policy-rate-eu") await this.cache.del("policy-rate:eu");
     if (jobName === "policy-rate-us") await this.cache.del("policy-rate:us");
+    // policy-rate-worldbank invalidates per country in runJob
   }
 
   private async runJobWithRetry(
