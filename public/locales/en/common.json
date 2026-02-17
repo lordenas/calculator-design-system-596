@@ -422,7 +422,8 @@
     "microloan_global": "Microloan Calculator",
     "inflation": "Inflation Calculator",
     "vat": "VAT Calculator",
-    "otpusknye": "Vacation Pay Calculator"
+    "otpusknye": "Vacation Pay Calculator",
+    "deposit": "Deposit Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -438,7 +439,8 @@
     "microloan": "Calculate microloan interest, overdue penalties, and total repayment",
     "inflation": "Calculate inflation and price change over time",
     "vat": "Calculate VAT or sales tax: add or exclude tax by country",
-    "otpusknye": "Calculate vacation pay: 12-month period, excluded periods, salary increases (Russia)"
+    "otpusknye": "Calculate vacation pay: 12-month period, excluded periods, salary increases (Russia)",
+    "deposit": "Calculate deposit interest with capitalization, top-ups, withdrawals, and tax"
   },
   "vat": {
     "amount": "Amount",

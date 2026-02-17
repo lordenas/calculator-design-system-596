@@ -243,6 +243,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "roi calculator",
     ],
   },
+  deposit: {
+    name: "Калькулятор вкладов",
+    description:
+      "Расчёт процентов по вкладу с капитализацией, пополнениями, снятиями и налогом на доход.",
+    searches: [
+      "калькулятор вкладов",
+      "калькулятор депозита",
+      "вклад с капитализацией",
+      "deposit calculator",
+      "savings calculator",
+    ],
+  },
   "credit-early-repayment": {
     name: "Credit Calculator with Early Repayment",
     description:
@@ -636,6 +648,13 @@ export const calculatorsByCategory: Record<
       description: "Project investment returns over time",
       uses: 1200000,
     },
+    {
+      id: "deposit",
+      name: "Калькулятор вкладов",
+      description: "Расчёт вклада с капитализацией, пополнениями и снятиями",
+      uses: 800000,
+      path: "/deposit",
+    },
   ],
   business: [
     {
@@ -684,6 +703,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "tax-return": allCountries,
   salary: allCountries,
   investment: allCountries,
+  deposit: allCountries,
   "compound-interest": allCountries,
   loan: allCountries,
   "credit-early-repayment": allCountries,

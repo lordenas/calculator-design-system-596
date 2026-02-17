@@ -63,6 +63,7 @@ const CALCULATOR_IDS = [
   "penalty-contract",
   "penalty-ddu",
   "unused-vacation",
+  "deposit",
 ];
 
 const CATEGORY_IDS = [
@@ -168,6 +169,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор неиспользуемого отпуска",
     description:
       "Расчёт дней неиспользованного отпуска и компенсации при увольнении по ТК РФ: 28 дней в год, исключаемые периоды.",
+  },
+  deposit: {
+    name: "Калькулятор вкладов",
+    description:
+      "Расчёт процентов по вкладу с капитализацией, пополнениями, снятиями и налогом на доход.",
   },
 };
 
