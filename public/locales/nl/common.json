@@ -151,8 +151,15 @@
       "differentiated": "Differentieel",
       "differentiatedDesc": "Hogere betalingen in het begin, dalend in de tijd"
     },
+    "mortgage": {
+      "propertyPriceHint": "Volledige koopprijs van het onroerend goed volgens de overeenkomst.",
+      "downPaymentHint": "Aanbetaling. Rechts — het aandeel in de koopprijs.",
+      "interestRateHint": "Jaarlijks rentepercentage op de lening.",
+      "loanTermHint": "Looptijd in jaren of maanden."
+    },
     "calculate": "Berekenen",
     "tip": "💡 Pas de waarden aan om resultaten live te zien.",
+    "tipEarlyRepayment": "Plan vervroegde aflossingen: <1>Leningcalculator met vervroegde aflossing</1>.",
     "results": "Resultaten",
     "download": "Downloaden",
     "monthlyPayment": "Maandelijkse betaling",

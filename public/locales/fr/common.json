@@ -151,8 +151,15 @@
       "differentiated": "Dégressif",
       "differentiatedDesc": "Paiements plus élevés au début puis décroissants"
     },
+    "mortgage": {
+      "propertyPriceHint": "Prix total du bien selon le contrat.",
+      "downPaymentHint": "Montant de l'apport. À droite — part du prix en pourcentage.",
+      "interestRateHint": "Taux d'intérêt annuel du prêt.",
+      "loanTermHint": "Durée du prêt en années ou mois."
+    },
     "calculate": "Calculer",
     "tip": "💡 Astuce : ajustez les valeurs pour voir les résultats en temps réel.",
+    "tipEarlyRepayment": "Planifiez les remboursements anticipés : <1>Calculateur de crédit avec remboursement anticipé</1>.",
     "results": "Résultats",
     "download": "Télécharger",
     "monthlyPayment": "Paiement mensuel",

@@ -151,8 +151,15 @@
       "differentiated": "Differentierad",
       "differentiatedDesc": "Högre betalningar i början, minskande över tid"
     },
+    "mortgage": {
+      "propertyPriceHint": "Full köpeskilling enligt avtal.",
+      "downPaymentHint": "Kontantinsats. Till höger — andel av köpeskillingen.",
+      "interestRateHint": "Årlig ränta på lånet.",
+      "loanTermHint": "Lånetid i år eller månader."
+    },
     "calculate": "Beräkna",
     "tip": "💡 Justera värdena för att se resultat i realtid.",
+    "tipEarlyRepayment": "Planera extra amorteringar: <1>Lånekalkylator med tidig amortering</1>.",
     "results": "Resultat",
     "download": "Ladda ner",
     "monthlyPayment": "Månadsbetalning",

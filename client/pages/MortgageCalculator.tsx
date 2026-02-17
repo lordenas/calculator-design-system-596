@@ -35,7 +35,7 @@ import {
 } from "../components/ui/tooltip";
 import { calculatorMetadata } from "@shared/calculator-data";
 import { useParams } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { useTranslation, Trans } from "react-i18next";
 import { defaultCountry, defaultLanguage } from "@shared/i18n-config";
 import {
   buildRefinancingSchedule,
@@ -347,130 +347,134 @@ export default function MortgageCalculatorPage({
                     </p>
                   </CardHeader>
                   <CardContent className="space-y-4 pt-4">
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={propertyPriceId}
-                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
-                      >
-                        <Home className="h-4 w-4 text-muted-foreground" />
-                        {t("calculator.fields.propertyPrice")}
-                      </label>
-                      <input
-                        id={propertyPriceId}
-                        type="text"
-                        inputMode="numeric"
-                        value={formatNumberInput(propertyPrice)}
-                        onChange={(e) =>
-                          setPropertyPrice(Math.max(0, parseNumberInput(e.target.value)))
-                        }
-                        className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      />
-                      <p className="text-xs text-muted-foreground leading-tight">
-                        {t("calculator.mortgage.propertyPriceHint", {
-                          defaultValue:
-                            "Полная стоимость недвижимости по договору.",
-                        })}
-                      </p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={downPaymentId}
-                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
-                      >
-                        <Banknote className="h-4 w-4 text-muted-foreground" />
-                        {t("calculator.fields.downPayment")}
-                      </label>
-                      <div className="flex gap-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label
+                          htmlFor={propertyPriceId}
+                          className="block text-sm font-medium text-foreground flex items-center gap-1.5"
+                        >
+                          <Home className="h-4 w-4 text-muted-foreground" />
+                          {t("calculator.fields.propertyPrice")}
+                        </label>
                         <input
-                          id={downPaymentId}
+                          id={propertyPriceId}
                           type="text"
                           inputMode="numeric"
-                          value={formatNumberInput(downPayment)}
-                          aria-describedby={downPaymentPercentId}
+                          value={formatNumberInput(propertyPrice)}
                           onChange={(e) =>
-                            setDownPayment(Math.max(0, parseNumberInput(e.target.value)))
+                            setPropertyPrice(Math.max(0, parseNumberInput(e.target.value)))
                           }
-                          className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         />
-                        <div
-                          id={downPaymentPercentId}
-                          className="px-3 py-2 h-10 flex items-center bg-muted/50 rounded-xl text-sm font-medium text-foreground shrink-0"
+                        <p className="text-xs text-muted-foreground leading-tight">
+                          {t("calculator.mortgage.propertyPriceHint", {
+                            defaultValue:
+                              "Полная стоимость недвижимости по договору.",
+                          })}
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label
+                          htmlFor={downPaymentId}
+                          className="block text-sm font-medium text-foreground flex items-center gap-1.5"
                         >
-                          {downPaymentPercent}%
+                          <Banknote className="h-4 w-4 text-muted-foreground" />
+                          {t("calculator.fields.downPayment")}
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            id={downPaymentId}
+                            type="text"
+                            inputMode="numeric"
+                            value={formatNumberInput(downPayment)}
+                            aria-describedby={downPaymentPercentId}
+                            onChange={(e) =>
+                              setDownPayment(Math.max(0, parseNumberInput(e.target.value)))
+                            }
+                            className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          />
+                          <div
+                            id={downPaymentPercentId}
+                            className="px-3 py-2 h-10 flex items-center bg-muted/50 rounded-xl text-sm font-medium text-foreground shrink-0"
+                          >
+                            {downPaymentPercent}%
+                          </div>
                         </div>
+                        <p className="text-xs text-muted-foreground leading-tight">
+                          {t("calculator.mortgage.downPaymentHint", {
+                            defaultValue:
+                              "Сумма первоначального взноса. Справа — доля от стоимости.",
+                          })}
+                        </p>
                       </div>
-                      <p className="text-xs text-muted-foreground leading-tight">
-                        {t("calculator.mortgage.downPaymentHint", {
-                          defaultValue:
-                            "Сумма первоначального взноса. Справа — доля от стоимости.",
-                        })}
-                      </p>
                     </div>
 
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={interestRateId}
-                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
-                      >
-                        <Percent className="h-4 w-4 text-muted-foreground" />
-                        {t("calculator.fields.interestRate")}
-                      </label>
-                      <input
-                        id={interestRateId}
-                        type="number"
-                        value={interestRate}
-                        onChange={(e) =>
-                          setInterestRate(Number(e.target.value))
-                        }
-                        step={0.01}
-                        className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      />
-                      <p className="text-xs text-muted-foreground leading-tight">
-                        {t("calculator.mortgage.interestRateHint", {
-                          defaultValue: "Годовая процентная ставка по кредиту.",
-                        })}
-                      </p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={loanTermId}
-                        className="block text-sm font-medium text-foreground flex items-center gap-1.5"
-                      >
-                        <Calendar className="h-4 w-4 text-muted-foreground" />
-                        {t("calculator.fields.loanTerm")}
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          id={loanTermId}
-                          type="number"
-                          value={loanTerm}
-                          onChange={(e) => setLoanTerm(Number(e.target.value))}
-                          className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                        />
-                        <select
-                          id={loanTermUnitId}
-                          value={loanTermUnit}
-                          onChange={(e) =>
-                            setLoanTermUnit(
-                              e.target.value as "years" | "months",
-                            )
-                          }
-                          aria-label={t("calculator.fields.loanTerm")}
-                          className="h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 shrink-0"
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label
+                          htmlFor={interestRateId}
+                          className="block text-sm font-medium text-foreground flex items-center gap-1.5"
                         >
-                          <option value="years">{t("calculator.years")}</option>
-                          <option value="months">
-                            {t("calculator.months")}
-                          </option>
-                        </select>
+                          <Percent className="h-4 w-4 text-muted-foreground" />
+                          {t("calculator.fields.interestRate")}
+                        </label>
+                        <input
+                          id={interestRateId}
+                          type="number"
+                          value={interestRate}
+                          onChange={(e) =>
+                            setInterestRate(Number(e.target.value))
+                          }
+                          step={0.01}
+                          className="w-full h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        />
+                        <p className="text-xs text-muted-foreground leading-tight">
+                          {t("calculator.mortgage.interestRateHint", {
+                            defaultValue: "Годовая процентная ставка по кредиту.",
+                          })}
+                        </p>
                       </div>
-                      <p className="text-xs text-muted-foreground leading-tight">
-                        {t("calculator.mortgage.loanTermHint", {
-                          defaultValue: "Срок кредита в годах или месяцах.",
-                        })}
-                      </p>
+
+                      <div className="space-y-2">
+                        <label
+                          htmlFor={loanTermId}
+                          className="block text-sm font-medium text-foreground flex items-center gap-1.5"
+                        >
+                          <Calendar className="h-4 w-4 text-muted-foreground" />
+                          {t("calculator.fields.loanTerm")}
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            id={loanTermId}
+                            type="number"
+                            value={loanTerm}
+                            onChange={(e) => setLoanTerm(Number(e.target.value))}
+                            className="flex-1 h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          />
+                          <select
+                            id={loanTermUnitId}
+                            value={loanTermUnit}
+                            onChange={(e) =>
+                              setLoanTermUnit(
+                                e.target.value as "years" | "months",
+                              )
+                            }
+                            aria-label={t("calculator.fields.loanTerm")}
+                            className="h-10 px-3 py-2 text-sm border border-input-border rounded-xl bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 shrink-0 select-arrow"
+                          >
+                            <option value="years">{t("calculator.years")}</option>
+                            <option value="months">
+                              {t("calculator.months")}
+                            </option>
+                          </select>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-tight">
+                          {t("calculator.mortgage.loanTermHint", {
+                            defaultValue: "Срок кредита в годах или месяцах.",
+                          })}
+                        </p>
+                      </div>
                     </div>
 
                     <div className="space-y-2">
@@ -514,36 +518,30 @@ export default function MortgageCalculatorPage({
                       <div className="flex gap-2">
                         <Button
                           type="button"
-                          variant={
-                            paymentType === "annuity" ? "default" : "outline"
-                          }
+                          variant="outline"
                           size="sm"
                           onClick={() => setPaymentType("annuity")}
                           aria-pressed={paymentType === "annuity"}
                           className={cn(
                             "flex-1 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                             paymentType === "annuity"
-                              ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                              : "hover:bg-accent/10",
+                              ? "bg-accent text-accent-foreground hover:bg-accent/90 border-accent"
+                              : "bg-muted/50 text-muted-foreground border-border hover:bg-muted hover:text-foreground",
                           )}
                         >
                           {t("calculator.paymentType.annuity")}
                         </Button>
                         <Button
                           type="button"
-                          variant={
-                            paymentType === "differentiated"
-                              ? "default"
-                              : "outline"
-                          }
+                          variant="outline"
                           size="sm"
                           onClick={() => setPaymentType("differentiated")}
                           aria-pressed={paymentType === "differentiated"}
                           className={cn(
                             "flex-1 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                             paymentType === "differentiated"
-                              ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                              : "hover:bg-accent/10",
+                              ? "bg-accent text-accent-foreground hover:bg-accent/90 border-accent"
+                              : "bg-muted/50 text-muted-foreground border-border hover:bg-muted hover:text-foreground",
                           )}
                         >
                           {t("calculator.paymentType.differentiated")}
@@ -564,10 +562,24 @@ export default function MortgageCalculatorPage({
                 </Card>
 
                 <Card className="rounded-xl border border-border bg-muted/20 shadow-sm">
-                  <CardContent className="p-4">
+                  <CardContent className="p-4 space-y-3">
                     <p className="text-xs text-muted-foreground leading-relaxed flex items-start gap-2">
                       <FileText className="h-4 w-4 shrink-0 mt-0.5 text-muted-foreground" />
                       {t("calculator.tip")}
+                    </p>
+                    <p className="text-xs text-muted-foreground leading-relaxed flex items-start gap-2">
+                      <FileText className="h-4 w-4 shrink-0 mt-0.5 text-muted-foreground" />
+                      <Trans
+                        i18nKey="calculator.tipEarlyRepayment"
+                        components={{
+                          1: (
+                            <Link
+                              href={`/${currentLanguage}/${currentCountry}/credit-early-repayment`}
+                              className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded"
+                            />
+                          ),
+                        }}
+                      />
                     </p>
                   </CardContent>
                 </Card>

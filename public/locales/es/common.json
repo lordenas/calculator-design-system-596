@@ -151,8 +151,15 @@
       "differentiated": "Diferenciado",
       "differentiatedDesc": "Cuotas más altas al inicio, que disminuyen con el tiempo"
     },
+    "mortgage": {
+      "propertyPriceHint": "Precio total del inmueble según el contrato.",
+      "downPaymentHint": "Importe de la entrada. A la derecha — porcentaje sobre el precio.",
+      "interestRateHint": "Tipo de interés anual del préstamo.",
+      "loanTermHint": "Plazo del préstamo en años o meses."
+    },
     "calculate": "Calcular",
     "tip": "💡 Ajusta los valores para ver resultados en tiempo real.",
+    "tipEarlyRepayment": "Planifica amortizaciones anticipadas: <1>Calculadora de préstamo con amortización anticipada</1>.",
     "results": "Resultados",
     "download": "Descargar",
     "monthlyPayment": "Cuota mensual",

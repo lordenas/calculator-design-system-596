@@ -151,10 +151,17 @@
       "differentiated": "Differentiated",
       "differentiatedDesc": "Higher payments at start, decreasing over time. More interest savings."
     },
+    "mortgage": {
+      "propertyPriceHint": "Full property price under the contract.",
+      "downPaymentHint": "Down payment amount. On the right — share of the property price.",
+      "interestRateHint": "Annual interest rate on the loan.",
+      "loanTermHint": "Loan term in years or months."
+    },
     "calculate": "Calculate",
     "showResult": "Show result",
     "recalculating": "Recalculating…",
     "tip": "💡 Tip: Adjust the values above to see real-time results.",
+    "tipEarlyRepayment": "Plan early repayments: <1>Credit Early Repayment Calculator</1>.",
     "results": "Results",
     "download": "Download",
     "monthlyPayment": "Monthly Payment",

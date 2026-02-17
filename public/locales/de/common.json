@@ -151,8 +151,15 @@
       "differentiated": "Differenziert",
       "differentiatedDesc": "Höhere Zahlungen zu Beginn, später sinkend"
     },
+    "mortgage": {
+      "propertyPriceHint": "Vollständiger Kaufpreis der Immobilie (laut Vertrag).",
+      "downPaymentHint": "Eigenkapital. Rechts — Anteil am Kaufpreis in Prozent.",
+      "interestRateHint": "Jährlicher Zinssatz des Darlehens.",
+      "loanTermHint": "Laufzeit in Jahren oder Monaten."
+    },
     "calculate": "Berechnen",
     "tip": "💡 Tipp: Werte anpassen, um Ergebnisse in Echtzeit zu sehen.",
+    "tipEarlyRepayment": "Sondertilgung planen: <1>Kreditrechner mit Sondertilgung</1>.",
     "results": "Ergebnisse",
     "download": "Herunterladen",
     "monthlyPayment": "Monatliche Rate",

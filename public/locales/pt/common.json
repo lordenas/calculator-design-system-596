@@ -151,8 +151,15 @@
       "differentiated": "Parcelas decrescentes",
       "differentiatedDesc": "Parcelas maiores no início, que diminuem com o tempo"
     },
+    "mortgage": {
+      "propertyPriceHint": "Preço total do imóvel conforme o contrato.",
+      "downPaymentHint": "Valor da entrada. À direita — percentual sobre o preço.",
+      "interestRateHint": "Taxa de juros anual do empréstimo.",
+      "loanTermHint": "Prazo do empréstimo em anos ou meses."
+    },
     "calculate": "Calcular",
     "tip": "💡 Ajuste os valores para ver resultados em tempo real.",
+    "tipEarlyRepayment": "Planeje amortizações antecipadas: <1>Calculadora de empréstimo com amortização antecipada</1>.",
     "results": "Resultados",
     "download": "Baixar",
     "monthlyPayment": "Parcela mensal",
