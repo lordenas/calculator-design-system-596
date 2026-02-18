@@ -64,6 +64,7 @@ const CALCULATOR_IDS = [
   "penalty-ddu",
   "unused-vacation",
   "deposit",
+  "osago",
 ];
 
 const CATEGORY_IDS = [
@@ -73,6 +74,7 @@ const CATEGORY_IDS = [
   "investments",
   "business",
   "home",
+  "automotive",
 ];
 
 const CALCULATOR_FALLBACKS = {
@@ -175,6 +177,11 @@ const CALCULATOR_FALLBACKS = {
     description:
       "Расчёт процентов по вкладу с капитализацией, пополнениями, снятиями и налогом на доход.",
   },
+  osago: {
+    name: "Калькулятор ОСАГО",
+    description:
+      "Расчёт стоимости полиса ОСАГО по базовому тарифу и коэффициентам: КТ, КМ, КВС, КО, КС и КБМ.",
+  },
 };
 
 const CATEGORY_FALLBACKS = {
@@ -198,6 +205,10 @@ const CATEGORY_FALLBACKS = {
   home: {
     name: "Home & Life",
     description: "Everyday household calculations",
+  },
+  automotive: {
+    name: "Automotive",
+    description: "Vehicle insurance and ownership calculators",
   },
 };
 

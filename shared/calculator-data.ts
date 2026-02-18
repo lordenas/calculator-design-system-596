@@ -4,7 +4,8 @@ export type CategoryIconName =
   | "TrendingUp"
   | "Building2"
   | "Briefcase"
-  | "Home";
+  | "Home"
+  | "Car";
 
 export type Category = {
   id: string;
@@ -72,6 +73,14 @@ export const categories: Category[] = [
     icon: "Home",
     color: "from-amber-50 to-amber-100",
     accent: "text-amber-600",
+  },
+  {
+    id: "automotive",
+    name: "Automotive",
+    description: "Vehicle ownership and insurance calculators",
+    icon: "Car",
+    color: "from-cyan-50 to-cyan-100",
+    accent: "text-cyan-700",
   },
 ];
 
@@ -455,6 +464,19 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "отпускные 2026",
     ],
   },
+  osago: {
+    name: "Калькулятор ОСАГО",
+    description:
+      "Расчёт стоимости полиса ОСАГО по коэффициентам ЦБ РФ: тип ТС, регион, мощность, стаж и возраст водителей, КБМ, период использования.",
+    searches: [
+      "калькулятор осаго",
+      "рассчитать осаго онлайн",
+      "стоимость полиса осаго",
+      "калькулятор осаго 2026",
+      "осаго коэффициенты кт км квс кбм",
+      "цена осаго по параметрам",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -478,6 +500,10 @@ export const categoryData: Record<
   home: {
     name: "Home & Life",
     description: "Everyday household calculations",
+  },
+  automotive: {
+    name: "Automotive",
+    description: "Vehicle ownership and insurance calculators",
   },
 };
 
@@ -672,6 +698,15 @@ export const calculatorsByCategory: Record<
       uses: 320000,
     },
   ],
+  automotive: [
+    {
+      id: "osago",
+      name: "Калькулятор ОСАГО",
+      description: "Расчёт стоимости полиса ОСАГО по коэффициентам ЦБ РФ",
+      uses: 220000,
+      path: "/osago",
+    },
+  ],
 };
 
 const allCountries = [
@@ -723,6 +758,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "loan-interest": ["ru"],
   breakeven: allCountries,
   utility: allCountries,
+  osago: ["ru"],
 };
 
 export const isCalculatorAvailable = (id: string, country: string) => {

@@ -6,6 +6,7 @@ import { Footer } from "../components/Footer";
 import {
   TrendingUp,
   Home,
+  Car,
   Briefcase,
   DollarSign,
   Zap,
@@ -40,6 +41,7 @@ export default function Index() {
     Building2,
     Briefcase,
     Home,
+    Car,
   };
 
   const availableCalculators = getAvailablePopularCalculators(currentCountry);

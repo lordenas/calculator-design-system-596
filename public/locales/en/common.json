@@ -111,6 +111,7 @@
     "investments": "Investments",
     "business": "Business",
     "home": "Home & Life",
+    "automotive": "Automotive Calculators",
     "backToCategories": "Back to categories",
     "title": "{{name}} Calculators",
     "open": "Open",
@@ -124,7 +125,8 @@
     "salary": "Salary and income calculations",
     "investments": "Investment and portfolio analysis",
     "business": "Business and accounting tools",
-    "home": "Everyday household calculations"
+    "home": "Everyday household calculations",
+    "automotive": "Vehicle insurance and ownership calculations"
   },
   "calculator": {
     "backToCalculators": "Back to calculators",
@@ -156,6 +158,55 @@
       "downPaymentHint": "Down payment amount. On the right — share of the property price.",
       "interestRateHint": "Annual interest rate on the loan.",
       "loanTermHint": "Loan term in years or months."
+    },
+    "osago": {
+      "ownerType": "Vehicle owner type",
+      "ownerIndividual": "Individual",
+      "ownerLegal": "Legal entity",
+      "vehicleType": "Vehicle type",
+      "region": "Region",
+      "city": "City / locality",
+      "enginePower": "Engine power (hp)",
+      "period": "Vehicle usage period",
+      "periodFull": "10–12 months",
+      "periodMonths": "{{count}} months",
+      "driversAccess": "Drivers allowed",
+      "limited": "Limited list",
+      "unlimited": "Unlimited",
+      "driverN": "Driver #{{index}}",
+      "driverAge": "Age",
+      "driverExperience": "Experience",
+      "removeDriver": "Remove driver",
+      "addDriver": "Add driver",
+      "kbmClass": "KBM class",
+      "baseTariff": "Base tariff (within corridor)",
+      "tip": "The calculation is for guidance and shows an OSAGO price range based on coefficients.",
+      "priceRange": "Price range",
+      "exactPrice": "Exact price",
+      "baseTariffSelected": "Selected base tariff",
+      "coefficients": "Tariff and coefficients",
+      "coefficientName": "Name",
+      "coefficientValue": "Value",
+      "kt": "Territory coefficient",
+      "km": "Engine power coefficient",
+      "kvs": "Age-experience coefficient",
+      "ko": "Limitation coefficient",
+      "ks": "Seasonal coefficient",
+      "kbm": "Bonus-malus coefficient",
+      "vehicleTypes": {
+        "motorcycle": "Motorcycles and mopeds (A, M)",
+        "passenger_individual": "Passenger cars (B, BE) for individuals",
+        "passenger_legal": "Passenger cars (B, BE) for legal entities",
+        "passenger_taxi": "Passenger cars (B, BE) for taxis",
+        "truck_light": "Trucks (C, CE) up to 16 tons",
+        "truck_heavy": "Trucks (C, CE) over 16 tons",
+        "bus_small": "Buses (D, DE) up to 16 seats",
+        "bus_large": "Buses (D, DE) over 16 seats",
+        "bus_regular": "Buses on regular routes",
+        "trolleybus": "Trolleybuses",
+        "tram": "Trams",
+        "tractor": "Tractors and construction vehicles"
+      }
     },
     "calculate": "Calculate",
     "showResult": "Show result",
@@ -430,7 +481,8 @@
     "inflation": "Inflation Calculator",
     "vat": "VAT Calculator",
     "otpusknye": "Vacation Pay Calculator",
-    "deposit": "Deposit Calculator"
+    "deposit": "Deposit Calculator",
+    "osago": "OSAGO Calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Calculate monthly payments and amortization schedules",
@@ -447,7 +499,8 @@
     "inflation": "Calculate inflation and price change over time",
     "vat": "Calculate VAT or sales tax: add or exclude tax by country",
     "otpusknye": "Calculate vacation pay: 12-month period, excluded periods, salary increases (Russia)",
-    "deposit": "Calculate deposit interest with capitalization, top-ups, withdrawals, and tax"
+    "deposit": "Calculate deposit interest with capitalization, top-ups, withdrawals, and tax",
+    "osago": "Calculate OSAGO policy price using base tariff and Russian Central Bank coefficients"
   },
   "vat": {
     "amount": "Amount",

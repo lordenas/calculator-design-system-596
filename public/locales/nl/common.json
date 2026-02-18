@@ -111,6 +111,7 @@
     "investments": "Investeringen",
     "business": "Zakelijk",
     "home": "Huis & leven",
+    "automotive": "Autocalculators",
     "backToCategories": "Terug naar categorieën",
     "title": "{{name}}-rekenmachines",
     "open": "Openen",
@@ -124,7 +125,8 @@
     "salary": "Salaris- en inkomensberekeningen",
     "investments": "Investerings- en portefeuilleanalyse",
     "business": "Zakelijke en boekhoudtools",
-    "home": "Alledaagse huishoudberekeningen"
+    "home": "Alledaagse huishoudberekeningen",
+    "automotive": "WA-verzekering en autokosten"
   },
   "calculator": {
     "backToCalculators": "Terug naar rekenmachines",
@@ -424,7 +426,8 @@
     "microloan": "Microkrediet calculator",
     "microloan_nl": "Microkrediet calculator",
     "inflation": "Inflatiecalculator",
-    "vat": "BTW-calculator"
+    "vat": "BTW-calculator",
+    "osago": "OSAGO-calculator"
   },
   "calculatorDescriptions": {
     "mortgage": "Bereken maandelijkse betalingen en aflossingsschema",
@@ -439,7 +442,8 @@
     "refinancing": "Vergelijk huidige lening met refinanceringsvoorwaarden en besparing",
     "microloan": "Bereken rente, boetes en totaal te betalen",
     "inflation": "Bereken inflatie en prijsverandering in de tijd",
-    "vat": "Bereken btw: optellen of eruit halen per land"
+    "vat": "Bereken btw: optellen of eruit halen per land",
+    "osago": "Bereken OSAGO-prijs op basis van basistarief en coëfficiënten"
   },
   "vat": {
     "amount": "Bedrag",

@@ -111,6 +111,7 @@
     "investments": "Investimentos",
     "business": "Negócios",
     "home": "Casa e vida",
+    "automotive": "Calculadoras automotivas",
     "backToCategories": "Voltar às categorias",
     "title": "Calculadoras {{name}}",
     "open": "Abrir",
@@ -124,7 +125,8 @@
     "salary": "Salário e rendimentos",
     "investments": "Investimentos e carteira",
     "business": "Ferramentas de negócios e contabilidade",
-    "home": "Cálculos domésticos e do dia a dia"
+    "home": "Cálculos domésticos e do dia a dia",
+    "automotive": "Seguro automotivo e custos do veículo"
   },
   "calculator": {
     "backToCalculators": "Voltar às calculadoras",
@@ -424,7 +426,8 @@
     "microloan": "Calculadora de microcrédito",
     "microloan_br": "Calculadora de microcrédito",
     "inflation": "Calculadora de inflação",
-    "vat": "Calculadora de IVA"
+    "vat": "Calculadora de IVA",
+    "osago": "Calculadora de OSAGO"
   },
   "calculatorDescriptions": {
     "mortgage": "Calcule parcelas mensais e cronograma de amortização",
@@ -439,7 +442,8 @@
     "refinancing": "Compare empréstimo atual com refinanciamento e economia",
     "microloan": "Calcule juros, multas por atraso e total a pagar",
     "inflation": "Calcule inflação e variação de preços no tempo",
-    "vat": "Calcule IVA: adicionar ou extrair por país"
+    "vat": "Calcule IVA: adicionar ou extrair por país",
+    "osago": "Calcule o preço do OSAGO com tarifa base e coeficientes"
   },
   "vat": {
     "amount": "Valor",
