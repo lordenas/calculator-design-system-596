@@ -129,6 +129,28 @@
     "automotive": "Vehicle insurance and ownership calculations"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Auto loan parameters",
+      "modeLabel": "Calculation mode",
+      "modeByCost": "By car cost",
+      "modeByLoan": "By loan amount",
+      "carCost": "Car cost",
+      "downPayment": "Down payment",
+      "loanAmount": "Loan amount",
+      "balloonPayment": "Residual payment",
+      "loanTerm": "Loan term",
+      "termUnit": "Term unit",
+      "interestRate": "Interest rate",
+      "paymentType": "Payment type",
+      "calculatedLoanAmount": "Calculated loan amount",
+      "downPaymentAmount": "Down payment amount",
+      "errors": {
+        "invalidTerm": "Enter a valid loan term.",
+        "invalidBalloon": "Residual payment must be lower than loan amount.",
+        "invalidValues": "Please check the entered values and try again."
+      },
+      "resultCardTitle": "Calculation result"
+    },
     "backToCalculators": "Back to calculators",
     "inputTitle": "Input",
     "fields": {
@@ -215,6 +237,9 @@
     "tipEarlyRepayment": "Plan early repayments: <1>Credit Early Repayment Calculator</1>.",
     "results": "Results",
     "download": "Download",
+    "print": "Print",
+    "downloadPdf": "Download PDF",
+    "generatingPdf": "Generating PDF…",
     "monthlyPayment": "Monthly Payment",
     "totalInterest": "Total Interest",
     "totalAmount": "Total Amount",
@@ -229,6 +254,7 @@
       "principalVsInterest": "Principal vs Interest Breakdown",
       "balanceOverTime": "Loan Balance Over Time",
       "annualBreakdown": "Annual Payment Breakdown",
+      "totalBreakdown": "Total Breakdown",
       "cumulative": "Cumulative Payments",
       "labels": {
         "principal": "Principal",
@@ -464,6 +490,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Auto Loan Calculator",
     "mortgage": "Mortgage Calculator",
     "tax-return": "Tax Return Calculator",
     "salary": "Salary Calculator",
@@ -485,6 +512,7 @@
     "osago": "OSAGO Calculator"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Calculate auto loan payment, overpayment, and repayment schedule with optional balloon payment",
     "mortgage": "Calculate monthly payments and amortization schedules",
     "tax-return": "Estimate your tax return and filing status",
     "salary": "Calculate take-home pay and deductions",
@@ -608,6 +636,20 @@
     "backHome": "Return to Home"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Auto Loan Calculator: monthly payment and repayment schedule",
+      "intro": "Use this auto loan calculator to estimate monthly payment, total interest and overpayment. The tool supports calculations by car cost or loan amount, with down payment, residual payment (balloon), and both annuity and differentiated payment methods.",
+      "formulaTitle": "Calculation formula",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M is monthly payment, P is principal, r is monthly interest rate (annual rate / 12), and n is number of months. For differentiated payments principal is paid in equal shares, while interest decreases each month.",
+      "examplesTitle": "Calculation examples",
+      "example1": "Example 1: car cost 30,000, down payment 6,000, rate 9%, term 60 months, annuity. Loan amount = 24,000. Monthly payment is about 498, total overpayment is about 5,880.",
+      "example2": "Example 2: loan amount 20,000, residual payment 5,000, rate 11%, term 48 months, differentiated. First payment is highest, then decreases monthly; residual payment is paid at the end.",
+      "howToTitle": "How to use the calculator",
+      "step1": "Choose calculation mode: by car cost or by loan amount.",
+      "step2": "Enter down payment, residual payment (if needed), interest rate, term, and payment type.",
+      "step3": "Review monthly payment, total interest, and repayment schedule by month or year."
+    },
     "home": {
       "title": "Free Online Calculators - Mortgage, Tax, Salary, Investment",
       "description": "Use free online calculators for mortgage, taxes, salary, investments, and more. Fast, accurate financial calculations for everyone.",

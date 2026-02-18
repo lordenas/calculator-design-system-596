@@ -129,6 +129,28 @@
     "automotive": "Seguro automotivo e custos do veículo"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Parâmetros do financiamento auto",
+      "modeLabel": "Modo de cálculo",
+      "modeByCost": "Pelo preço do carro",
+      "modeByLoan": "Pelo valor do empréstimo",
+      "carCost": "Preço do carro",
+      "downPayment": "Entrada",
+      "loanAmount": "Valor do empréstimo",
+      "balloonPayment": "Pagamento final (balão)",
+      "loanTerm": "Prazo do empréstimo",
+      "termUnit": "Unidade do prazo",
+      "interestRate": "Taxa de juros",
+      "paymentType": "Tipo de pagamento",
+      "calculatedLoanAmount": "Valor calculado do empréstimo",
+      "downPaymentAmount": "Valor da entrada",
+      "errors": {
+        "invalidTerm": "Insira um prazo válido.",
+        "invalidBalloon": "O pagamento final deve ser menor que o empréstimo.",
+        "invalidValues": "Verifique os valores informados."
+      },
+      "resultCardTitle": "Resultado do cálculo"
+    },
     "backToCalculators": "Voltar às calculadoras",
     "inputTitle": "Entrada",
     "fields": {
@@ -164,6 +186,9 @@
     "tipEarlyRepayment": "Planeje amortizações antecipadas: <1>Calculadora de empréstimo com amortização antecipada</1>.",
     "results": "Resultados",
     "download": "Baixar",
+    "print": "Imprimir",
+    "downloadPdf": "Baixar PDF",
+    "generatingPdf": "Gerando PDF…",
     "monthlyPayment": "Parcela mensal",
     "totalInterest": "Juros totais",
     "totalAmount": "Valor total",
@@ -176,6 +201,7 @@
     },
     "charts": {
       "principalVsInterest": "Principal vs juros",
+      "totalBreakdown": "Visão geral total",
       "balanceOverTime": "Saldo do empréstimo ao longo do tempo",
       "annualBreakdown": "Detalhamento anual",
       "cumulative": "Parcelas acumuladas",
@@ -413,6 +439,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Calculadora de financiamento auto",
     "mortgage": "Calculadora de hipoteca",
     "tax-return": "Calculadora de imposto de renda",
     "salary": "Calculadora de salário",
@@ -430,6 +457,7 @@
     "osago": "Calculadora de OSAGO"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Calcule prestação mensal, custo total e cronograma de amortização com pagamento final opcional",
     "mortgage": "Calcule parcelas mensais e cronograma de amortização",
     "tax-return": "Estime seu imposto de renda e situação de declaração",
     "salary": "Calcule salário líquido e deduções",
@@ -531,6 +559,20 @@
     "backHome": "Voltar ao início"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Calculadora de financiamento auto: prestação e cronograma",
+      "intro": "Calcule a prestação mensal, os juros totais e o custo do seu financiamento auto. O cálculo suporta preço do veículo ou valor do empréstimo, entrada, pagamento final e parcelas anuidades ou diferenciadas.",
+      "formulaTitle": "Fórmula de cálculo",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M é a prestação mensal, P o principal, r a taxa mensal (taxa anual / 12), n o número de meses. No modo diferenciado, o principal é amortizado em partes iguais e os juros diminuem mês a mês.",
+      "examplesTitle": "Exemplos de cálculo",
+      "example1": "Exemplo 1: carro de 30.000, entrada de 6.000, taxa de 8%, prazo de 60 meses, anuidade. Valor financiado: 24.000.",
+      "example2": "Exemplo 2: empréstimo de 20.000, pagamento final de 5.000, taxa de 10%, prazo de 48 meses, parcelas diferenciadas.",
+      "howToTitle": "Como usar a calculadora",
+      "step1": "Escolha o modo: pelo preço do carro ou pelo valor do empréstimo.",
+      "step2": "Informe entrada, pagamento final (se houver), taxa, prazo e tipo de pagamento.",
+      "step3": "Analise prestação mensal, custo total e cronograma por mês ou por ano."
+    },
     "home": {
       "title": "Calculadoras online gratuitas — Hipoteca, imposto, salário",
       "description": "Use calculadoras gratuitas para hipoteca, impostos, salário, investimentos e mais.",

@@ -66,6 +66,7 @@ const CALCULATOR_IDS = [
   "deposit",
   "osago",
   "transport-tax",
+  "auto-loan",
 ];
 
 const CATEGORY_IDS = [
@@ -187,6 +188,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор транспортного налога",
     description:
       "Расчёт транспортного налога по региону РФ, мощности двигателя, периоду владения и повышающему коэффициенту.",
+  },
+  "auto-loan": {
+    name: "Auto Loan Calculator",
+    description:
+      "Calculate monthly car loan payments, overpayment, and full repayment schedule.",
   },
 };
 

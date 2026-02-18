@@ -129,6 +129,28 @@
     "automotive": "Kfz-Versicherung und Fahrzeugkosten"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Autokredit-Parameter",
+      "modeLabel": "Berechnungsmodus",
+      "modeByCost": "Nach Fahrzeugpreis",
+      "modeByLoan": "Nach Kreditbetrag",
+      "carCost": "Fahrzeugpreis",
+      "downPayment": "Anzahlung",
+      "loanAmount": "Kreditbetrag",
+      "balloonPayment": "Schlussrate",
+      "loanTerm": "Kreditlaufzeit",
+      "termUnit": "Laufzeiteinheit",
+      "interestRate": "Zinssatz",
+      "paymentType": "Zahlungsart",
+      "calculatedLoanAmount": "Berechneter Kreditbetrag",
+      "downPaymentAmount": "Anzahlungsbetrag",
+      "errors": {
+        "invalidTerm": "Bitte geben Sie eine gültige Laufzeit ein.",
+        "invalidBalloon": "Die Schlussrate muss kleiner als der Kreditbetrag sein.",
+        "invalidValues": "Bitte prüfen Sie die eingegebenen Werte."
+      },
+      "resultCardTitle": "Berechnungsergebnis"
+    },
     "backToCalculators": "Zurück zu den Rechnern",
     "inputTitle": "Eingabe",
     "fields": {
@@ -164,6 +186,9 @@
     "tipEarlyRepayment": "Sondertilgung planen: <1>Kreditrechner mit Sondertilgung</1>.",
     "results": "Ergebnisse",
     "download": "Herunterladen",
+    "print": "Drucken",
+    "downloadPdf": "PDF herunterladen",
+    "generatingPdf": "PDF wird erstellt…",
     "monthlyPayment": "Monatliche Rate",
     "totalInterest": "Gesamtzinsen",
     "totalAmount": "Gesamtbetrag",
@@ -178,6 +203,7 @@
       "principalVsInterest": "Tilgung vs. Zinsen",
       "balanceOverTime": "Darlehenssaldo über die Zeit",
       "annualBreakdown": "Jährliche Zahlungsübersicht",
+      "totalBreakdown": "Gesamtübersicht",
       "cumulative": "Kumulierte Zahlungen",
       "labels": {
         "principal": "Tilgung",
@@ -413,6 +439,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Autokredit-Rechner",
     "mortgage": "Hypothekenrechner",
     "tax-return": "Steuererstattungsrechner",
     "salary": "Gehaltsrechner",
@@ -430,6 +457,7 @@
     "osago": "OSAGO-Rechner"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Berechnen Sie Monatsrate, Gesamtkosten und Tilgungsplan eines Autokredits mit optionaler Schlussrate",
     "mortgage": "Berechnen Sie monatliche Raten und Tilgungsplan",
     "tax-return": "Schätzen Sie Ihre Steuererstattung",
     "salary": "Berechnen Sie Nettogehalt und Abzüge",
@@ -531,6 +559,20 @@
     "backHome": "Zur Startseite"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Autokredit-Rechner: Monatsrate und Tilgungsplan",
+      "intro": "Mit diesem Autokredit-Rechner berechnen Sie Monatsrate, Gesamtzinsen und Überzahlung. Unterstützt werden Berechnung nach Fahrzeugpreis oder Kreditbetrag, Anzahlung, Schlussrate und Annuitäten- oder differenzierte Zahlungen.",
+      "formulaTitle": "Berechnungsformel",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M ist die Monatsrate, P der Kreditbetrag, r der Monatszins (Jahreszins / 12), n die Anzahl der Monate. Bei differenzierten Zahlungen wird der Tilgungsanteil konstant, die Zinsen sinken monatlich.",
+      "examplesTitle": "Rechenbeispiele",
+      "example1": "Beispiel 1: Fahrzeugpreis 30.000, Anzahlung 6.000, Zinssatz 8 %, Laufzeit 60 Monate, Annuität. Kreditbetrag = 24.000.",
+      "example2": "Beispiel 2: Kredit 20.000, Schlussrate 5.000, Zinssatz 10 %, Laufzeit 48 Monate, differenzierte Zahlungen.",
+      "howToTitle": "So verwenden Sie den Rechner",
+      "step1": "Wählen Sie den Modus: nach Fahrzeugpreis oder nach Kreditbetrag.",
+      "step2": "Geben Sie Anzahlung, Schlussrate (falls nötig), Zinssatz, Laufzeit und Zahlungsart ein.",
+      "step3": "Prüfen Sie Monatsrate, Gesamtzinsen und den Tilgungsplan nach Monat oder Jahr."
+    },
     "home": {
       "title": "Kostenlose Online-Rechner — Hypothek, Steuern, Gehalt",
       "description": "Kostenlose Online-Rechner für Hypothek, Steuern, Gehalt, Investitionen und mehr.",

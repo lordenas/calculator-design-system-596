@@ -129,6 +129,28 @@
     "automotive": "Trafikförsäkring och fordonskostnader"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Billåneparametrar",
+      "modeLabel": "Beräkningsläge",
+      "modeByCost": "Efter bilpris",
+      "modeByLoan": "Efter lånebelopp",
+      "carCost": "Bilpris",
+      "downPayment": "Kontantinsats",
+      "loanAmount": "Lånebelopp",
+      "balloonPayment": "Restskuld",
+      "loanTerm": "Lånetid",
+      "termUnit": "Tidsenhet",
+      "interestRate": "Ränta",
+      "paymentType": "Betalningstyp",
+      "calculatedLoanAmount": "Beräknat lånebelopp",
+      "downPaymentAmount": "Kontantinsats",
+      "errors": {
+        "invalidTerm": "Ange en giltig lånetid.",
+        "invalidBalloon": "Restskulden måste vara lägre än lånebeloppet.",
+        "invalidValues": "Kontrollera de angivna värdena."
+      },
+      "resultCardTitle": "Beräkningsresultat"
+    },
     "backToCalculators": "Tillbaka till kalkylatorer",
     "inputTitle": "Indata",
     "fields": {
@@ -164,6 +186,9 @@
     "tipEarlyRepayment": "Planera extra amorteringar: <1>Lånekalkylator med tidig amortering</1>.",
     "results": "Resultat",
     "download": "Ladda ner",
+    "print": "Skriv ut",
+    "downloadPdf": "Ladda ner PDF",
+    "generatingPdf": "Genererar PDF…",
     "monthlyPayment": "Månadsbetalning",
     "totalInterest": "Total ränta",
     "totalAmount": "Totalt belopp",
@@ -178,6 +203,7 @@
       "principalVsInterest": "Amortisation vs. ränta",
       "balanceOverTime": "Lånesaldo över tid",
       "annualBreakdown": "Årlig fördelning",
+      "totalBreakdown": "Total översikt",
       "cumulative": "Ackumulerade betalningar",
       "labels": {
         "principal": "Amortisation",
@@ -413,6 +439,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Billånekalkylator",
     "mortgage": "Bolånekalkylator",
     "tax-return": "Skatteåterbäringskalkylator",
     "salary": "Lönekalkylator",
@@ -430,6 +457,7 @@
     "osago": "OSAGO-kalkylator"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Beräkna månadsbetalning, total kostnad och återbetalningsplan med valfri restskuld",
     "mortgage": "Beräkna månadsbetalningar och amorteringsschema",
     "tax-return": "Uppskatta din skatteåterbäring och deklarationsstatus",
     "salary": "Beräkna nettolön och avdrag",
@@ -531,6 +559,20 @@
     "backHome": "Till startsidan"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Billånekalkylator: månadsbetalning och återbetalningsplan",
+      "intro": "Beräkna månadsbetalning, total ränta och överbetalning för billån. Stöd för beräkning från bilpris eller lånebelopp, kontantinsats, restskuld samt annuitets- eller differentierade betalningar.",
+      "formulaTitle": "Beräkningsformel",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M är månadsbetalning, P är huvudbelopp, r är månadsränta (årsränta / 12), n är antal månader. Vid differentierade betalningar amorteras huvudbeloppet lika och räntekostnaden minskar varje månad.",
+      "examplesTitle": "Beräkningsexempel",
+      "example1": "Exempel 1: bilpris 300 000, kontantinsats 60 000, ränta 8 %, 60 månader, annuitet. Lånebelopp = 240 000.",
+      "example2": "Exempel 2: lån 200 000, restskuld 50 000, ränta 10 %, 48 månader, differentierade betalningar.",
+      "howToTitle": "Så använder du kalkylatorn",
+      "step1": "Välj läge: efter bilpris eller efter lånebelopp.",
+      "step2": "Ange kontantinsats, restskuld (vid behov), ränta, löptid och betalningstyp.",
+      "step3": "Granska månadsbetalning, total kostnad och plan per månad eller år."
+    },
     "home": {
       "title": "Gratis online kalkylatorer — Bolån, skatt, lön",
       "description": "Använd gratis kalkylatorer för bolån, skatter, lön, investeringar och mer.",

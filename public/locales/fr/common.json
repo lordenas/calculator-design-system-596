@@ -129,6 +129,28 @@
     "automotive": "Assurance auto et coûts du véhicule"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Paramètres du crédit auto",
+      "modeLabel": "Mode de calcul",
+      "modeByCost": "Selon le prix du véhicule",
+      "modeByLoan": "Selon le montant du prêt",
+      "carCost": "Prix du véhicule",
+      "downPayment": "Apport initial",
+      "loanAmount": "Montant du prêt",
+      "balloonPayment": "Paiement final (ballon)",
+      "loanTerm": "Durée du prêt",
+      "termUnit": "Unité de durée",
+      "interestRate": "Taux d'intérêt",
+      "paymentType": "Type de paiement",
+      "calculatedLoanAmount": "Montant du prêt calculé",
+      "downPaymentAmount": "Montant de l'apport",
+      "errors": {
+        "invalidTerm": "Saisissez une durée de prêt valide.",
+        "invalidBalloon": "Le paiement final doit être inférieur au montant du prêt.",
+        "invalidValues": "Vérifiez les valeurs saisies et recommencez."
+      },
+      "resultCardTitle": "Résultat du calcul"
+    },
     "backToCalculators": "Retour aux calculateurs",
     "inputTitle": "Saisie",
     "fields": {
@@ -164,6 +186,9 @@
     "tipEarlyRepayment": "Planifiez les remboursements anticipés : <1>Calculateur de crédit avec remboursement anticipé</1>.",
     "results": "Résultats",
     "download": "Télécharger",
+    "print": "Imprimer",
+    "downloadPdf": "Télécharger le PDF",
+    "generatingPdf": "Génération du PDF…",
     "monthlyPayment": "Paiement mensuel",
     "totalInterest": "Intérêts totaux",
     "totalAmount": "Montant total",
@@ -178,6 +203,7 @@
       "principalVsInterest": "Capital vs intérêts",
       "balanceOverTime": "Solde du prêt dans le temps",
       "annualBreakdown": "Répartition annuelle des paiements",
+      "totalBreakdown": "Répartition totale",
       "cumulative": "Paiements cumulés",
       "labels": {
         "principal": "Principal",
@@ -413,6 +439,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Calculateur de crédit auto",
     "mortgage": "Calculateur d'hypothèque",
     "tax-return": "Calculateur de remboursement d'impôts",
     "salary": "Calculateur de salaire",
@@ -430,6 +457,7 @@
     "osago": "Calculateur OSAGO"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Calculez la mensualité, le coût total et l'échéancier d'un crédit auto avec paiement final optionnel",
     "mortgage": "Calculez les paiements mensuels et l'amortissement",
     "tax-return": "Estimez votre remboursement d'impôts",
     "salary": "Calculez le salaire net et les retenues",
@@ -531,6 +559,20 @@
     "backHome": "Retour à l'accueil"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Calculateur de crédit auto : mensualité et échéancier",
+      "intro": "Ce calculateur de crédit auto permet d'estimer la mensualité, les intérêts totaux et le coût du financement. Il prend en charge le calcul par prix du véhicule ou montant du prêt, l'apport initial, le paiement final (ballon) et les échéances annuités ou différenciées.",
+      "formulaTitle": "Formule de calcul",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M = mensualité, P = principal, r = taux mensuel (taux annuel / 12), n = nombre de mois. En mode différencié, le principal est remboursé en parts égales et les intérêts diminuent chaque mois.",
+      "examplesTitle": "Exemples de calcul",
+      "example1": "Exemple 1 : véhicule 30 000, apport 6 000, taux 8 %, durée 60 mois, annuité. Montant du prêt = 24 000.",
+      "example2": "Exemple 2 : prêt 20 000, paiement ballon 5 000, taux 10 %, durée 48 mois, paiements différenciés.",
+      "howToTitle": "Comment utiliser le calculateur",
+      "step1": "Choisissez le mode : par prix du véhicule ou par montant du prêt.",
+      "step2": "Saisissez l'apport, le paiement final (si nécessaire), le taux, la durée et le type de paiement.",
+      "step3": "Analysez la mensualité, le coût total et l'échéancier par mois ou par année."
+    },
     "home": {
       "title": "Calculateurs en ligne gratuits — prêt, impôts, salaire",
       "description": "Utilisez des calculateurs en ligne gratuits pour les prêts, les impôts, le salaire, les investissements et plus.",

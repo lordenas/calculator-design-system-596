@@ -129,6 +129,28 @@
     "automotive": "Seguro de auto y costes del vehículo"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Parámetros del préstamo de coche",
+      "modeLabel": "Modo de cálculo",
+      "modeByCost": "Por precio del coche",
+      "modeByLoan": "Por importe del préstamo",
+      "carCost": "Precio del coche",
+      "downPayment": "Pago inicial",
+      "loanAmount": "Importe del préstamo",
+      "balloonPayment": "Pago residual",
+      "loanTerm": "Plazo del préstamo",
+      "termUnit": "Unidad del plazo",
+      "interestRate": "Tipo de interés",
+      "paymentType": "Tipo de pago",
+      "calculatedLoanAmount": "Importe calculado del préstamo",
+      "downPaymentAmount": "Importe del pago inicial",
+      "errors": {
+        "invalidTerm": "Introduce un plazo válido.",
+        "invalidBalloon": "El pago residual debe ser menor que el préstamo.",
+        "invalidValues": "Revisa los valores introducidos."
+      },
+      "resultCardTitle": "Resultado del cálculo"
+    },
     "backToCalculators": "Volver a calculadoras",
     "inputTitle": "Datos de entrada",
     "fields": {
@@ -164,6 +186,9 @@
     "tipEarlyRepayment": "Planifica amortizaciones anticipadas: <1>Calculadora de préstamo con amortización anticipada</1>.",
     "results": "Resultados",
     "download": "Descargar",
+    "print": "Imprimir",
+    "downloadPdf": "Descargar PDF",
+    "generatingPdf": "Generando PDF…",
     "monthlyPayment": "Cuota mensual",
     "totalInterest": "Intereses totales",
     "totalAmount": "Importe total",
@@ -178,6 +203,7 @@
       "principalVsInterest": "Capital frente a intereses",
       "balanceOverTime": "Saldo del préstamo en el tiempo",
       "annualBreakdown": "Desglose anual",
+      "totalBreakdown": "Desglose total",
       "cumulative": "Pagos acumulados",
       "labels": {
         "principal": "Capital",
@@ -413,6 +439,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Calculadora de préstamo de coche",
     "mortgage": "Calculadora de hipoteca",
     "tax-return": "Calculadora de declaración",
     "salary": "Calculadora de salario",
@@ -430,6 +457,7 @@
     "osago": "Calculadora de OSAGO"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Calcula cuota mensual, sobrepago y calendario de amortización con pago residual opcional",
     "mortgage": "Calcula cuotas mensuales y cuadro de amortización",
     "tax-return": "Estima tu declaración y situación fiscal",
     "salary": "Calcula salario neto y deducciones",
@@ -531,6 +559,20 @@
     "backHome": "Volver al inicio"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Calculadora de préstamo de coche: cuota y calendario",
+      "intro": "Calcula la cuota mensual, los intereses totales y el sobrepago de tu préstamo de coche. Soporta cálculo por precio del vehículo o por importe del préstamo, pago inicial, pago residual y pagos de tipo francés o diferenciados.",
+      "formulaTitle": "Fórmula de cálculo",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M es la cuota mensual, P el principal, r el tipo mensual (tipo anual / 12), n el número de meses. En pagos diferenciados, el principal se amortiza en partes iguales y los intereses bajan cada mes.",
+      "examplesTitle": "Ejemplos de cálculo",
+      "example1": "Ejemplo 1: coche de 30.000, entrada de 6.000, 8 % anual, 60 meses, sistema francés. Importe del préstamo: 24.000.",
+      "example2": "Ejemplo 2: préstamo de 20.000, pago residual de 5.000, 10 % anual, 48 meses, pagos diferenciados.",
+      "howToTitle": "Cómo usar la calculadora",
+      "step1": "Elige el modo: por precio del coche o por importe del préstamo.",
+      "step2": "Introduce entrada, pago residual (si aplica), tipo, plazo y tipo de pago.",
+      "step3": "Revisa cuota mensual, coste total y calendario por mes o por año."
+    },
     "home": {
       "title": "Calculadoras online gratuitas — Hipoteca, impuestos, salario",
       "description": "Usa calculadoras gratuitas para hipoteca, impuestos, salario, inversiones y más.",

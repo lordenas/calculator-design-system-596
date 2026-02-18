@@ -489,6 +489,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "калькулятор транспортного налога 2026",
     ],
   },
+  "auto-loan": {
+    name: "Auto Loan Calculator",
+    description:
+      "Calculate auto loan monthly payment, total interest, overpayment, and repayment schedule with optional residual payment.",
+    searches: [
+      "auto loan calculator",
+      "car loan calculator",
+      "auto loan payment",
+      "car finance calculator",
+      "balloon payment car loan",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -726,6 +738,14 @@ export const calculatorsByCategory: Record<
       uses: 240000,
       path: "/transport-tax",
     },
+    {
+      id: "auto-loan",
+      name: "Auto Loan Calculator",
+      description:
+        "Calculate monthly payment, overpayment, and repayment schedule for car financing",
+      uses: 260000,
+      path: "/auto-loan",
+    },
   ],
 };
 
@@ -780,6 +800,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   utility: allCountries,
   osago: ["ru"],
   "transport-tax": ["ru"],
+  "auto-loan": allCountries,
 };
 
 export const isCalculatorAvailable = (id: string, country: string) => {

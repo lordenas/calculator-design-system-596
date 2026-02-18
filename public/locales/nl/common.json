@@ -129,6 +129,28 @@
     "automotive": "WA-verzekering en autokosten"
   },
   "calculator": {
+    "autoLoan": {
+      "inputTitle": "Autolening parameters",
+      "modeLabel": "Berekeningsmodus",
+      "modeByCost": "Op basis van autokosten",
+      "modeByLoan": "Op basis van leenbedrag",
+      "carCost": "Autokosten",
+      "downPayment": "Aanbetaling",
+      "loanAmount": "Leenbedrag",
+      "balloonPayment": "Slottermijn",
+      "loanTerm": "Looptijd",
+      "termUnit": "Looptijdeenheid",
+      "interestRate": "Rente",
+      "paymentType": "Betaaltype",
+      "calculatedLoanAmount": "Berekend leenbedrag",
+      "downPaymentAmount": "Bedrag aanbetaling",
+      "errors": {
+        "invalidTerm": "Voer een geldige looptijd in.",
+        "invalidBalloon": "De slottermijn moet lager zijn dan het leenbedrag.",
+        "invalidValues": "Controleer de ingevoerde waarden."
+      },
+      "resultCardTitle": "Berekeningsresultaat"
+    },
     "backToCalculators": "Terug naar rekenmachines",
     "inputTitle": "Invoer",
     "fields": {
@@ -164,6 +186,9 @@
     "tipEarlyRepayment": "Plan vervroegde aflossingen: <1>Leningcalculator met vervroegde aflossing</1>.",
     "results": "Resultaten",
     "download": "Downloaden",
+    "print": "Afdrukken",
+    "downloadPdf": "PDF downloaden",
+    "generatingPdf": "PDF wordt gegenereerd…",
     "monthlyPayment": "Maandelijkse betaling",
     "totalInterest": "Totale rente",
     "totalAmount": "Totaalbedrag",
@@ -178,6 +203,7 @@
       "principalVsInterest": "Aflossing vs. rente",
       "balanceOverTime": "Lening saldo in de tijd",
       "annualBreakdown": "Jaaroverzicht betalingen",
+      "totalBreakdown": "Totaaloverzicht",
       "cumulative": "Cumulatieve betalingen",
       "labels": {
         "principal": "Aflossing",
@@ -413,6 +439,7 @@
     }
   },
   "calculatorNames": {
+    "auto-loan": "Autolening calculator",
     "mortgage": "Hypotheekcalculator",
     "tax-return": "Belastingteruggave calculator",
     "salary": "Salariscalculator",
@@ -430,6 +457,7 @@
     "osago": "OSAGO-calculator"
   },
   "calculatorDescriptions": {
+    "auto-loan": "Bereken maandbedrag, totale kosten en aflossingsschema met optionele slottermijn",
     "mortgage": "Bereken maandelijkse betalingen en aflossingsschema",
     "tax-return": "Schat je belastingteruggave en aangiftestatus",
     "salary": "Bereken netto salaris en aftrekposten",
@@ -531,6 +559,20 @@
     "backHome": "Naar start"
   },
   "seo": {
+    "autoLoan": {
+      "title": "Autolening calculator: maandbedrag en aflossingsschema",
+      "intro": "Bereken je maandelijkse autoleningbetaling, totale rente en overbetaling. Ondersteunt berekening op basis van autokosten of leenbedrag, aanbetaling, slottermijn en annuïteiten of gedifferentieerde betalingen.",
+      "formulaTitle": "Berekeningsformule",
+      "formula": "M = P × r × (1+r)^n / ((1+r)^n - 1)",
+      "formulaVars": "M is de maandbetaling, P de hoofdsom, r de maandrente (jaarrente / 12), n het aantal maanden. Bij gedifferentieerde betalingen wordt de hoofdsom in gelijke delen afgelost en daalt de rente per maand.",
+      "examplesTitle": "Rekenvoorbeelden",
+      "example1": "Voorbeeld 1: auto 30.000, aanbetaling 6.000, rente 8%, looptijd 60 maanden, annuïteit. Leenbedrag = 24.000.",
+      "example2": "Voorbeeld 2: lening 20.000, slottermijn 5.000, rente 10%, looptijd 48 maanden, gedifferentieerde betalingen.",
+      "howToTitle": "Zo gebruik je de calculator",
+      "step1": "Kies de modus: op basis van autokosten of leenbedrag.",
+      "step2": "Voer aanbetaling, slottermijn (indien nodig), rente, looptijd en betaaltype in.",
+      "step3": "Bekijk maandbetaling, totale kosten en schema per maand of jaar."
+    },
     "home": {
       "title": "Gratis online rekenmachines — Hypotheek, belasting, salaris",
       "description": "Gebruik gratis rekenmachines voor hypotheek, belastingen, salaris, investeringen en meer.",
