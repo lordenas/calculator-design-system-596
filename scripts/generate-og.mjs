@@ -65,6 +65,7 @@ const CALCULATOR_IDS = [
   "unused-vacation",
   "deposit",
   "osago",
+  "transport-tax",
 ];
 
 const CATEGORY_IDS = [
@@ -181,6 +182,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор ОСАГО",
     description:
       "Расчёт стоимости полиса ОСАГО по базовому тарифу и коэффициентам: КТ, КМ, КВС, КО, КС и КБМ.",
+  },
+  "transport-tax": {
+    name: "Калькулятор транспортного налога",
+    description:
+      "Расчёт транспортного налога по региону РФ, мощности двигателя, периоду владения и повышающему коэффициенту.",
   },
 };
 

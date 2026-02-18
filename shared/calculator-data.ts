@@ -477,6 +477,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "цена осаго по параметрам",
     ],
   },
+  "transport-tax": {
+    name: "Калькулятор транспортного налога",
+    description:
+      "Расчёт транспортного налога по региону РФ, виду ТС, мощности, периоду владения и повышающему коэффициенту.",
+    searches: [
+      "калькулятор транспортного налога",
+      "расчёт транспортного налога",
+      "транспортный налог по регионам",
+      "ставка транспортного налога",
+      "калькулятор транспортного налога 2026",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -706,6 +718,14 @@ export const calculatorsByCategory: Record<
       uses: 220000,
       path: "/osago",
     },
+    {
+      id: "transport-tax",
+      name: "Калькулятор транспортного налога",
+      description:
+        "Расчёт налога на автомобиль и другие ТС по ставкам регионов РФ",
+      uses: 240000,
+      path: "/transport-tax",
+    },
   ],
 };
 
@@ -759,6 +779,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   breakeven: allCountries,
   utility: allCountries,
   osago: ["ru"],
+  "transport-tax": ["ru"],
 };
 
 export const isCalculatorAvailable = (id: string, country: string) => {
