@@ -671,6 +671,66 @@ export default function TransportTaxCalculator({
                   </div>
                 </dl>
               </div>
+
+              <div className="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-5 md:p-6 space-y-4">
+                <h3 className="text-base font-semibold text-foreground">
+                  {t("seo.transportTax.luxuryCoeffTitle", {
+                    defaultValue: "Повышающие коэффициенты для дорогих автомобилей",
+                  })}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.luxuryCoeffIntro", { defaultValue: "" })}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.luxuryCoeffLaw", { defaultValue: "" })}
+                </p>
+                <p className="text-xs text-muted-foreground/80 italic">
+                  {t("seo.transportTax.luxuryCoeffSeo", { defaultValue: "" })}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border bg-muted/20 p-5 md:p-6 space-y-4">
+                <h3 className="text-base font-semibold text-foreground">
+                  {t("seo.transportTax.paymentOrderTitle", {
+                    defaultValue: "Порядок и сроки уплаты транспортного налога",
+                  })}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.paymentOrderIntro", { defaultValue: "" })}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.paymentOrderIndividuals", {
+                    defaultValue: "",
+                  })}
+                </p>
+                <p className="text-xs text-muted-foreground/80">
+                  {t("seo.transportTax.paymentOrderLaw", { defaultValue: "" })}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border bg-muted/20 p-5 md:p-6 space-y-4">
+                <h3 className="text-base font-semibold text-foreground">
+                  {t("seo.transportTax.legalEntitiesTitle", {
+                    defaultValue: "Для юридических лиц",
+                  })}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.legalEntitiesIntro", { defaultValue: "" })}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.legalEntitiesAdvance", {
+                    defaultValue: "",
+                  })}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {t("seo.transportTax.legalEntitiesDeadline", {
+                    defaultValue: "",
+                  })}
+                </p>
+                <p className="text-xs text-muted-foreground/80">
+                  {t("seo.transportTax.legalEntitiesLaw", { defaultValue: "" })}
+                </p>
+              </div>
             </section>
           </div>
         </div>
