@@ -70,6 +70,7 @@ const CALCULATOR_IDS = [
   "auto-loan",
   "fuel-consumption",
   "insurance-tenure",
+  "subsistence-minimum",
 ];
 
 const CATEGORY_IDS = [
@@ -80,6 +81,7 @@ const CATEGORY_IDS = [
   "business",
   "home",
   "automotive",
+  "legal",
 ];
 
 const CALCULATOR_FALLBACKS = {
@@ -212,6 +214,11 @@ const CALCULATOR_FALLBACKS = {
     description:
       "Онлайн расчёт страхового стажа по трудовой книжке и дополнительным периодам; процент оплаты больничного 60/80/100%.",
   },
+  "subsistence-minimum": {
+    name: "Калькулятор расчёта суммы, кратной прожиточному минимуму в регионе",
+    description:
+      "Расчёт индексации алиментов по ст. 117 СК РФ: сумма кратная ПМ по региону и кварталу.",
+  },
 };
 
 const CATEGORY_FALLBACKS = {
@@ -239,6 +246,10 @@ const CATEGORY_FALLBACKS = {
   automotive: {
     name: "Automotive",
     description: "Vehicle insurance and ownership calculators",
+  },
+  legal: {
+    name: "Юридические",
+    description: "Юридические расчёты: индексация алиментов, сумма кратная ПМ по ст. 117 СК РФ",
   },
 };
 

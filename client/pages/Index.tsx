@@ -15,6 +15,7 @@ import {
   Building2,
   ChevronRight,
   ArrowRight,
+  Scale,
 } from "lucide-react";
 import { useId, useState } from "react";
 import {
@@ -42,6 +43,7 @@ export default function Index() {
     Briefcase,
     Home,
     Car,
+    Scale,
   };
 
   const availableCalculators = getAvailablePopularCalculators(currentCountry);

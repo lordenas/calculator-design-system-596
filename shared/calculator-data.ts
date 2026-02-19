@@ -5,7 +5,8 @@ export type CategoryIconName =
   | "Building2"
   | "Briefcase"
   | "Home"
-  | "Car";
+  | "Car"
+  | "Scale";
 
 export type Category = {
   id: string;
@@ -81,6 +82,14 @@ export const categories: Category[] = [
     icon: "Car",
     color: "from-cyan-50 to-cyan-100",
     accent: "text-cyan-700",
+  },
+  {
+    id: "legal",
+    name: "Юридические",
+    description: "Юридические расчёты: индексация, алименты, прожиточный минимум",
+    icon: "Scale",
+    color: "from-indigo-50 to-indigo-100",
+    accent: "text-indigo-600",
   },
 ];
 
@@ -536,6 +545,17 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "стаж по трудовой книжке",
     ],
   },
+  "subsistence-minimum": {
+    name: "Калькулятор расчёта суммы, кратной прожиточному минимуму в регионе",
+    description:
+      "Расчёт индексации алиментов по ст. 117 СК РФ: сумма кратная ПМ по региону и кварталу для соответствующей социально-демографической группы.",
+    searches: [
+      "калькулятор прожиточного минимума",
+      "сумма кратная ПМ",
+      "индексация алиментов ст. 117 СК РФ",
+      "ПМ по региону",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -563,6 +583,10 @@ export const categoryData: Record<
   automotive: {
     name: "Automotive",
     description: "Vehicle ownership and insurance calculators",
+  },
+  legal: {
+    name: "Юридические",
+    description: "Юридические расчёты: индексация алиментов, сумма кратная ПМ по ст. 117 СК РФ",
   },
 };
 
@@ -806,6 +830,16 @@ export const calculatorsByCategory: Record<
       path: "/fuel-consumption",
     },
   ],
+  legal: [
+    {
+      id: "subsistence-minimum",
+      name: "Калькулятор расчёта суммы, кратной прожиточному минимуму в регионе",
+      description:
+        "Расчёт индексации алиментов по ст. 117 СК РФ: сумма кратная ПМ по региону и кварталу",
+      uses: 120000,
+      path: "/subsistence-minimum",
+    },
+  ],
 };
 
 const allCountries = [
@@ -863,6 +897,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "rastamozhka-auto": ["ru"],
   "auto-loan": allCountries,
   "fuel-consumption": allCountries,
+  "subsistence-minimum": ["ru"],
 };
 
 export const isCalculatorAvailable = (id: string, country: string) => {
