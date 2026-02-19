@@ -227,7 +227,9 @@ export default function PropertyDeductionCalculatorPage({
                         inputMode="numeric"
                         value={formatNumberInput(propertyPrice ?? 0)}
                         onChange={(e) =>
-                          setPropertyPrice(Math.max(0, parseNumberInput(e.target.value)))
+                          setPropertyPrice(
+                            Math.max(0, parseNumberInput(e.target.value)),
+                          )
                         }
                         className={inputClass}
                       />
@@ -314,7 +316,9 @@ export default function PropertyDeductionCalculatorPage({
                               inputMode="numeric"
                               value={formatNumberInput(returnedAmount ?? 0)}
                               onChange={(e) =>
-                                setReturnedAmount(Math.max(0, parseNumberInput(e.target.value)))
+                                setReturnedAmount(
+                                  Math.max(0, parseNumberInput(e.target.value)),
+                                )
                               }
                               className={inputClass}
                             />
@@ -538,13 +542,6 @@ export default function PropertyDeductionCalculatorPage({
                       годы.
                     </li>
                   </ul>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Популярные поисковые запросы: калькулятор имущественного
-                    вычета, налоговый вычет при покупке квартиры, возврат НДФЛ
-                    за квартиру, как рассчитать вычет за квартиру, 3-НДФЛ
-                    имущественный вычет, вычет при покупке жилья онлайн.
-                  </p>
                 </section>
               </div>
             </div>

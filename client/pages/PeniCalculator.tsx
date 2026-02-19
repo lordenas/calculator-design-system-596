@@ -7,7 +7,11 @@ import { ChevronLeft, Download, FileSpreadsheet, Printer } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { calculatorMetadata } from "@shared/calculator-data";
-import type { KeyRateEntry, PeniCalculationType, TaxPayerType } from "@shared/peni";
+import type {
+  KeyRateEntry,
+  PeniCalculationType,
+  TaxPayerType,
+} from "@shared/peni";
 import { formatNumberInput, parseNumberInput } from "@/lib/utils";
 import { calcPeni } from "@/lib/peni";
 import { exportFullToPdf } from "@/lib/refinancing-export";
@@ -26,16 +30,24 @@ const inputClass =
   "w-full px-2.5 py-1.5 text-sm border border-input-border rounded-md focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent";
 
 function formatRubles(value: number): string {
-  return new Intl.NumberFormat("ru-RU", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value) + " ₽";
+  return (
+    new Intl.NumberFormat("ru-RU", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(value) + " ₽"
+  );
 }
 
-const CALCULATION_TYPE_OPTIONS: { value: PeniCalculationType; label: string }[] = [
+const CALCULATION_TYPE_OPTIONS: {
+  value: PeniCalculationType;
+  label: string;
+}[] = [
   { value: "tax", label: "Пени по налогам, сборам и страховым взносам" },
   { value: "utilities", label: "Пени за просрочку оплаты коммунальных услуг" },
-  { value: "salary", label: "Компенсация за задержку выплаты заработной платы" },
+  {
+    value: "salary",
+    label: "Компенсация за задержку выплаты заработной платы",
+  },
 ];
 
 export default function PeniCalculatorPage({
@@ -43,14 +55,15 @@ export default function PeniCalculatorPage({
   breadcrumbItems,
 }: PeniCalculatorProps) {
   const params = useParams();
-  const [calculationType, setCalculationType] = useState<PeniCalculationType>("tax");
+  const [calculationType, setCalculationType] =
+    useState<PeniCalculationType>("tax");
   const [payerType, setPayerType] = useState<TaxPayerType>("individual");
   const [amount, setAmount] = useState(100_000);
   const [dueDate, setDueDate] = useState(() =>
-    format(subDays(new Date(), 60), "yyyy-MM-dd")
+    format(subDays(new Date(), 60), "yyyy-MM-dd"),
   );
   const [paymentDate, setPaymentDate] = useState(() =>
-    format(new Date(), "yyyy-MM-dd")
+    format(new Date(), "yyyy-MM-dd"),
   );
 
   const [keyRates, setKeyRates] = useState<KeyRateEntry[]>([]);
@@ -92,7 +105,7 @@ export default function PeniCalculatorPage({
       dueDate,
       paymentDate,
       keyRates,
-      calculationType === "tax" ? payerType : "individual"
+      calculationType === "tax" ? payerType : "individual",
     );
   }, [calculationType, payerType, amount, dueDate, paymentDate, keyRates]);
 
@@ -133,13 +146,22 @@ export default function PeniCalculatorPage({
       ? [
           ...summaryRows,
           [],
-          ["Период", "Кол-во дней", "Ключевая ставка %", "Размер", "Сумма, руб."],
+          [
+            "Период",
+            "Кол-во дней",
+            "Ключевая ставка %",
+            "Размер",
+            "Сумма, руб.",
+          ],
           ...(result.breakdown!.map((row) => [
             `${row.dateFrom} – ${row.dateTo}`,
             row.days,
             row.rate.toFixed(2),
             row.fractionLabel,
-            new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.amount),
+            new Intl.NumberFormat("ru-RU", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            }).format(row.amount),
           ]) as string[][]),
         ]
       : summaryRows;
@@ -203,7 +225,9 @@ export default function PeniCalculatorPage({
                         id="peni-type"
                         value={calculationType}
                         onChange={(e) =>
-                          setCalculationType(e.target.value as PeniCalculationType)
+                          setCalculationType(
+                            e.target.value as PeniCalculationType,
+                          )
                         }
                         className={inputClass}
                       >
@@ -250,7 +274,9 @@ export default function PeniCalculatorPage({
                         inputMode="numeric"
                         value={formatNumberInput(amount)}
                         onChange={(e) =>
-                          setAmount(Math.max(0, parseNumberInput(e.target.value)))
+                          setAmount(
+                            Math.max(0, parseNumberInput(e.target.value)),
+                          )
                         }
                         className={inputClass}
                       />
@@ -343,86 +369,84 @@ export default function PeniCalculatorPage({
                         Загрузка данных ключевой ставки…
                       </p>
                     ) : keyRateError ? (
-                      <p className="text-sm text-destructive">
-                        {keyRateError}
-                      </p>
+                      <p className="text-sm text-destructive">{keyRateError}</p>
                     ) : result ? (
                       <div className="space-y-6">
-                          <div>
-                            <p className="text-xs font-medium text-muted-foreground mb-1">
-                              Всего начислено
-                            </p>
-                            <p className="text-xl font-bold text-foreground">
-                              {formatRubles(result.totalPeni)}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-xs font-medium text-muted-foreground mb-1">
-                              Количество дней просрочки
-                            </p>
-                            <p className="text-lg font-bold text-foreground">
-                              {result.daysOfDelay}
-                            </p>
-                          </div>
-
-                          {result.breakdown && result.breakdown.length > 0 && (
-                            <div>
-                              <h3 className="text-sm font-bold text-foreground mb-2">
-                                Расчёт
-                              </h3>
-                              <div className="overflow-x-auto">
-                                <table className="w-full min-w-[520px] text-sm border border-border rounded-lg">
-                                  <thead>
-                                    <tr className="bg-secondary/50">
-                                      <th className="text-left px-3 py-2 font-medium text-foreground border-b border-border">
-                                        Период
-                                      </th>
-                                      <th className="text-right px-3 py-2 font-medium text-foreground border-b border-border">
-                                        Кол-во дней
-                                      </th>
-                                      <th className="text-right px-3 py-2 font-medium text-foreground border-b border-border">
-                                        Ключевая ставка
-                                      </th>
-                                      <th className="text-center px-3 py-2 font-medium text-foreground border-b border-border">
-                                        Размер
-                                      </th>
-                                      <th className="text-right px-3 py-2 font-medium text-foreground border-b border-border">
-                                        Сумма, руб.
-                                      </th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {result.breakdown.map((row, i) => (
-                                      <tr
-                                        key={i}
-                                        className="border-b border-border last:border-b-0"
-                                      >
-                                        <td className="px-3 py-2 text-foreground">
-                                          {row.dateFrom} – {row.dateTo}
-                                        </td>
-                                        <td className="px-3 py-2 text-right text-foreground">
-                                          {row.days}
-                                        </td>
-                                        <td className="px-3 py-2 text-right text-foreground">
-                                          {row.rate.toFixed(2)}%
-                                        </td>
-                                        <td className="px-3 py-2 text-center text-foreground">
-                                          {row.fractionLabel}
-                                        </td>
-                                        <td className="px-3 py-2 text-right text-foreground">
-                                          {new Intl.NumberFormat("ru-RU", {
-                                            minimumFractionDigits: 2,
-                                            maximumFractionDigits: 2,
-                                          }).format(row.amount)}
-                                        </td>
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                            </div>
-                          )}
+                        <div>
+                          <p className="text-xs font-medium text-muted-foreground mb-1">
+                            Всего начислено
+                          </p>
+                          <p className="text-xl font-bold text-foreground">
+                            {formatRubles(result.totalPeni)}
+                          </p>
                         </div>
+                        <div>
+                          <p className="text-xs font-medium text-muted-foreground mb-1">
+                            Количество дней просрочки
+                          </p>
+                          <p className="text-lg font-bold text-foreground">
+                            {result.daysOfDelay}
+                          </p>
+                        </div>
+
+                        {result.breakdown && result.breakdown.length > 0 && (
+                          <div>
+                            <h3 className="text-sm font-bold text-foreground mb-2">
+                              Расчёт
+                            </h3>
+                            <div className="overflow-x-auto">
+                              <table className="w-full min-w-[520px] text-sm border border-border rounded-lg">
+                                <thead>
+                                  <tr className="bg-secondary/50">
+                                    <th className="text-left px-3 py-2 font-medium text-foreground border-b border-border">
+                                      Период
+                                    </th>
+                                    <th className="text-right px-3 py-2 font-medium text-foreground border-b border-border">
+                                      Кол-во дней
+                                    </th>
+                                    <th className="text-right px-3 py-2 font-medium text-foreground border-b border-border">
+                                      Ключевая ставка
+                                    </th>
+                                    <th className="text-center px-3 py-2 font-medium text-foreground border-b border-border">
+                                      Размер
+                                    </th>
+                                    <th className="text-right px-3 py-2 font-medium text-foreground border-b border-border">
+                                      Сумма, руб.
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {result.breakdown.map((row, i) => (
+                                    <tr
+                                      key={i}
+                                      className="border-b border-border last:border-b-0"
+                                    >
+                                      <td className="px-3 py-2 text-foreground">
+                                        {row.dateFrom} – {row.dateTo}
+                                      </td>
+                                      <td className="px-3 py-2 text-right text-foreground">
+                                        {row.days}
+                                      </td>
+                                      <td className="px-3 py-2 text-right text-foreground">
+                                        {row.rate.toFixed(2)}%
+                                      </td>
+                                      <td className="px-3 py-2 text-center text-foreground">
+                                        {row.fractionLabel}
+                                      </td>
+                                      <td className="px-3 py-2 text-right text-foreground">
+                                        {new Intl.NumberFormat("ru-RU", {
+                                          minimumFractionDigits: 2,
+                                          maximumFractionDigits: 2,
+                                        }).format(row.amount)}
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     ) : (
                       <p className="text-sm text-muted-foreground">
                         Введите сумму и даты для расчёта.
@@ -443,25 +467,29 @@ export default function PeniCalculatorPage({
                       Как считаются пени и за что их начисляют
                     </h2>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                      С помощью калькулятора можно посчитать неустойку за просрочку налогов и
-                      страховых взносов, санкции за несвоевременную оплату ЖКХ и денежную
-                      компенсацию работнику при задержке зарплаты работодателем.
+                      С помощью калькулятора можно посчитать неустойку за
+                      просрочку налогов и страховых взносов, санкции за
+                      несвоевременную оплату ЖКХ и денежную компенсацию
+                      работнику при задержке зарплаты работодателем.
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                      Итоговая сумма зависит от трёх вещей: размера долга, количества дней
-                      просрочки и действующей ключевой ставки Банка России (с 2016 года она
-                      заменяет ставку рефинансирования в расчётах).
+                      Итоговая сумма зависит от трёх вещей: размера долга,
+                      количества дней просрочки и действующей ключевой ставки
+                      Банка России (с 2016 года она заменяет ставку
+                      рефинансирования в расчётах).
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      В калькуляторе нужно указать сумму задолженности, дату, когда нужно было
-                      заплатить, и дату фактической оплаты. Формула такая:
+                      В калькуляторе нужно указать сумму задолженности, дату,
+                      когда нужно было заплатить, и дату фактической оплаты.
+                      Формула такая:
                     </p>
                     <p className="text-sm font-medium text-foreground mb-1">
-                      Пени за день = Сумма долга × (Ключевая ставка / 100) × Коэффициент
+                      Пени за день = Сумма долга × (Ключевая ставка / 100) ×
+                      Коэффициент
                     </p>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Коэффициент (1/300, 1/150 или 1/130) берётся из НК РФ и ТК РФ в зависимости
-                      от вида задолженности.
+                      Коэффициент (1/300, 1/150 или 1/130) берётся из НК РФ и ТК
+                      РФ в зависимости от вида задолженности.
                     </p>
                   </div>
 
@@ -470,9 +498,10 @@ export default function PeniCalculatorPage({
                       Пени по налогам, сборам и страховым взносам (ст. 75 НК РФ)
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                      Для физлиц и ИП применяется 1/300 ключевой ставки за каждый день просрочки
-                      без ограничения по срокам. Для организаций первые 30 дней — тоже 1/300, с
-                      31-го дня — 1/150. В 2022–2023 годах для юрлиц с 31-го дня действовала
+                      Для физлиц и ИП применяется 1/300 ключевой ставки за
+                      каждый день просрочки без ограничения по срокам. Для
+                      организаций первые 30 дней — тоже 1/300, с 31-го дня —
+                      1/150. В 2022–2023 годах для юрлиц с 31-го дня действовала
                       пониженная ставка 1/300.
                     </p>
                     <div className="overflow-x-auto mb-3">
@@ -492,18 +521,32 @@ export default function PeniCalculatorPage({
                         </thead>
                         <tbody>
                           <tr className="border-b border-border">
-                            <td className="px-3 py-2 text-foreground">Физлица</td>
-                            <td className="px-3 py-2 text-center text-foreground">1/300</td>
-                            <td className="px-3 py-2 text-center text-foreground">1/300</td>
+                            <td className="px-3 py-2 text-foreground">
+                              Физлица
+                            </td>
+                            <td className="px-3 py-2 text-center text-foreground">
+                              1/300
+                            </td>
+                            <td className="px-3 py-2 text-center text-foreground">
+                              1/300
+                            </td>
                           </tr>
                           <tr className="border-b border-border">
                             <td className="px-3 py-2 text-foreground">ИП</td>
-                            <td className="px-3 py-2 text-center text-foreground">1/300</td>
-                            <td className="px-3 py-2 text-center text-foreground">1/300</td>
+                            <td className="px-3 py-2 text-center text-foreground">
+                              1/300
+                            </td>
+                            <td className="px-3 py-2 text-center text-foreground">
+                              1/300
+                            </td>
                           </tr>
                           <tr>
-                            <td className="px-3 py-2 text-foreground">Организации</td>
-                            <td className="px-3 py-2 text-center text-foreground">1/300</td>
+                            <td className="px-3 py-2 text-foreground">
+                              Организации
+                            </td>
+                            <td className="px-3 py-2 text-center text-foreground">
+                              1/300
+                            </td>
                             <td className="px-3 py-2 text-center text-foreground">
                               1/150 (в 2022–2023 гг. — 1/300)
                             </td>
@@ -512,12 +555,12 @@ export default function PeniCalculatorPage({
                       </table>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      При смене ключевой ставки в период просрочки пени считаются по частям: для
-                      каждого отрезка — своя ставка.
+                      При смене ключевой ставки в период просрочки пени
+                      считаются по частям: для каждого отрезка — своя ставка.
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      По разъяснениям ФНС день фактической оплаты входит в просрочку; калькулятор
-                      считает так же.
+                      По разъяснениям ФНС день фактической оплаты входит в
+                      просрочку; калькулятор считает так же.
                     </p>
                   </div>
 
@@ -526,13 +569,15 @@ export default function PeniCalculatorPage({
                       Неустойка за просрочку оплаты ЖКХ
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                      С 2016 года за нарушение сроков оплаты коммунальных услуг действует
-                      поэтапная шкала: первый месяц просрочки — без пеней, с 31-го по 90-й день —
-                      1/300 ключевой ставки за день, с 91-го дня — 1/130.
+                      С 2016 года за нарушение сроков оплаты коммунальных услуг
+                      действует поэтапная шкала: первый месяц просрочки — без
+                      пеней, с 31-го по 90-й день — 1/300 ключевой ставки за
+                      день, с 91-го дня — 1/130.
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Рассчитать пени за ЖКХ по дням вручную неудобно; калькулятор считает сумму
-                      автоматически по актуальной ключевой ставке.
+                      Рассчитать пени за ЖКХ по дням вручную неудобно;
+                      калькулятор считает сумму автоматически по актуальной
+                      ключевой ставке.
                     </p>
                   </div>
 
@@ -541,10 +586,11 @@ export default function PeniCalculatorPage({
                       Компенсация за задержку зарплаты (ст. 236 ТК РФ)
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Работник вправе потребовать с работодателя компенсацию за каждый день
-                      задержки выплаты зарплаты. Минимальный размер — 1/150 ключевой ставки ЦБ РФ
-                      от невыплаченной суммы за день. В трудовом договоре может быть прописана
-                      большая величина, но не меньше установленной ТК РФ.
+                      Работник вправе потребовать с работодателя компенсацию за
+                      каждый день задержки выплаты зарплаты. Минимальный размер
+                      — 1/150 ключевой ставки ЦБ РФ от невыплаченной суммы за
+                      день. В трудовом договоре может быть прописана большая
+                      величина, но не меньше установленной ТК РФ.
                     </p>
                   </div>
 
@@ -553,19 +599,21 @@ export default function PeniCalculatorPage({
                   </h3>
                   <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                     <p>
-                      Пример 1 (налоги, физлицо). Долг 50 000 ₽, просрочка 40 дней, ключевая ставка
-                      21%. Коэффициент 1/300. Пени за день = 50 000 × (21/100) × (1/300) = 35 ₽. За 40
-                      дней: 35 × 40 = 1 400 ₽.
+                      Пример 1 (налоги, физлицо). Долг 50 000 ₽, просрочка 40
+                      дней, ключевая ставка 21%. Коэффициент 1/300. Пени за день
+                      = 50 000 × (21/100) × (1/300) = 35 ₽. За 40 дней: 35 × 40
+                      = 1 400 ₽.
                     </p>
                     <p>
-                      Пример 2 (ЖКХ). Задолженность 15 000 ₽, просрочка 100 дней, ставка 21%. С 31 по
-                      90 день: 1/300; с 91 дня: 1/130. Сумма считается по частям за каждый период с
+                      Пример 2 (ЖКХ). Задолженность 15 000 ₽, просрочка 100
+                      дней, ставка 21%. С 31 по 90 день: 1/300; с 91 дня: 1/130.
+                      Сумма считается по частям за каждый период с
                       соответствующей долей ставки.
                     </p>
                     <p>
-                      Пример 3 (задержка зарплаты). Не выплачено 80 000 ₽, задержка 15 дней, ставка
-                      21%. Компенсация за день = 80 000 × (21/100) × (1/150) ≈ 112 ₽. За 15 дней ≈
-                      1 680 ₽.
+                      Пример 3 (задержка зарплаты). Не выплачено 80 000 ₽,
+                      задержка 15 дней, ставка 21%. Компенсация за день = 80 000
+                      × (21/100) × (1/150) ≈ 112 ₽. За 15 дней ≈ 1 680 ₽.
                     </p>
                   </div>
 
@@ -573,18 +621,24 @@ export default function PeniCalculatorPage({
                     Как работает калькулятор
                   </h3>
                   <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
-                    <li>Выберите вид задолженности: налоги/взносы, ЖКХ или задержка зарплаты.</li>
-                    <li>Введите сумму долга и даты — когда нужно было заплатить и когда заплатили.</li>
-                    <li>Калькулятор учтёт ключевую ставку ЦБ РФ и коэффициент по закону.</li>
-                    <li>При смене ставки в период просрочки расчёт выполняется по частям.</li>
+                    <li>
+                      Выберите вид задолженности: налоги/взносы, ЖКХ или
+                      задержка зарплаты.
+                    </li>
+                    <li>
+                      Введите сумму долга и даты — когда нужно было заплатить и
+                      когда заплатили.
+                    </li>
+                    <li>
+                      Калькулятор учтёт ключевую ставку ЦБ РФ и коэффициент по
+                      закону.
+                    </li>
+                    <li>
+                      При смене ставки в период просрочки расчёт выполняется по
+                      частям.
+                    </li>
                     <li>Получите итоговую сумму пеней или компенсации.</li>
                   </ul>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Популярные поисковые запросы: калькулятор пеней, расчёт пеней по налогам, пени
-                    по ключевой ставке, калькулятор пеней ЖКХ, компенсация за задержку зарплаты
-                    калькулятор, пени 1/300 1/150, неустойка за просрочку оплаты.
-                  </p>
                 </section>
               </div>
             </div>
