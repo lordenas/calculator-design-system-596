@@ -68,6 +68,7 @@ const CALCULATOR_IDS = [
   "transport-tax",
   "rastamozhka-auto",
   "auto-loan",
+  "fuel-consumption",
 ];
 
 const CATEGORY_IDS = [
@@ -199,6 +200,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Auto Loan Calculator",
     description:
       "Calculate monthly car loan payments, overpayment, and full repayment schedule.",
+  },
+  "fuel-consumption": {
+    name: "Калькулятор расхода топлива",
+    description:
+      "Расчёт расхода топлива за поездку и среднего расхода на 100 км. Два режима: по расходу и расстоянию или по расстоянию и объёму заправки.",
   },
 };
 

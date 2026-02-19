@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Calculation result"
     },
+    "fuelConsumption": {
+      "modeTrip": "Trip fuel used",
+      "modeAverage": "Average per 100 km",
+      "unitsMetric": "Metric (L, km)",
+      "unitsImperial": "Imperial (gallon, miles)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "gal / 100 mi",
+      "modeLabel": "Calculation mode",
+      "unitsLabel": "Units",
+      "consumptionLabel": "Average consumption",
+      "distanceLabel": "Distance",
+      "fuelUsedLabel": "Fuel used",
+      "priceLabel": "Price per liter (optional)",
+      "priceHint": "Enter to calculate trip cost",
+      "resultFuelUsed": "Fuel used",
+      "resultConsumptionPer100": "Average consumption",
+      "or": "or",
+      "resultCost": "Fuel cost"
+    },
     "backToCalculators": "Back to calculators",
     "inputTitle": "Input",
     "fields": {
@@ -509,7 +530,8 @@
     "vat": "VAT Calculator",
     "otpusknye": "Vacation Pay Calculator",
     "deposit": "Deposit Calculator",
-    "osago": "OSAGO Calculator"
+    "osago": "OSAGO Calculator",
+    "fuel-consumption": "Fuel Consumption Calculator"
   },
   "calculatorDescriptions": {
     "auto-loan": "Calculate auto loan payment, overpayment, and repayment schedule with optional balloon payment",
@@ -528,7 +550,8 @@
     "vat": "Calculate VAT or sales tax: add or exclude tax by country",
     "otpusknye": "Calculate vacation pay: 12-month period, excluded periods, salary increases (Russia)",
     "deposit": "Calculate deposit interest with capitalization, top-ups, withdrawals, and tax",
-    "osago": "Calculate OSAGO policy price using base tariff and Russian Central Bank coefficients"
+    "osago": "Calculate OSAGO policy price using base tariff and Russian Central Bank coefficients",
+    "fuel-consumption": "Calculate fuel used for a trip or average consumption per 100 km; metric and imperial units, optional cost."
   },
   "vat": {
     "amount": "Amount",
@@ -649,6 +672,13 @@
       "step1": "Choose calculation mode: by car cost or by loan amount.",
       "step2": "Enter down payment, residual payment (if needed), interest rate, term, and payment type.",
       "step3": "Review monthly payment, total interest, and repayment schedule by month or year."
+    },
+    "fuelConsumption": {
+      "title": "Fuel consumption calculator: per 100 km and trip cost",
+      "intro": "Calculate fuel used for a trip from average consumption and distance, or find average consumption per 100 km from distance and fuel used. Metric (L/100 km, km/L) and imperial (mpg) units supported. Enter price per liter to get trip cost.",
+      "howToTitle": "How to use",
+      "step1": "Choose mode: «Trip fuel used» (you know average consumption and distance) or «Average per 100 km» (you know distance and fuel used).",
+      "step2": "Select units (metric or imperial), enter values. Optionally enter price per liter to see trip cost."
     },
     "home": {
       "title": "Free Online Calculators - Mortgage, Tax, Salary, Investment",

@@ -513,6 +513,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "balloon payment car loan",
     ],
   },
+  "fuel-consumption": {
+    name: "Калькулятор расхода топлива",
+    description:
+      "Расчёт расхода топлива за поездку и среднего расхода на 100 км. Два режима: по расходу и расстоянию или по расстоянию и объёму заправки.",
+    searches: [
+      "калькулятор расхода топлива",
+      "расход топлива на 100 км",
+      "расход бензина",
+      "стоимость поездки по топливу",
+      "расход топлива калькулятор",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -766,6 +778,14 @@ export const calculatorsByCategory: Record<
       uses: 260000,
       path: "/auto-loan",
     },
+    {
+      id: "fuel-consumption",
+      name: "Калькулятор расхода топлива",
+      description:
+        "Расчёт расхода за поездку и среднего расхода на 100 км по расстоянию и объёму топлива",
+      uses: 150000,
+      path: "/fuel-consumption",
+    },
   ],
 };
 
@@ -822,6 +842,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "transport-tax": ["ru"],
   "rastamozhka-auto": ["ru"],
   "auto-loan": allCountries,
+  "fuel-consumption": allCountries,
 };
 
 export const isCalculatorAvailable = (id: string, country: string) => {

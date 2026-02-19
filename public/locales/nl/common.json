@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Berekeningsresultaat"
     },
+    "fuelConsumption": {
+      "modeTrip": "Brandstof voor rit",
+      "modeAverage": "Gemiddelde per 100 km",
+      "unitsMetric": "Metrisch (L, km)",
+      "unitsImperial": "Imperiaal (gallon, mijl)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "gal / 100 mi",
+      "modeLabel": "Berekeningsmodus",
+      "unitsLabel": "Eenheden",
+      "consumptionLabel": "Gemiddeld verbruik",
+      "distanceLabel": "Afstand",
+      "fuelUsedLabel": "Brandstof verbruikt",
+      "priceLabel": "Prijs per liter (optioneel)",
+      "priceHint": "Invoeren voor berekening ritkosten",
+      "resultFuelUsed": "Brandstof verbruikt",
+      "resultConsumptionPer100": "Gemiddeld verbruik",
+      "or": "of",
+      "resultCost": "Brandstofkosten"
+    },
     "backToCalculators": "Terug naar rekenmachines",
     "inputTitle": "Invoer",
     "fields": {
@@ -454,7 +475,8 @@
     "microloan_nl": "Microkrediet calculator",
     "inflation": "Inflatiecalculator",
     "vat": "BTW-calculator",
-    "osago": "OSAGO-calculator"
+    "osago": "OSAGO-calculator",
+    "fuel-consumption": "Brandstofverbruik calculator"
   },
   "calculatorDescriptions": {
     "auto-loan": "Bereken maandbedrag, totale kosten en aflossingsschema met optionele slottermijn",
@@ -471,7 +493,8 @@
     "microloan": "Bereken rente, boetes en totaal te betalen",
     "inflation": "Bereken inflatie en prijsverandering in de tijd",
     "vat": "Bereken btw: optellen of eruit halen per land",
-    "osago": "Bereken OSAGO-prijs op basis van basistarief en coëfficiënten"
+    "osago": "Bereken OSAGO-prijs op basis van basistarief en coëfficiënten",
+    "fuel-consumption": "Brandstof voor rit of gemiddelde per 100 km; metrisch en imperiaal, optionele kosten."
   },
   "vat": {
     "amount": "Bedrag",
@@ -699,6 +722,13 @@
       "faq5a": "Vul de effectieve jaarrente of de nominale rente in die uw bank voor het aflossingsschema hanteert. Bij een starttarief: reken beide periodes (start en daarna) door.",
       "conclusion": "Gebruik deze hypotheekcalculator om scenario's te vergelijken, het effect van eigen inbreng en looptijd op uw last en rente te zien en uw budget te plannen. Voor Nederlandse regels en producten: raadpleeg een adviseur of uw geldverstrekker.",
       "keywords": "Populaire zoekopdrachten: hypotheekcalculator, maandlast berekenen, aflossingsschema, annuïtair vs lineair, hypotheekrente."
+    },
+    "fuelConsumption": {
+      "title": "Brandstofverbruik calculator: per 100 km en ritkosten",
+      "intro": "Bereken brandstof voor een rit op basis van gemiddeld verbruik en afstand, of gemiddeld verbruik per 100 km op basis van afstand en verbruikte brandstof. Metrische (L/100 km, km/L) en imperiale (mpg) eenheden. Voer prijs per liter in voor ritkosten.",
+      "howToTitle": "Hoe te gebruiken",
+      "step1": "Kies modus: «Brandstof voor rit» (u kent verbruik en afstand) of «Gemiddelde per 100 km» (u kent afstand en verbruikte brandstof).",
+      "step2": "Selecteer eenheden (metrisch of imperiaal), voer waarden in. Optioneel: prijs per liter voor ritkosten."
     }
   },
   "legal": {

@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Resultado del cálculo"
     },
+    "fuelConsumption": {
+      "modeTrip": "Combustible del viaje",
+      "modeAverage": "Media cada 100 km",
+      "unitsMetric": "Métrico (L, km)",
+      "unitsImperial": "Imperial (galón, millas)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "gal / 100 mi",
+      "modeLabel": "Modo de cálculo",
+      "unitsLabel": "Unidades",
+      "consumptionLabel": "Consumo medio",
+      "distanceLabel": "Distancia",
+      "fuelUsedLabel": "Combustible usado",
+      "priceLabel": "Precio por litro (opcional)",
+      "priceHint": "Indique para calcular el coste del viaje",
+      "resultFuelUsed": "Combustible usado",
+      "resultConsumptionPer100": "Consumo medio",
+      "or": "o",
+      "resultCost": "Coste del combustible"
+    },
     "backToCalculators": "Volver a calculadoras",
     "inputTitle": "Datos de entrada",
     "fields": {
@@ -454,7 +475,8 @@
     "microloan_es": "Calculadora de microcréditos",
     "inflation": "Calculadora de inflación",
     "vat": "Calculadora de IVA",
-    "osago": "Calculadora de OSAGO"
+    "osago": "Calculadora de OSAGO",
+    "fuel-consumption": "Calculadora de consumo de combustible"
   },
   "calculatorDescriptions": {
     "auto-loan": "Calcula cuota mensual, sobrepago y calendario de amortización con pago residual opcional",
@@ -471,7 +493,8 @@
     "microloan": "Calcula intereses, penalizaciones por mora y total a devolver",
     "inflation": "Calcula inflación y variación de precios en el tiempo",
     "vat": "Calcula el IVA: añadir o extraer por país",
-    "osago": "Calcula el precio del OSAGO según tarifa base y coeficientes"
+    "osago": "Calcula el precio del OSAGO según tarifa base y coeficientes",
+    "fuel-consumption": "Combustible del viaje o media cada 100 km; métrico e imperial, coste opcional."
   },
   "vat": {
     "amount": "Importe",
@@ -699,6 +722,13 @@
       "faq5a": "Use la TAE o el tipo nominal que le indique su entidad para el cuadro. Si tiene un tipo promocional temporal, calcule ambos periodos (promocional y posterior).",
       "conclusion": "Use esta calculadora para comparar escenarios, ver cómo la entrada y el plazo afectan a la cuota y a los intereses totales, y planificar su presupuesto. Para normativa española y condiciones de su préstamo, consulte a su entidad o a un asesor.",
       "keywords": "Búsquedas populares: calculadora hipoteca, cuota mensual hipoteca, cuadro amortización, préstamo hipotecario, sistema francés vs lineal."
+    },
+    "fuelConsumption": {
+      "title": "Calculadora de consumo: cada 100 km y coste del viaje",
+      "intro": "Calcule el combustible de un viaje a partir del consumo medio y la distancia, o el consumo medio cada 100 km a partir de la distancia y el combustible usado. Unidades métricas (L/100 km, km/L) e imperiales (mpg). Indique el precio por litro para el coste del viaje.",
+      "howToTitle": "Cómo usar",
+      "step1": "Elija el modo: «Combustible del viaje» (conoce consumo medio y distancia) o «Media cada 100 km» (conoce distancia y combustible usado).",
+      "step2": "Seleccione unidades (métrico o imperial), introduzca los valores. Opcional: precio por litro para el coste del viaje."
     }
   },
   "legal": {

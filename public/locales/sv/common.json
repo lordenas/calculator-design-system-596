@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Beräkningsresultat"
     },
+    "fuelConsumption": {
+      "modeTrip": "Bränsle för resan",
+      "modeAverage": "Medel per 100 km",
+      "unitsMetric": "Metriskt (L, km)",
+      "unitsImperial": "Imperial (gallon, mil)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "gal / 100 mi",
+      "modeLabel": "Beräkningsläge",
+      "unitsLabel": "Enheter",
+      "consumptionLabel": "Medelförbrukning",
+      "distanceLabel": "Sträcka",
+      "fuelUsedLabel": "Bränsle förbrukat",
+      "priceLabel": "Pris per liter (valfritt)",
+      "priceHint": "Ange för att beräkna reskostnad",
+      "resultFuelUsed": "Bränsle förbrukat",
+      "resultConsumptionPer100": "Medelförbrukning",
+      "or": "eller",
+      "resultCost": "Bränslekostnad"
+    },
     "backToCalculators": "Tillbaka till kalkylatorer",
     "inputTitle": "Indata",
     "fields": {
@@ -454,7 +475,8 @@
     "microloan_se": "Mikrolånekalkylator",
     "inflation": "Inflationskalkylator",
     "vat": "Momskalkylator",
-    "osago": "OSAGO-kalkylator"
+    "osago": "OSAGO-kalkylator",
+    "fuel-consumption": "Bränsleförbrukningskalkylator"
   },
   "calculatorDescriptions": {
     "auto-loan": "Beräkna månadsbetalning, total kostnad och återbetalningsplan med valfri restskuld",
@@ -471,7 +493,8 @@
     "microloan": "Beräkna ränta, förseningsavgifter och total återbetalning",
     "inflation": "Beräkna inflation och prisändring över tid",
     "vat": "Beräkna moms: lägg till eller dra bort per land",
-    "osago": "Beräkna OSAGO-pris med bastariff och koefficienter"
+    "osago": "Beräkna OSAGO-pris med bastariff och koefficienter",
+    "fuel-consumption": "Bränsle för resan eller medel per 100 km; metriskt och imperialt, valfri kostnad."
   },
   "vat": {
     "amount": "Belopp",
@@ -699,6 +722,13 @@
       "faq5a": "Använd den effektiva årsräntan eller den nominella ränta som din bank anger för amorteringsplanen. Vid kampanjränta: räkna både kampanj- och ordinarie period.",
       "conclusion": "Använd denna bolånekalkylator för att jämföra scenarier, se hur kontantinsats och löptid påverkar betalning och total ränta och planera din budget. För svenska regler och villkor: konsultera din bank eller en rådgivare.",
       "keywords": "Populära sökningar: bolånekalkylator, månadsbetalning bolån, amorteringsplan, annuitet vs serielån, bolåneränta."
+    },
+    "fuelConsumption": {
+      "title": "Bränsleförbrukningskalkylator: per 100 km och reskostnad",
+      "intro": "Beräkna bränsle för en resa från medelförbrukning och sträcka, eller medelförbrukning per 100 km från sträcka och förbrukat bränsle. Metriska (L/100 km, km/L) och imperiala (mpg) enheter. Ange pris per liter för reskostnad.",
+      "howToTitle": "Så använder du",
+      "step1": "Välj läge: «Bränsle för resan» (du vet förbrukning och sträcka) eller «Medel per 100 km» (du vet sträcka och förbrukat bränsle).",
+      "step2": "Välj enheter (metriskt eller imperialt), ange värden. Valfritt: pris per liter för reskostnad."
     }
   },
   "legal": {

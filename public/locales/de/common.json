@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Berechnungsergebnis"
     },
+    "fuelConsumption": {
+      "modeTrip": "Kraftstoff für Fahrt",
+      "modeAverage": "Durchschnitt pro 100 km",
+      "unitsMetric": "Metrisch (L, km)",
+      "unitsImperial": "Imperial (Gallone, Meilen)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "Gal / 100 mi",
+      "modeLabel": "Berechnungsmodus",
+      "unitsLabel": "Einheiten",
+      "consumptionLabel": "Durchschnittsverbrauch",
+      "distanceLabel": "Strecke",
+      "fuelUsedLabel": "Kraftstoffverbrauch",
+      "priceLabel": "Preis pro Liter (optional)",
+      "priceHint": "Eingabe für Berechnung der Fahrtkosten",
+      "resultFuelUsed": "Kraftstoffverbrauch",
+      "resultConsumptionPer100": "Durchschnittsverbrauch",
+      "or": "oder",
+      "resultCost": "Kraftstoffkosten"
+    },
     "backToCalculators": "Zurück zu den Rechnern",
     "inputTitle": "Eingabe",
     "fields": {
@@ -454,7 +475,8 @@
     "microloan_de": "Mikrokreditrechner",
     "inflation": "Inflationsrechner",
     "vat": "MwSt-Rechner",
-    "osago": "OSAGO-Rechner"
+    "osago": "OSAGO-Rechner",
+    "fuel-consumption": "Kraftstoffverbrauchs-Rechner"
   },
   "calculatorDescriptions": {
     "auto-loan": "Berechnen Sie Monatsrate, Gesamtkosten und Tilgungsplan eines Autokredits mit optionaler Schlussrate",
@@ -471,7 +493,8 @@
     "microloan": "Berechnen Sie Zinsen, Überfälligkeitsstrafen und Gesamtrückzahlung",
     "inflation": "Inflationsrate und Preisänderung über die Zeit berechnen",
     "vat": "MwSt oder Umsatzsteuer berechnen: Aufschlagen oder herausrechnen nach Land",
-    "osago": "Berechnen Sie den OSAGO-Preis anhand des Basistarifs und der Koeffizienten"
+    "osago": "Berechnen Sie den OSAGO-Preis anhand des Basistarifs und der Koeffizienten",
+    "fuel-consumption": "Kraftstoff für Fahrt oder Durchschnitt pro 100 km; metrisch und imperial, optionale Kosten."
   },
   "vat": {
     "amount": "Betrag",
@@ -699,6 +722,13 @@
       "faq5a": "Tragen Sie den effektiven Jahreszins (effektiver Jahreszins) oder den Nominalzins ein, den Ihre Bank für den Tilgungsplan verwendet. Bei einem Lockangebot beide Phasen (Anfangs- und Folgetarif) durchrechnen.",
       "conclusion": "Nutzen Sie den Hypothekenrechner, um Szenarien zu vergleichen, den Einfluss von Eigenkapital und Laufzeit zu sehen und Ihr Budget zu planen. Für deutsche Förderungen und Vertragsklauseln wenden Sie sich an einen Berater oder Ihre Bank.",
       "keywords": "Beliebte Suchen: Hypothekenrechner, Monatsrate berechnen, Tilgungsplan, Baufinanzierung, Annuität vs. linear, Hypothekenzinsen."
+    },
+    "fuelConsumption": {
+      "title": "Kraftstoffverbrauchs-Rechner: pro 100 km und Fahrtkosten",
+      "intro": "Berechnen Sie den Kraftstoffverbrauch für eine Fahrt aus Durchschnittsverbrauch und Strecke oder den Durchschnittsverbrauch pro 100 km aus Strecke und verbrauchtem Kraftstoff. Metrische (L/100 km, km/L) und imperiale (mpg) Einheiten. Preis pro Liter für Fahrtkosten optional.",
+      "howToTitle": "So nutzen Sie den Rechner",
+      "step1": "Modus wählen: «Kraftstoff für Fahrt» (Verbrauch und Strecke bekannt) oder «Durchschnitt pro 100 km» (Strecke und Verbrauch bekannt).",
+      "step2": "Einheiten (metrisch/imperial) wählen, Werte eingeben. Optional Preis pro Liter für Fahrtkosten."
     }
   },
   "legal": {

@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Résultat du calcul"
     },
+    "fuelConsumption": {
+      "modeTrip": "Carburant pour le trajet",
+      "modeAverage": "Moyenne aux 100 km",
+      "unitsMetric": "Métrique (L, km)",
+      "unitsImperial": "Impérial (gallon, miles)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "gal / 100 mi",
+      "modeLabel": "Mode de calcul",
+      "unitsLabel": "Unités",
+      "consumptionLabel": "Consommation moyenne",
+      "distanceLabel": "Distance",
+      "fuelUsedLabel": "Carburant utilisé",
+      "priceLabel": "Prix au litre (optionnel)",
+      "priceHint": "Saisir pour calculer le coût du trajet",
+      "resultFuelUsed": "Carburant utilisé",
+      "resultConsumptionPer100": "Consommation moyenne",
+      "or": "ou",
+      "resultCost": "Coût du carburant"
+    },
     "backToCalculators": "Retour aux calculateurs",
     "inputTitle": "Saisie",
     "fields": {
@@ -454,7 +475,8 @@
     "microloan_fr": "Calculateur de micro-prêt",
     "inflation": "Calculateur d'inflation",
     "vat": "Calculateur TVA",
-    "osago": "Calculateur OSAGO"
+    "osago": "Calculateur OSAGO",
+    "fuel-consumption": "Calculateur de consommation de carburant"
   },
   "calculatorDescriptions": {
     "auto-loan": "Calculez la mensualité, le coût total et l'échéancier d'un crédit auto avec paiement final optionnel",
@@ -471,7 +493,8 @@
     "microloan": "Calculez les intérêts, pénalités de retard et total à rembourser",
     "inflation": "Calculez l'inflation et l'évolution des prix sur une période",
     "vat": "Calculez la TVA : ajouter ou extraire la taxe par pays",
-    "osago": "Calculez le prix de l'OSAGO selon le tarif de base et les coefficients"
+    "osago": "Calculez le prix de l'OSAGO selon le tarif de base et les coefficients",
+    "fuel-consumption": "Carburant pour un trajet ou moyenne aux 100 km ; unités métriques et impériales, coût optionnel."
   },
   "vat": {
     "amount": "Montant",
@@ -699,6 +722,13 @@
       "faq5a": "Utilisez le TAEG (taux annuel effectif global) ou le taux nominal indiqué par votre banque pour l'échéancier. En cas de taux d'appel, calculez les deux périodes (taux d'appel puis taux de rappel).",
       "conclusion": "Utilisez ce calculateur pour comparer des scénarios, voir l'impact de l'apport et de la durée sur la mensualité et les intérêts totaux, et planifier votre budget. Pour les dispositifs français (PTZ, prêts aidés) et les clauses de votre contrat, consultez un conseiller ou votre banque.",
       "keywords": "Recherches populaires : calculateur prêt immobilier, mensualité prêt, tableau amortissement, crédit hypothécaire, annuités vs dégressif."
+    },
+    "fuelConsumption": {
+      "title": "Calculateur de consommation : aux 100 km et coût du trajet",
+      "intro": "Calculez le carburant pour un trajet à partir de la consommation moyenne et de la distance, ou la consommation moyenne aux 100 km à partir de la distance et du carburant utilisé. Unités métriques (L/100 km, km/L) et impériales (mpg). Saisissez le prix au litre pour le coût du trajet.",
+      "howToTitle": "Comment utiliser",
+      "step1": "Choisissez le mode : « Carburant pour le trajet » (vous connaissez la consommation et la distance) ou « Moyenne aux 100 km » (vous connaissez la distance et le carburant utilisé).",
+      "step2": "Sélectionnez les unités (métrique ou impérial), saisissez les valeurs. Optionnel : prix au litre pour le coût du trajet."
     }
   },
   "legal": {

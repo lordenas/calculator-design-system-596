@@ -151,6 +151,27 @@
       },
       "resultCardTitle": "Resultado do cálculo"
     },
+    "fuelConsumption": {
+      "modeTrip": "Combustível da viagem",
+      "modeAverage": "Média por 100 km",
+      "unitsMetric": "Métrico (L, km)",
+      "unitsImperial": "Imperial (galão, milhas)",
+      "consumptionL100km": "L / 100 km",
+      "consumptionKmL": "km / L",
+      "consumptionMpg": "mpg",
+      "consumptionGal100mi": "gal / 100 mi",
+      "modeLabel": "Modo de cálculo",
+      "unitsLabel": "Unidades",
+      "consumptionLabel": "Consumo médio",
+      "distanceLabel": "Distância",
+      "fuelUsedLabel": "Combustível usado",
+      "priceLabel": "Preço por litro (opcional)",
+      "priceHint": "Informe para calcular o custo da viagem",
+      "resultFuelUsed": "Combustível usado",
+      "resultConsumptionPer100": "Consumo médio",
+      "or": "ou",
+      "resultCost": "Custo do combustível"
+    },
     "backToCalculators": "Voltar às calculadoras",
     "inputTitle": "Entrada",
     "fields": {
@@ -454,7 +475,8 @@
     "microloan_br": "Calculadora de microcrédito",
     "inflation": "Calculadora de inflação",
     "vat": "Calculadora de IVA",
-    "osago": "Calculadora de OSAGO"
+    "osago": "Calculadora de OSAGO",
+    "fuel-consumption": "Calculadora de consumo de combustível"
   },
   "calculatorDescriptions": {
     "auto-loan": "Calcule prestação mensal, custo total e cronograma de amortização com pagamento final opcional",
@@ -471,7 +493,8 @@
     "microloan": "Calcule juros, multas por atraso e total a pagar",
     "inflation": "Calcule inflação e variação de preços no tempo",
     "vat": "Calcule IVA: adicionar ou extrair por país",
-    "osago": "Calcule o preço do OSAGO com tarifa base e coeficientes"
+    "osago": "Calcule o preço do OSAGO com tarifa base e coeficientes",
+    "fuel-consumption": "Combustível da viagem ou média por 100 km; métrico e imperial, custo opcional."
   },
   "vat": {
     "amount": "Valor",
@@ -699,6 +722,13 @@
       "faq5a": "Use a TAEG ou a taxa nominal que o banco indica para o quadro. Se tiver taxa promocional temporária, calcule as duas fases.",
       "conclusion": "Use esta calculadora para comparar cenários, ver o impacto da entrada e do prazo na prestação e nos juros totais e planear o orçamento. Para programas portugueses e cláusulas do contrato, consulte o seu banco ou um consultor.",
       "keywords": "Pesquisas populares: calculadora hipoteca, prestação mensal, quadro amortização, crédito habitação, sistema francês vs decrescente."
+    },
+    "fuelConsumption": {
+      "title": "Calculadora de consumo: por 100 km e custo da viagem",
+      "intro": "Calcule o combustível de uma viagem a partir do consumo médio e da distância, ou o consumo médio por 100 km a partir da distância e do combustível usado. Unidades métricas (L/100 km, km/L) e imperiais (mpg). Informe o preço por litro para o custo da viagem.",
+      "howToTitle": "Como usar",
+      "step1": "Escolha o modo: «Combustível da viagem» (você sabe consumo médio e distância) ou «Média por 100 km» (você sabe distância e combustível usado).",
+      "step2": "Selecione as unidades (métrico ou imperial), informe os valores. Opcional: preço por litro para o custo da viagem."
     }
   },
   "legal": {
