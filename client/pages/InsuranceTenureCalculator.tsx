@@ -109,6 +109,54 @@ function DocumentsStackSvg({ className }: { className?: string }) {
   );
 }
 
+/** Иконка: трудовая книжка */
+function ConfirmBookSvg({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path d="M8 8 L24 8 L24 40 L8 40 L8 8 Z" stroke="currentColor" strokeWidth="1.5" fill="transparent" className="text-muted-foreground" />
+      <path d="M24 8 L40 8 L40 40 L24 40 Z" stroke="currentColor" strokeWidth="1.5" fill="transparent" className="text-muted-foreground" />
+      <line x1="12" y1="14" x2="20" y2="14" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+      <line x1="12" y1="20" x2="20" y2="20" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+      <line x1="12" y1="26" x2="18" y2="26" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+    </svg>
+  );
+}
+
+/** Иконка: справка с места работы */
+function ConfirmCertSvg({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path d="M12 6 L36 6 L42 12 L42 42 L6 42 L6 6 L12 6 Z" stroke="currentColor" strokeWidth="1.5" fill="transparent" className="text-muted-foreground" />
+      <path d="M12 6 L12 12 L42 12" stroke="currentColor" strokeWidth="1.5" className="text-muted-foreground" />
+      <line x1="12" y1="20" x2="36" y2="20" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+      <line x1="12" y1="26" x2="36" y2="26" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+      <line x1="12" y1="32" x2="28" y2="32" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+      <circle cx="34" cy="34" r="6" stroke="currentColor" strokeWidth="1.2" fill="transparent" className="text-accent" />
+    </svg>
+  );
+}
+
+/** Иконка: военный билет */
+function ConfirmMilitarySvg({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path d="M10 8 L38 8 L42 14 L42 40 L6 40 L6 14 Z" stroke="currentColor" strokeWidth="1.5" fill="transparent" className="text-muted-foreground" />
+      <path d="M24 10 L24 16 M20 13 L28 13 M20 22 L32 22 M20 26 L30 26" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/70" />
+      <path d="M24 32 L24 38 M21 35 L27 35" stroke="currentColor" strokeWidth="1.2" className="text-accent" />
+    </svg>
+  );
+}
+
+/** Иконка: документы по уходу за ребёнком */
+function ConfirmChildcareSvg({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <ellipse cx="24" cy="28" rx="12" ry="10" stroke="currentColor" strokeWidth="1.2" fill="transparent" className="text-muted-foreground" />
+      <circle cx="24" cy="18" r="7" stroke="currentColor" strokeWidth="1.2" fill="transparent" className="text-muted-foreground" />
+    </svg>
+  );
+}
+
 const emptyWork: WorkPeriod = { dateFrom: "", dateTo: "" };
 const emptyMilitary: MilitaryPeriod = {
   type: "conscription",
@@ -1045,32 +1093,47 @@ export default function InsuranceTenureCalculatorPage({
                       <FileText className="h-4 w-4 text-accent shrink-0" aria-hidden />
                       {t("seo.insuranceTenure.confirmTitle")}
                     </h3>
-                    <div className="flex flex-col md:flex-row gap-4 md:gap-6 mb-4">
-                      <div className="shrink-0 flex justify-center md:justify-start">
-                        <DocumentsStackSvg className="w-28 h-auto text-muted-foreground" />
+                    <div className="space-y-4">
+                      <div className="flex gap-4 rounded-lg border border-border bg-muted/20 p-3 items-start">
+                        <div className="shrink-0 w-12 h-12 flex items-center justify-center text-muted-foreground [&>svg]:w-10 [&>svg]:h-10 [&>img]:h-10 [&>img]:w-auto [&>img]:object-contain">
+                          <ConfirmBookSvg className="w-10 h-10" />
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1 min-w-0 pt-1">
+                          {t("seo.insuranceTenure.confirmBook")}
+                        </p>
                       </div>
-                      <ul className="space-y-2 text-sm text-muted-foreground flex-1 min-w-0">
-                      <li className="flex gap-2">
-                        <span className="font-medium text-foreground shrink-0">•</span>
-                        {t("seo.insuranceTenure.confirmBook")}
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="font-medium text-foreground shrink-0">•</span>
-                        {t("seo.insuranceTenure.confirmEtk")}
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="font-medium text-foreground shrink-0">•</span>
-                        {t("seo.insuranceTenure.confirmCert")}
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="font-medium text-foreground shrink-0">•</span>
-                        {t("seo.insuranceTenure.confirmMilitary")}
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="font-medium text-foreground shrink-0">•</span>
-                        {t("seo.insuranceTenure.confirmChildcare")}
-                      </li>
-                    </ul>
+                      <div className="flex gap-4 rounded-lg border border-border bg-muted/20 p-3 items-start">
+                        <div className="shrink-0 w-12 h-12 flex items-center justify-center text-muted-foreground [&>svg]:w-10 [&>svg]:h-10 [&>img]:h-10 [&>img]:w-auto [&>img]:object-contain">
+                          <img src="/gosuslugi-logo.svg" alt="Госуслуги" className="h-10 w-auto object-contain" />
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1 min-w-0 pt-1">
+                          {t("seo.insuranceTenure.confirmEtk")}
+                        </p>
+                      </div>
+                      <div className="flex gap-4 rounded-lg border border-border bg-muted/20 p-3 items-start">
+                        <div className="shrink-0 w-12 h-12 flex items-center justify-center text-muted-foreground [&>svg]:w-10 [&>svg]:h-10 [&>img]:h-10 [&>img]:w-auto [&>img]:object-contain">
+                          <ConfirmCertSvg className="w-10 h-10" />
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1 min-w-0 pt-1">
+                          {t("seo.insuranceTenure.confirmCert")}
+                        </p>
+                      </div>
+                      <div className="flex gap-4 rounded-lg border border-border bg-muted/20 p-3 items-start">
+                        <div className="shrink-0 w-12 h-12 flex items-center justify-center text-muted-foreground [&>svg]:w-10 [&>svg]:h-10 [&>img]:h-10 [&>img]:w-auto [&>img]:object-contain">
+                          <ConfirmMilitarySvg className="w-10 h-10" />
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1 min-w-0 pt-1">
+                          {t("seo.insuranceTenure.confirmMilitary")}
+                        </p>
+                      </div>
+                      <div className="flex gap-4 rounded-lg border border-border bg-muted/20 p-3 items-start">
+                        <div className="shrink-0 w-12 h-12 flex items-center justify-center text-muted-foreground [&>svg]:w-10 [&>svg]:h-10 [&>img]:h-10 [&>img]:w-auto [&>img]:object-contain">
+                          <ConfirmChildcareSvg className="w-10 h-10" />
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1 min-w-0 pt-1">
+                          {t("seo.insuranceTenure.confirmChildcare")}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
