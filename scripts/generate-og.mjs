@@ -69,6 +69,7 @@ const CALCULATOR_IDS = [
   "rastamozhka-auto",
   "auto-loan",
   "fuel-consumption",
+  "insurance-tenure",
 ];
 
 const CATEGORY_IDS = [
@@ -205,6 +206,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор расхода топлива",
     description:
       "Расчёт расхода топлива за поездку и среднего расхода на 100 км. Два режима: по расходу и расстоянию или по расстоянию и объёму заправки.",
+  },
+  "insurance-tenure": {
+    name: "Калькулятор страхового стажа",
+    description:
+      "Онлайн расчёт страхового стажа по трудовой книжке и дополнительным периодам; процент оплаты больничного 60/80/100%.",
   },
 };
 

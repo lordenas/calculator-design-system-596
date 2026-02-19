@@ -525,6 +525,17 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "расход топлива калькулятор",
     ],
   },
+  "insurance-tenure": {
+    name: "Калькулятор страхового стажа",
+    description:
+      "Онлайн расчёт страхового стажа по трудовой книжке и дополнительным периодам; процент оплаты больничного 60/80/100%.",
+    searches: [
+      "калькулятор стажа",
+      "страховой стаж",
+      "стаж для больничного",
+      "стаж по трудовой книжке",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -714,6 +725,14 @@ export const calculatorsByCategory: Record<
       uses: 250000,
       path: "/unused-vacation",
     },
+    {
+      id: "insurance-tenure",
+      name: "Калькулятор страхового стажа",
+      description:
+        "Онлайн расчёт страхового стажа по трудовой книжке; больничный 60/80/100%",
+      uses: 200000,
+      path: "/insurance-tenure",
+    },
   ],
   investments: [
     {
@@ -832,6 +851,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "penalty-contract": ["ru"],
   "penalty-ddu": ["ru"],
   "unused-vacation": ["ru"],
+  "insurance-tenure": ["ru"],
   otpusknye: ["ru"],
   "property-deduction": ["ru"],
   "property-sale-tax": ["ru"],
