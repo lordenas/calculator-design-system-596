@@ -489,6 +489,18 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "калькулятор транспортного налога 2026",
     ],
   },
+  "rastamozhka-auto": {
+    name: "Калькулятор растаможки автомобилей",
+    description:
+      "Расчёт таможенного сбора, пошлины, утильсбора, акциза и НДС при ввозе автомобиля в РФ.",
+    searches: [
+      "калькулятор растаможки",
+      "растаможка авто",
+      "таможенная пошлина на авто",
+      "утилизационный сбор",
+      "растаможка автомобиля 2026",
+    ],
+  },
   "auto-loan": {
     name: "Auto Loan Calculator",
     description:
@@ -739,6 +751,14 @@ export const calculatorsByCategory: Record<
       path: "/transport-tax",
     },
     {
+      id: "rastamozhka-auto",
+      name: "Калькулятор растаможки автомобилей",
+      description:
+        "Таможенный сбор, пошлина, утильсбор, акциз и НДС при ввозе авто в РФ",
+      uses: 180000,
+      path: "/rastamozhka-auto",
+    },
+    {
       id: "auto-loan",
       name: "Auto Loan Calculator",
       description:
@@ -800,6 +820,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   utility: allCountries,
   osago: ["ru"],
   "transport-tax": ["ru"],
+  "rastamozhka-auto": ["ru"],
   "auto-loan": allCountries,
 };
 

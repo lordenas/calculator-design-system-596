@@ -66,6 +66,7 @@ const CALCULATOR_IDS = [
   "deposit",
   "osago",
   "transport-tax",
+  "rastamozhka-auto",
   "auto-loan",
 ];
 
@@ -188,6 +189,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор транспортного налога",
     description:
       "Расчёт транспортного налога по региону РФ, мощности двигателя, периоду владения и повышающему коэффициенту.",
+  },
+  "rastamozhka-auto": {
+    name: "Калькулятор растаможки автомобилей",
+    description:
+      "Расчёт таможенного сбора, пошлины, утильсбора, акциза и НДС при ввозе автомобиля в РФ.",
   },
   "auto-loan": {
     name: "Auto Loan Calculator",

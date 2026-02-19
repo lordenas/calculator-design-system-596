@@ -10,3 +10,11 @@
 export interface DemoResponse {
   message: string;
 }
+
+/** Курсы валют к RUB (1 единица валюты = rate рублей). Ответ /api/currency-rates. */
+export interface CurrencyRatesResponse {
+  /** Дата курсов (ISO строка с сервера ЦБ). */
+  date?: string;
+  /** Курсы по коду валюты. RUB всегда 1. */
+  rates: Record<string, number>;
+}

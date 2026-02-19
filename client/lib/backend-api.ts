@@ -6,6 +6,7 @@
 import type { KeyRateEntry } from "@shared/peni";
 import type { InflationApiResponse } from "@shared/inflation";
 import type { PolicyRateResponse } from "@shared/backend-api-v1";
+import type { CurrencyRatesResponse } from "@shared/api";
 
 function getBaseUrl(): string {
   if (typeof window !== "undefined") {
@@ -63,4 +64,11 @@ export async function fetchInflation(
   const res = await fetch(`/api/inflation?country=${country}`);
   const json = (await res.json()) as InflationApiResponse;
   return json;
+}
+
+/** Курсы валют к RUB (ЦБ РФ). Для растаможки и других калькуляторов с валютой. */
+export async function fetchCurrencyRates(): Promise<CurrencyRatesResponse> {
+  const res = await fetch("/api/currency-rates", { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load currency rates");
+  return res.json() as Promise<CurrencyRatesResponse>;
 }
