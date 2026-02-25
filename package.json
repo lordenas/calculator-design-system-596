@@ -20,7 +20,8 @@
     "typecheck": "tsc",
     "setup:fonts": "node scripts/setup-fonts.mjs",
     "update-key-rate": "node scripts/update-key-rate.mjs",
-    "generate:og": "node scripts/generate-og.mjs"
+    "generate:og": "node scripts/generate-og.mjs",
+    "fetch:pm-regions": "node scripts/fetch-pm-dogovor-urist.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.20",

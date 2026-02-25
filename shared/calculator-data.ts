@@ -556,6 +556,16 @@ export const calculatorMetadata: Record<string, CalculatorMetadata> = {
       "ПМ по региону",
     ],
   },
+  "alimony-indexation": {
+    name: "Калькулятор расчёта индексации алиментов (ст. 117 СК РФ)",
+    description:
+      "Расчёт индексации размера алиментов по ст. 117 СК РФ по уровню прожиточного минимума: с 01.12.2011 года, подробная таблица по кварталам.",
+    searches: [
+      "калькулятор индексации алиментов",
+      "индексация алиментов ст. 117 СК РФ",
+      "расчёт индексации алиментов по прожиточному минимуму",
+    ],
+  },
 };
 
 export const categoryData: Record<
@@ -839,6 +849,14 @@ export const calculatorsByCategory: Record<
       uses: 120000,
       path: "/subsistence-minimum",
     },
+    {
+      id: "alimony-indexation",
+      name: "Калькулятор расчёта индексации алиментов (ст. 117 СК РФ)",
+      description:
+        "Расчёт индексации алиментов по уровню прожиточного минимума с 01.12.2011, подробная таблица по кварталам",
+      uses: 100000,
+      path: "/alimony-indexation",
+    },
   ],
 };
 
@@ -898,6 +916,7 @@ export const calculatorAvailability: Record<string, string[]> = {
   "auto-loan": allCountries,
   "fuel-consumption": allCountries,
   "subsistence-minimum": ["ru"],
+  "alimony-indexation": ["ru"],
 };
 
 export const isCalculatorAvailable = (id: string, country: string) => {

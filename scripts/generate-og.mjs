@@ -71,6 +71,7 @@ const CALCULATOR_IDS = [
   "fuel-consumption",
   "insurance-tenure",
   "subsistence-minimum",
+  "alimony-indexation",
 ];
 
 const CATEGORY_IDS = [
@@ -218,6 +219,11 @@ const CALCULATOR_FALLBACKS = {
     name: "Калькулятор расчёта суммы, кратной прожиточному минимуму в регионе",
     description:
       "Расчёт индексации алиментов по ст. 117 СК РФ: сумма кратная ПМ по региону и кварталу.",
+  },
+  "alimony-indexation": {
+    name: "Калькулятор расчёта индексации алиментов (ст. 117 СК РФ)",
+    description:
+      "Расчёт индексации алиментов по уровню прожиточного минимума с 01.12.2011, подробная таблица по кварталам.",
   },
 };
 
